@@ -13,7 +13,7 @@ La solution habituelle est d’abaisser à la main le nombre de voix attendues. 
 
 ## Ce que j’ai construit
 
-Sur chaque nœud du cluster, un moniteur traite un seul cas, celui du survivant unique, et cherche des raisons de ne pas agir :
+Un moniteur conçu pour tourner sur les deux nœuds du cluster. Il traite un seul cas, celui du survivant unique, et cherche des raisons de ne pas agir :
 
 1. Le nœud vient-il de démarrer ? Il attend, car il est peut-être en train de rejoindre le cluster.
 2. L’état du cluster est-il lisible ? Sinon, il ne touche jamais aux voix.

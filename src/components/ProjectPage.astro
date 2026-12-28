@@ -48,6 +48,9 @@ const { title, summary, stack, repo } = project.data;
   .body :global(li + li) { margin-top: 0.55rem; }
   .body :global(li::marker) { color: var(--accent); }
   .body :global(pre) { margin-top: 1.5rem; padding: 1.1rem 1.25rem; overflow-x: auto; border-radius: var(--radius); background: var(--night) !important; font: 400 0.84rem/1.6 var(--mono); }
+  :global(html.dark) .body :global(pre) { background: #393649 !important; }
+  /* The syntax theme's comment grey is too faint on the lighter block. */
+  :global(html.dark) .body :global(pre span[style*='#9198A1' i]) { color: #bbb7cb !important; }
   aside h2 { font-size: 1.0625rem; letter-spacing: 0; margin: 2rem 0 0.5rem; }
   aside h2:first-child { margin-top: 0; }
   aside { position: sticky; top: 6rem; }

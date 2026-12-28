@@ -30,18 +30,19 @@
 
 html.dark {
   color-scheme: dark;
-  --bg: #1d1b26;
-  --ink: #dddae8;
-  --muted: #a5a1b6;
-  --line: #413e50;
+  --bg: #302d3f;
+  --ink: #e4e1ee;
+  --muted: #bbb7cb;
+  --line: #514d64;
+  --indigo: #4c2dc0;
   --accent: #b9abf5;
   --on-accent: #24222f;
-  --signal: #f58a70;
-  --panel: #282635;
-  --edge: #57536b;
+  --signal: #f79a83;
+  --panel: #3a374b;
+  --edge: #6b6783;
 }
 
-/* Two areas keep their own colors in both themes. Everything inside reads the same variables. */
+/* Two areas set their own colors. Everything inside reads the same variables. */
 .field {
   --bg: var(--indigo); --ink: var(--paper); --muted: #d3caf5; --line: #7f66d9; --accent: var(--paper); --on-accent: var(--indigo); --signal: #ffc2b0;
   background: var(--bg); color: var(--ink);
@@ -50,6 +51,7 @@ html.dark {
   --bg: var(--night); --ink: #dddae8; --muted: #a5a1b6; --line: #464358; --accent: #b9abf5; --on-accent: var(--night); --signal: #f58a70; --ok: #8fd0ab;
   background: var(--bg); color: var(--ink);
 }
+html.dark .invert { --bg: #393649; --ink: #e4e1ee; --muted: #bbb7cb; --line: #5a566e; --signal: #f79a83; }
 
 *, *::before, *::after { box-sizing: border-box; }
 * { margin: 0; }
