@@ -205,6 +205,15 @@ const groups = [projects.slice(0, 3), projects.slice(3)];
   .copy { display: none; }
   :global(.js) .copy { display: inline-flex; }
 
+  /* Small, short phones: name, job and the email button all fit on the first screen. */
+  @media (max-width: 30rem) and (max-height: 45rem) {
+    .hero { padding-top: 0.75rem; }
+    .hero h1 { font-size: 2.2rem; }
+    .hero .lead { font-size: 1.0625rem; margin-top: 0.75rem; line-height: 1.5; }
+    .hero .tags { margin-top: 0.9rem; gap: 0.35rem; }
+    .hero .tags li { font-size: 0.8125rem; padding: 0.15rem 0.6rem; }
+    .hero .tags + * { margin-top: 1rem; }
+  }
   @media (max-width: 44rem) { .featured, .about, .small, .certs { grid-template-columns: minmax(0, 1fr); } }
 </style>
 

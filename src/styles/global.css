@@ -59,6 +59,8 @@ html.dark .field { --muted: #e3edfd; --panel: #174ca6; --line: #6b9cf0; }
 * { margin: 0; }
 
 html {
+  /* Past 1920px everything grows with the screen, so a large monitor is not mostly margin. */
+  font-size: clamp(100%, 0.8333vw, 200%);
   background: var(--bg);
   scroll-behavior: smooth;
   scroll-padding-top: 6rem;
