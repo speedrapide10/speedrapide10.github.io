@@ -3,7 +3,6 @@ title: "SSH bootstrap for new hosts"
 summary: "A POSIX shell script that makes a fresh Linux host reachable by Ansible, and rolls back if it locks you out."
 order: 5
 stack: [POSIX sh, SSH, Docker, systemd]
-repo: https://forgejo-ui.speednight.win/SpeedRapide10/hss-import
 ---
 
 ## The problem

@@ -3,7 +3,6 @@ title: "Amorçage SSH des nouveaux hôtes"
 summary: "Un script shell POSIX qui rend un hôte Linux neuf accessible à Ansible, et revient en arrière si vous perdez l’accès."
 order: 5
 stack: [POSIX sh, SSH, Docker, systemd]
-repo: https://forgejo-ui.speednight.win/SpeedRapide10/hss-import
 ---
 
 ## Le problème

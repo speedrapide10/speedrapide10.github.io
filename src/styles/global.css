@@ -17,6 +17,8 @@
   --mark: #cfc5f7;
   --night: #24222f;
   --paper: #f1effa;
+  --panel: #e2dfec;
+  --edge: #b3adc8;
 
   --sans: 'Mona Sans Variable', system-ui, sans-serif;
   --display: 'Hubot Sans Variable', system-ui, sans-serif;
@@ -35,6 +37,8 @@ html.dark {
   --accent: #b9abf5;
   --on-accent: #24222f;
   --signal: #f58a70;
+  --panel: #282635;
+  --edge: #57536b;
 }
 
 /* Two areas keep their own colors in both themes. Everything inside reads the same variables. */

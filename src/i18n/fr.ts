@@ -2,9 +2,9 @@ import type { Dict } from './en';
 
 export const fr: Dict = {
   meta: {
-    title: 'Oussama Karem, ingénieur SysOps Linux',
+    title: 'Oussama Karem, ingénieur réseau et sécurité',
     description:
-      'Ingénieur SysOps à Salé, au Maroc. Administration de systèmes Linux, Proxmox, Ansible et OpenTofu : une infrastructure documentée, testée et restaurable.',
+      'Ingénieur réseau et sécurité au Maroc. Cloudflare, administration de systèmes Linux, Proxmox, Ansible et OpenTofu : une infrastructure documentée, testée et restaurable.',
   },
   skip: 'Aller au contenu',
   nav: { experience: 'Expérience', projects: 'Projets', lab: 'Lab', skills: 'Compétences', contact: 'Contact' },
@@ -12,7 +12,7 @@ export const fr: Dict = {
   theme: { label: 'Thème', light: 'Clair', system: 'Système', dark: 'Sombre' },
   switchLang: 'English',
   hero: {
-    role: 'Ingénieur SysOps à Salé, au Maroc',
+    role: 'Ingénieur réseau et sécurité au Maroc',
     lead: "J’exploite des infrastructures Linux et j’automatise ce qui les entoure : un changement est relu avant d’être appliqué, et un serveur en panne reste un simple contretemps.",
     now: 'Actuellement chez Brixio (groupe Equans), sur les services managés Cloudflare',
     credential: 'Certifié RHCSA (Red Hat), plus de 5 ans en exploitation informatique',
@@ -35,25 +35,43 @@ export const fr: Dict = {
         when: 'Depuis décembre 2026',
         role: 'Ingénieur réseau et sécurité, services managés Cloudflare',
         where: 'Brixio (groupe Equans), Casablanca',
-        text: 'Exploitation d’environnements clients réseau, sécurité et Cloudflare en production, dans une équipe internationale. Incidents sous SLA, analyses de causes racines, changements contrôlés et runbooks.',
+        points: [
+          'Exploitation d’environnements clients réseau, sécurité et Cloudflare en production',
+          'Résolution des incidents sous SLA et recherche des causes racines',
+          'Changements contrôlés et rédaction des runbooks',
+          'Travail dans une équipe internationale',
+        ],
       },
       {
         when: 'Avril 2025 à décembre 2026',
         role: 'Ingénieur SysOps et infrastructure cloud',
         where: 'Alter Way (groupe Smile), Casablanca',
-        text: 'Conception et déploiement de plateformes hybrides sur AWS, oVirt et Proxmox avec Terraform et Ansible. Sécurisation des flux avec Cloudflare, OPNsense, WireGuard et HAProxy. Support N2/N3 et astreintes.',
+        points: [
+          'Conception et déploiement de plateformes hybrides sur AWS, oVirt et Proxmox',
+          'Automatisation avec Terraform et Ansible',
+          'Sécurisation des flux avec Cloudflare, OPNsense, WireGuard et HAProxy',
+          'Support N2/N3 et astreintes',
+        ],
       },
       {
         when: 'Janvier 2024 à avril 2025',
         role: 'Analyste d’exploitation système',
         where: 'Capgemini, Casablanca',
-        text: 'Exploitation de parcs Linux et Windows Server et de leurs bases de données. Automatisation en Bash et Python, et du ticketing Teams avec Power Automate. Sauvegardes et restaurations RMAN, correctifs de sécurité.',
+        points: [
+          'Exploitation de parcs Linux et Windows Server et de leurs bases de données',
+          'Automatisation en Bash et Python, et du ticketing Teams avec Power Automate',
+          'Sauvegardes et restaurations RMAN, correctifs de sécurité',
+        ],
       },
       {
         when: 'Décembre 2022 à décembre 2023',
         role: 'Analyste d’exploitation réseau',
         where: 'Orange Business, Rabat',
-        text: 'Gestion d’incidents réseau N2 pour des clients internationaux, en anglais et en français. Supervision, gestion des accès et suivi de la qualité de service.',
+        points: [
+          'Gestion d’incidents réseau N2 pour des clients internationaux, en anglais et en français',
+          'Supervision des réseaux clients et de la qualité de service',
+          'Gestion des accès',
+        ],
       },
     ],
     earlier: 'Auparavant',
@@ -68,7 +86,7 @@ export const fr: Dict = {
     intro: "Des outils construits par nécessité, et que j’utilise toujours.",
     smaller: 'Autres outils',
     source: 'Code source',
-    private: 'Dépôt privé. Je peux vous le présenter.',
+    private: 'Sur demande. Je peux vous le présenter.',
     back: 'Tous les projets',
     next: 'Projet suivant',
     stack: 'Réalisé avec',
@@ -145,9 +163,9 @@ export const fr: Dict = {
     rows: [
       ['Infrastructure as code', 'Ansible, OpenTofu et Terraform, GitHub Actions, GitLab CI/CD, Forgejo Actions'],
       ['Cloud et virtualisation', 'AWS, Proxmox VE, oVirt, VMware ESXi, Docker, Podman, Portainer'],
-      ['Linux et Windows', 'RHEL, CentOS, Debian, Ubuntu, Windows Server AD'],
-      ['Réseau', 'Routage et commutation Cisco, MikroTik RouterOS, OPNsense, HAProxy, Nginx, Traefik, WireGuard, OpenVPN, Tailscale'],
-      ['Supervision', 'Zabbix, Centreon, Nagios, Prometheus, Grafana, Loki, ELK, CloudWatch'],
+      ['Linux et Windows', 'RHEL, Debian, Ubuntu, Windows Server AD'],
+      ['Réseau', 'Routage et commutation Cisco, OPNsense, HAProxy, Nginx, Traefik, WireGuard, OpenVPN, Tailscale'],
+      ['Supervision', 'Zabbix, Centreon, Nagios, Grafana, Loki, CloudWatch'],
       ['Sécurité', 'Durcissement SSH et OS, Cloudflare WAF et Access, cycle de vie TLS, Fortinet'],
       ['Scripts', 'Bash, Python'],
     ],

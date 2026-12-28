@@ -1,6 +1,6 @@
 # oussama.speednight.win
 
-Portfolio of Oussama Karem, SysOps engineer. Static site built with [Astro](https://astro.build), in English and French, served by Cloudflare Pages.
+Portfolio of Oussama Karem, network and security engineer. Static site built with [Astro](https://astro.build), in English and French, served by Cloudflare Pages.
 
 ## Develop
 
