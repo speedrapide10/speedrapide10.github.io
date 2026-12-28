@@ -1,62 +1,60 @@
 @import '@fontsource-variable/mona-sans/wght.css';
-@import '@fontsource-variable/hubot-sans/wdth.css';
 @import '@fontsource-variable/jetbrains-mono/wght.css';
 
-/* Black, white and indigo. */
+/* Charcoal, soft white and indigo. Dark is the default; light is one click away. */
 :root {
   color-scheme: light;
   /* No pure black or pure white anywhere: the page stays easy on the eyes. */
-  --bg: #efeef4;
+  --bg: #f1f0f5;
+  --panel: #e6e4ee;
   --ink: #27243a;
   --muted: #575369;
-  --line: #cfccdc;
+  --line: #d0cddc;
+  --edge: #aaa5bf;
   --accent: #4122b0;
-  --on-accent: #f1effa;
   --signal: #b83216;
+  --glow: #cfc5f7;
   --indigo: #4122b0;
-  --mark: #cfc5f7;
   --night: #24222f;
   --paper: #f1effa;
-  --panel: #e2dfec;
-  --edge: #b3adc8;
 
   --sans: 'Mona Sans Variable', system-ui, sans-serif;
-  --display: 'Hubot Sans Variable', system-ui, sans-serif;
   --mono: 'JetBrains Mono Variable', ui-monospace, monospace;
-  --pad: clamp(1.25rem, 5vw, 4.5rem);
-  --gap: clamp(4.5rem, 9vw, 8rem);
-  --radius: 10px;
+  --pad: clamp(1.25rem, 5vw, 3rem);
+  --gap: clamp(5rem, 10vw, 8.5rem);
+  --radius: 12px;
+  --round: 1.5rem;
 }
 
 html.dark {
   color-scheme: dark;
-  --bg: #302d3f;
-  --ink: #e4e1ee;
-  --muted: #bbb7cb;
-  --line: #514d64;
-  --indigo: #4c2dc0;
+  --bg: #2a2933;
+  --panel: #353440;
+  --ink: #e6e4ee;
+  --muted: #b9b6c7;
+  --line: #484756;
+  --edge: #6a687c;
   --accent: #b9abf5;
-  --on-accent: #24222f;
   --signal: #f79a83;
-  --panel: #3a374b;
-  --edge: #6b6783;
+  --glow: #4a36a3;
+  --indigo: #4c2dc0;
 }
 
 /* Two areas set their own colors. Everything inside reads the same variables. */
 .field {
-  --bg: var(--indigo); --ink: var(--paper); --muted: #d3caf5; --line: #7f66d9; --accent: var(--paper); --on-accent: var(--indigo); --signal: #ffc2b0;
+  --bg: var(--indigo); --panel: #5a3fc4; --ink: var(--paper); --muted: #d8d0f7; --line: #7f66d9; --accent: var(--paper); --signal: #ffc2b0;
   background: var(--bg); color: var(--ink);
 }
 .invert {
-  --bg: var(--night); --ink: #dddae8; --muted: #a5a1b6; --line: #464358; --accent: #b9abf5; --on-accent: var(--night); --signal: #f58a70; --ok: #8fd0ab;
+  --bg: var(--night); --ink: #e6e4ee; --muted: #aeabbc; --line: #464358; --accent: #b9abf5; --signal: #f79a83; --ok: #8fd0ab;
   background: var(--bg); color: var(--ink);
 }
-html.dark .invert { --bg: #393649; --ink: #e4e1ee; --muted: #bbb7cb; --line: #5a566e; --signal: #f79a83; }
 
 *, *::before, *::after { box-sizing: border-box; }
 * { margin: 0; }
 
 html {
+  background: var(--bg);
   scroll-behavior: smooth;
   scroll-padding-top: 6rem;
   -webkit-text-size-adjust: 100%;
@@ -65,50 +63,58 @@ html {
 body {
   font: 400 1.0625rem/1.6 var(--sans);
   color: var(--ink);
-  background: var(--bg);
   overflow-wrap: break-word;
 }
+/* A soft light in the corner. It stays put while the page scrolls. */
+body::before {
+  content: ''; position: fixed; inset: 0; z-index: -1; pointer-events: none;
+  background: radial-gradient(ellipse 48rem 44rem at 0 0, var(--glow), transparent);
+}
 
-h1, h2, h3, h4 { font-family: var(--display); font-weight: 750; font-stretch: 105%; line-height: 1.15; letter-spacing: -0.005em; word-spacing: 0.06em; text-wrap: balance; }
-h1 { font-size: clamp(2.5rem, 1.2rem + 5vw, 5.5rem); font-weight: 850; font-stretch: 115%; line-height: 1; letter-spacing: -0.025em; }
-h2 { font-size: clamp(2.1rem, 1.2rem + 3.4vw, 4rem); font-weight: 800; font-stretch: 112%; line-height: 1.04; letter-spacing: -0.02em; }
+h1, h2, h3, h4 { font-weight: 750; line-height: 1.2; letter-spacing: -0.015em; text-wrap: balance; }
+h1 { font-size: clamp(2.6rem, 1.6rem + 4vw, 4.5rem); font-weight: 800; line-height: 1.05; letter-spacing: -0.03em; }
+h2 { font-size: clamp(1.9rem, 1.5rem + 1.6vw, 2.6rem); font-weight: 800; line-height: 1.1; letter-spacing: -0.025em; }
 h3 { font-size: 1.375rem; }
 p { text-wrap: pretty; }
 a { color: inherit; text-underline-offset: 0.22em; text-decoration-thickness: 1px; transition: background-color 0.15s, color 0.15s; }
-/* Links are marked with a highlighter. Inside the indigo areas the marker is white. */
-a:hover { background: var(--mark); color: var(--night); }
-.field a:hover { background: var(--paper); color: var(--indigo); }
+a:hover { color: var(--accent); }
 button, input { font: inherit; color: inherit; }
 button { cursor: pointer; }
 svg { display: block; flex: none; }
 code { font-family: var(--mono); font-size: 0.92em; }
 
 :focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
-::selection { background: var(--mark); color: var(--night); }
+::selection { background: var(--indigo); color: var(--paper); }
 .field ::selection { background: var(--paper); color: var(--indigo); }
 [hidden] { display: none !important; }
 
-.wrap { max-width: 84rem; margin-inline: auto; padding-inline: var(--pad); }
+.wrap { max-width: 72rem; margin-inline: auto; padding-inline: var(--pad); }
 /* Anchors land on the heading, not on the space above it. */
 .section { padding-top: var(--gap); scroll-margin-top: calc(2.5rem - var(--gap)); }
 .intro { max-width: 56ch; margin-top: 1rem; color: var(--muted); }
 
-.btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.55rem;
-  min-height: 3rem;
-  padding: 0;
-  border: 0;
-  background: none;
-  font-weight: 600;
-  text-decoration: underline;
-  text-decoration-thickness: 1px;
-  text-underline-offset: 0.3em;
+/* Title on the left, content on the right. */
+.split { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 9fr); gap: 2rem clamp(2rem, 5vw, 4rem); align-items: start; }
+.split > .side { position: sticky; top: 7rem; }
+@media (max-width: 58rem) {
+  .split { grid-template-columns: minmax(0, 1fr); }
+  .split > .side { position: static; }
 }
-.btn.primary { padding: 0 1.4rem; border-radius: var(--radius); background: var(--ink); color: var(--bg); text-decoration: none; }
-.btn.primary:hover { background: var(--mark); color: var(--night); }
-.field .btn.primary:hover { background: var(--night); color: var(--paper); }
+
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 0.6rem;
+  min-height: 2.9rem; padding: 0 1.25rem;
+  border: 1px solid var(--edge); border-radius: 99px;
+  background: var(--panel); color: var(--ink);
+  font-weight: 600; text-decoration: none;
+}
+.btn:hover { border-color: var(--accent); color: var(--ink); }
+.btn.primary { border-color: transparent; background: var(--indigo); color: var(--paper); }
+.btn.primary:hover { border-color: var(--accent); }
+.field .btn.primary { background: var(--paper); color: var(--indigo); }
+
+.tags { display: flex; flex-wrap: wrap; gap: 0.5rem; list-style: none; padding: 0; }
+.tags li { padding: 0.25rem 0.8rem; border: 1px solid var(--line); border-radius: 99px; background: var(--panel); font-size: 0.975rem; }
 
 /* Content rises gently as it scrolls into view. Browsers without scroll timelines simply show it. */
 @media (prefers-reduced-motion: no-preference) {
@@ -137,5 +143,6 @@ code { font-family: var(--mono); font-size: 0.92em; }
 
 @media print {
   .site-header, .terminal, .boot, .tux, .skip { display: none !important; }
-  body { background: #fff; color: #000; }
+  html, body { background: #fff; color: #000; }
+  body::before { display: none; }
 }

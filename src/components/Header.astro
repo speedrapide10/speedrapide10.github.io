@@ -7,99 +7,90 @@ const { lang, path } = Astro.props;
 const d = t(lang);
 const base = home(lang);
 const other: Lang = lang === 'en' ? 'fr' : 'en';
-const links = Object.entries(d.nav);
-const themes = [['light', 'sun'], ['system', 'monitor'], ['dark', 'moon']] as const;
+const links = Object.entries(d.nav) as [keyof typeof d.nav, string][];
+const inProject = path.startsWith('/projects/');
 ---
 <header class="site-header">
-  <div class="wrap bar">
-    <a class="brand" href={base}>O.Karem</a>
-    <button class="toggle" type="button" aria-expanded="false" aria-controls="nav"><Icon name="menu" />{d.menu}</button>
-    <div class="panel" id="nav">
-      <nav aria-label={d.menu}>
-        <ul>{links.map(([id, label]) => <li><a href={`${base}#${id}`}>{label}</a></li>)}</ul>
-      </nav>
-      <div class="tools">
-        <a class="lang" href={other === 'en' ? path : `/fr${path}`} hreflang={other} lang={other}>{d.switchLang}</a>
-        <div class="themes" role="group" aria-label={d.theme.label}>
-          {themes.map(([id, icon]) => (
-            <button type="button" data-theme={id} aria-pressed="false" aria-label={d.theme[id]} title={d.theme[id]}>
-              <Icon name={icon} size={16} />
-            </button>
-          ))}
-        </div>
-      </div>
+  <div class="bar">
+    <a class="brand" href={`${base}#top`}>O.Karem</a>
+    <nav aria-label={d.menu}>
+      <a class="home" href={`${base}#top`} aria-label={d.home} title={d.home}><Icon name="home" /></a>
+      {links.map(([id, label]) => (
+        <a href={`${base}#${id}`} title={label} aria-current={inProject && id === 'projects' ? 'true' : undefined}><Icon name={id} /><span>{label}</span></a>
+      ))}
+    </nav>
+    <div class="tools">
+      <p class="clock" hidden>{d.place} <time data-clock></time></p>
+      <a class="lang" href={other === 'en' ? path : `/fr${path}`} hreflang={other} lang={other}>{d.switchLang}</a>
+      <button class="theme" type="button" aria-pressed="true" aria-label={d.theme.toggle} title={d.theme.toggle}>
+        <span class="sun"><Icon name="sun" /></span><span class="moon"><Icon name="moon" /></span>
+      </button>
     </div>
   </div>
 </header>
 
 <style>
-  .site-header { position: sticky; top: 0; z-index: 30; background: var(--bg); border-bottom: 1px solid var(--line); box-shadow: 0 6px 20px rgb(20 16 40 / 0.14); }
-  .bar { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 4.75rem; }
-  .brand { text-decoration: none; font-family: var(--display); font-weight: 850; font-stretch: 112%; font-size: 1.45rem; letter-spacing: -0.015em; padding-block: 0.4rem; }
-  .brand:hover { background: none; color: var(--accent); }
-  .panel, .tools, ul { display: flex; align-items: center; }
-  .panel { gap: clamp(1rem, 2vw, 2rem); }
-  .tools { gap: 0.75rem; }
-  ul { list-style: none; padding: 0; gap: 0.25rem; }
-  nav a, .lang { display: block; padding: 0.55rem 0.95rem; border-radius: var(--radius); text-decoration: none; font-weight: 650; font-size: 1.0625rem; }
-  nav a:hover, .lang:hover { background: var(--mark); color: var(--night); }
-  /* No fading here: text and background would pass through the same shade halfway. */
-  nav a, .lang { transition: none; }
+  .site-header { position: sticky; top: 0; z-index: 30; }
+  /* What scrolls underneath fades into a blur instead of running into the menu. */
+  .site-header::before {
+    content: ''; position: absolute; inset: 0 0 -1.5rem; z-index: -1; pointer-events: none;
+    background: color-mix(in srgb, var(--bg) 55%, transparent); backdrop-filter: blur(10px);
+    mask-image: linear-gradient(#000 60%, transparent);
+  }
+  .bar { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; gap: 1rem; padding: 0.9rem clamp(1.25rem, 2.5vw, 2rem); }
+  .brand { justify-self: start; text-decoration: none; font-weight: 800; font-size: 1.3rem; letter-spacing: -0.02em; padding-block: 0.4rem; }
+  nav, .tools { display: flex; align-items: center; }
+  nav { gap: 0.2rem; padding: 0.3rem; border: 1px solid var(--edge); border-radius: 99px; background: var(--panel); box-shadow: 0 8px 28px rgb(15 12 30 / 0.28); }
+  nav a { display: flex; align-items: center; gap: 0.5rem; min-height: 2.6rem; padding: 0 0.95rem; border-radius: 99px; text-decoration: none; font-weight: 600; font-size: 1rem; transition: none; }
+  nav a:hover { background: color-mix(in srgb, var(--accent) 18%, transparent); color: var(--ink); }
   /* The section being read. */
   nav a[aria-current] { background: var(--indigo); color: var(--paper); }
-  .lang { border: 1.5px solid var(--line); }
-  .themes { display: none; }
-  :global(.js) .themes { display: flex; }
-  .themes button { display: grid; place-items: center; width: 2.5rem; height: 2.5rem; border: 0; border-radius: var(--radius); background: none; color: var(--ink); }
-  .themes button:hover { color: var(--ink); }
-  .themes button[aria-pressed='true'] { background: var(--indigo); color: var(--paper); }
-  .themes button:focus-visible { outline-offset: -3px; }
-  .toggle { display: none; }
+  nav :global(svg) { width: 1.15rem; height: 1.15rem; }
+  .tools { justify-self: end; gap: 0.6rem; }
+  .clock { margin-right: 0.6rem; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .lang, .theme { display: grid; place-items: center; min-height: 2.75rem; border: 1px solid var(--edge); border-radius: 99px; background: var(--panel); color: var(--ink); }
+  .lang { padding: 0 1rem; font-weight: 600; text-decoration: none; }
+  .theme { display: none; width: 2.75rem; padding: 0; }
+  :global(.js) .theme { display: grid; }
+  .lang:hover, .theme:hover { border-color: var(--accent); color: var(--ink); }
+  :global(html.dark) .moon, :global(html:not(.dark)) .sun { display: none; }
 
-  @media (max-width: 66rem) {
-    .bar { flex-wrap: wrap; padding-block: 0.85rem; }
-    .panel { width: 100%; flex-wrap: wrap; justify-content: space-between; padding-bottom: 1rem; }
-    ul { flex-wrap: wrap; }
-    :global(.js) .toggle {
-      display: inline-flex; align-items: center; gap: 0.5rem; min-height: 2.75rem; padding: 0 1.1rem;
-      border: 0; border-radius: var(--radius); background: var(--indigo); color: var(--paper); font-weight: 650;
-    }
-    :global(.js) .panel { display: none; }
-    :global(.js) .panel.open { display: block; }
-    .open ul { flex-direction: column; align-items: stretch; gap: 0; }
-    .open nav a { padding: 0.7rem 0.9rem; margin-inline: -0.9rem; font-size: 1.375rem; }
-    .open .tools { justify-content: space-between; padding-top: 1rem; }
-    .themes button { width: 2.9rem; height: 2.75rem; }
+  @media (max-width: 86rem) { .clock { display: none; } }
+  /* Small screens: the menu moves within reach of the thumb. Only the current section spells out its name. */
+  @media (max-width: 72rem) {
+    .bar { grid-template-columns: 1fr auto; }
+    nav { position: fixed; left: 50%; bottom: calc(0.9rem + env(safe-area-inset-bottom)); translate: -50%; }
+    nav a { min-height: 2.9rem; min-width: 2.9rem; justify-content: center; padding: 0 0.8rem; }
+    nav .home { display: none; }
+    nav a:not([aria-current]) span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+    nav :global(svg) { width: 1.3rem; height: 1.3rem; }
   }
+  /* No room for a name on the narrowest phones: the filled icon is enough. */
+  @media (max-width: 24rem) { nav a[aria-current] span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } }
 </style>
 
 <script>
   import { applyTheme, currentTheme } from '../scripts/theme';
 
-  const buttons = document.querySelectorAll<HTMLButtonElement>('[data-theme]');
-  const sync = () => buttons.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.theme === currentTheme())));
-  buttons.forEach((b) => b.addEventListener('click', () => applyTheme(b.dataset.theme!)));
+  const theme = document.querySelector<HTMLButtonElement>('.theme')!;
+  const isDark = () => document.documentElement.classList.contains('dark');
+  const sync = () => theme.setAttribute('aria-pressed', String(isDark()));
+  theme.addEventListener('click', () => applyTheme(isDark() ? 'light' : 'dark'));
   addEventListener('themechange', sync);
   matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => applyTheme(currentTheme()));
   sync();
 
-  const links = new Map([...document.querySelectorAll<HTMLAnchorElement>('nav a')].map((a) => [a.hash.slice(1), a]));
+  const clock = document.querySelector<HTMLTimeElement>('[data-clock]')!;
+  const tick = () => { clock.textContent = new Date().toLocaleTimeString('fr', { timeZone: 'Africa/Casablanca' }); };
+  tick();
+  clock.parentElement!.hidden = false;
+  setInterval(tick, 1000);
+
+  const links = new Map([...document.querySelectorAll<HTMLAnchorElement>('.site-header nav a')].map((a) => [a.hash.slice(1), a]));
   const spy = new IntersectionObserver((entries) => entries.forEach(({ target, isIntersecting }) => {
     const link = links.get(target.id)!;
     if (isIntersecting) link.setAttribute('aria-current', 'true');
     else link.removeAttribute('aria-current');
   }), { rootMargin: '-40% 0px -60% 0px' });
   links.forEach((_, id) => { const el = document.getElementById(id); if (el) spy.observe(el); });
-
-  const toggle = document.querySelector<HTMLButtonElement>('.toggle')!;
-  const panel = document.querySelector<HTMLElement>('.panel')!;
-  const setOpen = (open: boolean) => {
-    panel.classList.toggle('open', open);
-    toggle.setAttribute('aria-expanded', String(open));
-  };
-  toggle.addEventListener('click', () => setOpen(!panel.classList.contains('open')));
-  panel.querySelectorAll('nav a').forEach((a) => a.addEventListener('click', () => setOpen(false)));
-  addEventListener('keydown', (e) => {
-    if (e.key === 'Escape' && panel.classList.contains('open')) { setOpen(false); toggle.focus(); }
-  });
 </script>

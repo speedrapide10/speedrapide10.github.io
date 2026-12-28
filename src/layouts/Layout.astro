@@ -1,6 +1,5 @@
 ---
 import '../styles/global.css';
-import display from '@fontsource-variable/hubot-sans/files/hubot-sans-latin-wdth-normal.woff2?url';
 import sans from '@fontsource-variable/mona-sans/files/mona-sans-latin-wght-normal.woff2?url';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
@@ -30,7 +29,7 @@ const person = {
 };
 ---
 <!doctype html>
-<html lang={lang}>
+<html lang={lang} class="dark">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -58,8 +57,8 @@ const person = {
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="sitemap" href="/sitemap-index.xml" />
-    {[display, sans].map((font) => <link rel="preload" as="font" type="font/woff2" href={font} crossorigin />)}
-    <meta name="theme-color" content="#4122b0" />
+    <link rel="preload" as="font" type="font/woff2" href={sans} crossorigin />
+    <meta name="theme-color" content="#2a2933" />
     <script type="application/ld+json" is:inline set:html={JSON.stringify(person)} />
     <script is:inline>
       // Runs before first paint: theme, and whether to play the boot screen (once per session).
@@ -67,8 +66,10 @@ const person = {
         var root = document.documentElement;
         var read = function (store, key) { try { return window[store].getItem(key); } catch (e) { return null; } };
         var theme = read('localStorage', 'theme');
-        var dark = theme === 'dark' || (theme !== 'light' && matchMedia('(prefers-color-scheme: dark)').matches);
-        root.classList.add('js', dark ? 'dark' : 'light');
+        var dark = theme === 'system' ? matchMedia('(prefers-color-scheme: dark)').matches : theme !== 'light';
+        root.classList.add('js');
+        root.classList.toggle('dark', dark);
+        root.classList.toggle('light', !dark);
         if (!read('sessionStorage', 'booted') && !location.hash) {
           root.classList.add('booting');
           try { sessionStorage.setItem('booted', '1'); } catch (e) {}
@@ -78,7 +79,7 @@ const person = {
   </head>
   <body>
     <a class="skip" href="#main">{d.skip}</a>
-    <div class="boot field" aria-hidden="true">
+    <div class="boot" aria-hidden="true">
       <p>sysops@karem:~# boot</p>
       <div class="bar"><i></i></div>
     </div>
