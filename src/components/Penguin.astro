@@ -1,0 +1,42 @@
+---
+/* Decorative. It leans on the terminal, watches the pointer, and hops when a command runs. */
+---
+<svg class="tux" viewBox="0 0 240 150" aria-hidden="true" data-tux>
+  <g class="body">
+    <path fill="#12101a" d="M22 170C22 66 58 6 120 6s98 60 98 164z" />
+    <path fill="#fff" d="M120 66c8-18 22-26 36-24 24 3 34 28 30 54-3 22 6 34 6 74H48c0-40 9-52 6-74-4-26 6-51 30-54 14-2 28 6 36 24z" />
+    <path fill="#e7e4f0" d="M48 170c0-18 2-30 4-39 10 16 36 25 68 25s58-9 68-25c2 9 4 21 4 39z" />
+    <g class="eyes">
+      <g class="look"><circle cx="93" cy="80" r="11" fill="#12101a" /><circle cx="147" cy="80" r="11" fill="#12101a" /><circle cx="97" cy="76" r="3.6" fill="#fff" /><circle cx="151" cy="76" r="3.6" fill="#fff" /></g>
+    </g>
+    <path fill="#ff9d00" d="M92 110c8-12 18-17 28-17s20 5 28 17c-7 15-17 22-28 22s-21-7-28-22z" />
+    <path fill="#d97a00" d="M92 110c18 5 38 5 56 0-7 15-17 22-28 22s-21-7-28-22z" />
+  </g>
+</svg>
+<style>
+  .tux { display: block; overflow: hidden; }
+  .body { transform-origin: 50% 100%; animation: peek 0.8s 0.35s cubic-bezier(0.2, 1.3, 0.4, 1) backwards; }
+  .look { transform: translate(var(--x, 0), var(--y, 0)); transition: transform 0.15s ease-out; }
+  .eyes { transform-origin: 120px 80px; animation: blink 3.2s 1.5s 4; }
+  .hop .body { animation: hop 0.45s ease-out; }
+  @keyframes peek { from { transform: translateY(100%); } }
+  @keyframes hop { 30% { transform: translateY(6%) scaleY(0.95); } 60% { transform: translateY(-5%) scaleY(1.03); } }
+  @keyframes blink { 0%, 5%, 100% { transform: none; } 2.5% { transform: scaleY(0.08); } }
+</style>
+<script>
+  const tux = document.querySelector<SVGElement>('[data-tux]')!;
+  if (matchMedia('(prefers-reduced-motion: no-preference)').matches) {
+    addEventListener('pointermove', (e) => {
+      const box = tux.getBoundingClientRect();
+      if (box.bottom < 0) return;
+      const dx = e.clientX - (box.left + box.width / 2), dy = e.clientY - (box.top + box.height / 2);
+      const far = Math.hypot(dx, dy) || 1, reach = Math.min(1, far / 160);
+      tux.style.setProperty('--x', `${((dx / far) * 9 * reach).toFixed(1)}px`);
+      tux.style.setProperty('--y', `${((dy / far) * 8 * reach).toFixed(1)}px`);
+    }, { passive: true });
+    const hop = () => { tux.classList.remove('hop'); tux.getBoundingClientRect(); tux.classList.add('hop'); };
+    const terminal = document.querySelector('[data-terminal]')!;
+    terminal.addEventListener('submit', hop);
+    terminal.addEventListener('click', (e) => { if ((e.target as HTMLElement).closest('[data-run]')) hop(); });
+  }
+</script>

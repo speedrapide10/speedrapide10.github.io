@@ -40,7 +40,7 @@ const records = [84, 58, 96, 70, 88];
   </svg>
 )}
 <style>
-  svg { width: 100%; height: auto; --edge: color-mix(in srgb, var(--ink) 28%, transparent); }
+  svg { width: 100%; height: auto; --edge: color-mix(in srgb, var(--ink) 45%, transparent); }
   path { fill: none; stroke-linecap: round; stroke-linejoin: round; }
   .edge { stroke: var(--edge); stroke-width: 1.5; }
   .node { fill: var(--bg); stroke: var(--edge); stroke-width: 1.5; }
@@ -49,9 +49,9 @@ const records = [84, 58, 96, 70, 88];
   .off { stroke-dasharray: 4 5; }
   .led { fill: var(--ink); }
   .record { stroke: var(--edge); stroke-width: 5; }
-  .drift { stroke: var(--accent); }
-  .cross { stroke: var(--accent); stroke-width: 2.5; }
-  .packet, .ping { stroke: var(--accent); stroke-width: 3; stroke-dasharray: 9 200; stroke-dashoffset: 10; opacity: 0; }
+  .drift { stroke: var(--signal); }
+  .cross { stroke: var(--signal); stroke-width: 2.5; }
+  .packet, .ping { stroke: var(--ink); stroke-width: 4; stroke-dasharray: 9 200; stroke-dashoffset: 10; opacity: 0; }
   .play .packet { animation: travel 1.7s ease-in-out 2; }
   .play .led { animation: led 1.7s var(--d) 2 backwards; }
   .play .drift { stroke-dasharray: 100 200; animation: drift 2.6s ease-in-out; }
@@ -59,8 +59,8 @@ const records = [84, 58, 96, 70, 88];
   .play .cross { animation: blink 0.8s 0.5s 3 backwards; }
   .play .check { stroke-dasharray: 100 200; animation: draw 0.5s 2.6s ease-out backwards; }
   @keyframes travel { 0% { stroke-dashoffset: 10; opacity: 1; } 90% { opacity: 1; } 100% { stroke-dashoffset: -100; opacity: 0; } }
-  @keyframes led { 0% { fill: var(--edge); } 15% { fill: var(--accent); } 60% { fill: var(--ink); } }
-  @keyframes drift { 0%, 20% { stroke: var(--edge); stroke-dashoffset: 0; } 45%, 100% { stroke: var(--accent); stroke-dashoffset: 45; } }
+  @keyframes led { 0% { fill: var(--edge); } 15% { fill: var(--ink); r: 9px; } 60% { fill: var(--ink); } }
+  @keyframes drift { 0%, 20% { stroke: var(--edge); stroke-dashoffset: 0; } 45%, 100% { stroke: var(--signal); stroke-dashoffset: 45; } }
   .drift { stroke-dasharray: 100 200; stroke-dashoffset: 45; }
   @keyframes blink { 0% { opacity: 0.2; } 40% { opacity: 1; } }
   @keyframes draw { from { stroke-dashoffset: 100; } }

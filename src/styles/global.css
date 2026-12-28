@@ -1,34 +1,47 @@
-@import '@fontsource-variable/archivo/wdth.css';
+@import '@fontsource-variable/mona-sans/wght.css';
+@import '@fontsource-variable/hubot-sans/wdth.css';
 @import '@fontsource-variable/jetbrains-mono/wght.css';
 
+/* Black, white and indigo. */
 :root {
   color-scheme: light;
   --bg: #ffffff;
-  --surface: #f5f5f4;
-  --ink: #161616;
-  --muted: #62625f;
-  --line: #e2e2df;
-  --accent: #cc3a10;
+  --ink: #12101a;
+  --muted: #595666;
+  --line: #dbd9e4;
+  --accent: #5630e0;
   --on-accent: #ffffff;
-  --term-ok: #1c7048;
+  --signal: #d93a1a;
+  --indigo: #5630e0;
+  --mark: #d6ccff;
 
-  --sans: 'Archivo Variable', system-ui, sans-serif;
+  --sans: 'Mona Sans Variable', system-ui, sans-serif;
+  --display: 'Hubot Sans Variable', system-ui, sans-serif;
   --mono: 'JetBrains Mono Variable', ui-monospace, monospace;
-  --pad: clamp(1.25rem, 5vw, 3.5rem);
-  --gap: clamp(5.5rem, 12vw, 10rem);
+  --pad: clamp(1.25rem, 5vw, 4.5rem);
+  --gap: clamp(4.5rem, 9vw, 8rem);
   --radius: 10px;
 }
 
 html.dark {
   color-scheme: dark;
-  --bg: #111111;
-  --surface: #1b1b1a;
-  --ink: #ededeb;
-  --muted: #a1a19d;
-  --line: #30302e;
-  --accent: #ff8259;
-  --on-accent: #111111;
-  --term-ok: #7fd1a5;
+  --bg: #100f16;
+  --ink: #f2f1f7;
+  --muted: #a9a6b8;
+  --line: #34313f;
+  --accent: #b7a6ff;
+  --on-accent: #12101a;
+  --signal: #ff7d5e;
+}
+
+/* Two areas keep their own colors in both themes. Everything inside reads the same variables. */
+.field {
+  --bg: var(--indigo); --ink: #ffffff; --muted: #e2dbff; --line: #9279f2; --accent: #ffffff; --on-accent: #5630e0; --signal: #ffc2b0;
+  background: var(--bg); color: var(--ink);
+}
+.invert {
+  --bg: #12101a; --ink: #f2f1f7; --muted: #a9a6b8; --line: #3a3746; --accent: #b7a6ff; --on-accent: #12101a; --signal: #ff7d5e; --ok: #8fd6ae;
+  background: var(--bg); color: var(--ink);
 }
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -47,44 +60,46 @@ body {
   overflow-wrap: break-word;
 }
 
-h1, h2, h3, h4 { font-weight: 600; line-height: 1.2; letter-spacing: -0.015em; text-wrap: balance; }
-h1 { font-size: clamp(2.4rem, 1.4rem + 3.6vw, 4.25rem); line-height: 1.04; letter-spacing: -0.035em; }
-h2 { font-size: 1.375rem; }
+h1, h2, h3, h4 { font-family: var(--display); font-weight: 750; font-stretch: 105%; line-height: 1.15; letter-spacing: -0.005em; word-spacing: 0.06em; text-wrap: balance; }
+h1 { font-size: clamp(2.5rem, 1.2rem + 5vw, 5.5rem); font-weight: 850; font-stretch: 115%; line-height: 1; letter-spacing: -0.025em; }
+h2 { font-size: clamp(2.1rem, 1.2rem + 3.4vw, 4rem); font-weight: 800; font-stretch: 112%; line-height: 1.04; letter-spacing: -0.02em; }
 h3 { font-size: 1.375rem; }
 p { text-wrap: pretty; }
-a { color: inherit; text-underline-offset: 0.22em; text-decoration-thickness: 1px; text-decoration-color: color-mix(in srgb, currentColor 40%, transparent); transition: color 0.2s, text-decoration-color 0.2s; }
-a:hover { color: var(--accent); text-decoration-color: currentColor; }
+a { color: inherit; text-underline-offset: 0.22em; text-decoration-thickness: 1px; transition: background-color 0.15s, color 0.15s; }
+/* Links are marked with a highlighter. Inside the indigo areas the marker is white. */
+a:hover { background: var(--mark); color: #12101a; }
+.field a:hover { background: #fff; color: var(--indigo); }
 button, input { font: inherit; color: inherit; }
 button { cursor: pointer; }
 svg { display: block; flex: none; }
 code { font-family: var(--mono); font-size: 0.92em; }
 
 :focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
-::selection { background: var(--accent); color: var(--on-accent); }
+::selection { background: var(--mark); color: #12101a; }
+.field ::selection { background: #fff; color: var(--indigo); }
 [hidden] { display: none !important; }
 
-.wrap { max-width: 76rem; margin-inline: auto; padding-inline: var(--pad); }
-/* Section name on the left, content on the right. Anchors land on the heading, not on the space above it. */
-.section { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 9fr); gap: 2rem; padding-top: var(--gap); scroll-margin-top: calc(2.5rem - var(--gap)); }
-.section > h2 { position: sticky; top: 6rem; align-self: start; }
-.intro { max-width: 56ch; margin-bottom: 3rem; color: var(--muted); }
+.wrap { max-width: 84rem; margin-inline: auto; padding-inline: var(--pad); }
+/* Anchors land on the heading, not on the space above it. */
+.section { padding-top: var(--gap); scroll-margin-top: calc(2.5rem - var(--gap)); }
+.intro { max-width: 56ch; margin-top: 1rem; color: var(--muted); }
 
 .btn {
   display: inline-flex;
   align-items: center;
   gap: 0.55rem;
-  min-height: 2.75rem;
+  min-height: 3rem;
   padding: 0;
   border: 0;
   background: none;
-  font-weight: 550;
+  font-weight: 600;
   text-decoration: underline;
   text-decoration-thickness: 1px;
   text-underline-offset: 0.3em;
-  text-decoration-color: color-mix(in srgb, currentColor 40%, transparent);
-  transition: color 0.2s, text-decoration-color 0.2s;
 }
-.btn:hover { color: var(--accent); text-decoration-color: currentColor; }
+.btn.primary { padding: 0 1.4rem; border-radius: var(--radius); background: var(--ink); color: var(--bg); text-decoration: none; }
+.btn.primary:hover { background: var(--mark); color: #12101a; }
+.field .btn.primary:hover { background: #12101a; color: #fff; }
 
 /* Content rises gently as it scrolls into view. Browsers without scroll timelines simply show it. */
 @media (prefers-reduced-motion: no-preference) {
@@ -92,11 +107,6 @@ code { font-family: var(--mono); font-size: 0.92em; }
     .rise { animation: rise linear both; animation-timeline: view(); animation-range: entry 0% entry 90%; }
     @keyframes rise { from { transform: translateY(2.5rem); } }
   }
-}
-
-@media (max-width: 62rem) {
-  .section { grid-template-columns: minmax(0, 1fr); }
-  .section > h2 { position: static; }
 }
 
 .sr {
@@ -117,6 +127,6 @@ code { font-family: var(--mono); font-size: 0.92em; }
 }
 
 @media print {
-  .site-header, .terminal, .boot, .penguin, .skip { display: none !important; }
+  .site-header, .terminal, .boot, .tux, .skip { display: none !important; }
   body { background: #fff; color: #000; }
 }

@@ -17,7 +17,7 @@ const data: TerminalData = {
   }),
 };
 ---
-<section class="terminal" aria-label={d.terminal.title} data-terminal={JSON.stringify(data)}>
+<section class="terminal invert" aria-label={d.terminal.title} data-terminal={JSON.stringify(data)}>
   <div class="screen" data-screen>
     <div class="log" data-log role="log" tabindex="0" aria-label={d.terminal.title}></div>
     <form>
@@ -34,23 +34,23 @@ const data: TerminalData = {
 <style>
   .terminal {
     display: flex; flex-direction: column; min-width: 0;
-    background: var(--surface); border-radius: var(--radius);
+    border-radius: var(--radius);
     font: 400 0.875rem/1.65 var(--mono); overflow: clip;
   }
-  .screen { height: 12rem; overflow-y: auto; padding: 1.25rem 1.4rem 1rem; overscroll-behavior: contain; scrollbar-color: var(--line) transparent; }
+  .screen { height: 14rem; overflow-y: auto; padding: 1.25rem 1.4rem 1rem; overscroll-behavior: contain; scrollbar-color: var(--line) transparent; }
   .log :global(p) { white-space: pre-wrap; overflow-wrap: anywhere; }
   .log :global(.dim) { color: var(--muted); }
   .log :global(.key), .log :global(a) { color: var(--accent); }
-  .log :global(.ok), .ok { color: var(--term-ok); }
+  .log :global(.ok), .ok { color: var(--ok); }
   .log :global(.warn) { color: var(--accent); }
   .log :global(.cmd) { color: var(--ink); font-weight: 600; }
   form { display: none; gap: 0.6rem; align-items: center; }
   :global(.js) form { display: flex; }
-  input { flex: 1; min-width: 0; padding: 0.35rem 0; border: 0; background: none; color: var(--ink); caret-color: var(--term-ok); }
+  input { flex: 1; min-width: 0; padding: 0.35rem 0; border: 0; background: none; color: var(--ink); caret-color: var(--ok); }
   input:focus { outline: none; }
   form:focus-within { box-shadow: 0 2px 0 var(--accent); }
   input::placeholder { color: var(--muted); opacity: 1; }
-  .chips { display: none; flex-wrap: wrap; padding: 0 0.6rem 0.4rem; }
+  .chips { display: none; flex-wrap: wrap; border-top: 1px solid var(--line); }
   :global(.js) .chips { display: flex; }
   .chips button { flex: 1; min-height: 2.75rem; padding: 0 0.75rem; border: 0; background: none; color: var(--muted); }
   .chips button:hover { color: var(--accent); }

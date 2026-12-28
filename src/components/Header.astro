@@ -10,7 +10,7 @@ const other: Lang = lang === 'en' ? 'fr' : 'en';
 const links = Object.entries(d.nav);
 const themes = [['light', 'sun'], ['system', 'monitor'], ['dark', 'moon']] as const;
 ---
-<header class="site-header">
+<header class="site-header field">
   <div class="wrap bar">
     <a class="brand" href={base}>O.Karem</a>
     <button class="toggle" type="button" aria-expanded="false" aria-controls="nav"><Icon name="menu" />{d.menu}</button>
@@ -33,15 +33,18 @@ const themes = [['light', 'sun'], ['system', 'monitor'], ['dark', 'moon']] as co
 </header>
 
 <style>
-  .site-header { position: sticky; top: 0; z-index: 30; background: color-mix(in srgb, var(--bg) 94%, transparent); backdrop-filter: blur(12px); }
+  .site-header { position: sticky; top: 0; z-index: 30; }
+  .site-header:not(.field) { background: var(--bg); border-bottom: 1px solid var(--line); }
   .bar { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 4.5rem; }
-  .brand { text-decoration: none; font-weight: 650; font-size: 1.0625rem; padding-block: 0.6rem; }
+  /* The header switches colors in one step: text fading separately would vanish into the background halfway. */
+  .site-header a { transition: none; }
+  .brand { text-decoration: none; font-family: var(--display); font-weight: 800; font-stretch: 112%; font-size: 1.2rem; letter-spacing: -0.02em; padding-block: 0.4rem; }
   .panel, .tools, ul { display: flex; align-items: center; }
   .panel { gap: clamp(1.25rem, 2.5vw, 2.5rem); }
   .tools { gap: 1rem; }
   ul { list-style: none; padding: 0; gap: 2rem; }
-  nav a, .lang { color: var(--muted); text-decoration: none; font-size: 1rem; padding-block: 0.6rem; }
-  nav a:hover, .lang:hover, nav a[aria-current] { color: var(--ink); }
+  nav a, .lang { color: var(--muted); text-decoration: none; font-weight: 500; font-size: 1rem; padding-block: 0.6rem; }
+  nav a:hover, .lang:hover, nav a[aria-current] { background: none; color: var(--ink); }
   nav a { position: relative; }
   /* Marks the section being read. */
   nav a::before { content: ''; position: absolute; left: -0.75rem; top: 50%; width: 5px; height: 5px; margin-top: -2px; border-radius: 50%; background: var(--accent); transform: scale(0); transition: transform 0.3s cubic-bezier(0.2, 0.8, 0.2, 1); }
@@ -50,7 +53,7 @@ const themes = [['light', 'sun'], ['system', 'monitor'], ['dark', 'moon']] as co
   :global(.js) .themes { display: flex; }
   .themes button { display: grid; place-items: center; width: 2.2rem; height: 2.2rem; border: 0; border-radius: 99px; background: none; color: var(--muted); }
   .themes button:hover { color: var(--ink); }
-  .themes button[aria-pressed='true'] { color: var(--accent); }
+  .themes button[aria-pressed='true'] { background: color-mix(in srgb, var(--ink) 14%, transparent); color: var(--ink); }
   .themes button:focus-visible { outline-offset: -3px; }
   .toggle { display: none; }
 
@@ -80,6 +83,11 @@ const themes = [['light', 'sun'], ['system', 'monitor'], ['dark', 'moon']] as co
   addEventListener('themechange', sync);
   matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => applyTheme(currentTheme()));
   sync();
+
+  // Indigo over the opening panel, then the page color.
+  const header = document.querySelector<HTMLElement>('.site-header')!;
+  const hero = document.querySelector('[data-hero]');
+  if (hero) new IntersectionObserver(([e]) => header.classList.toggle('field', e.isIntersecting), { rootMargin: '-72px 0px 0px 0px' }).observe(hero);
 
   const links = new Map([...document.querySelectorAll<HTMLAnchorElement>('nav a')].map((a) => [a.hash.slice(1), a]));
   const spy = new IntersectionObserver((entries) => entries.forEach(({ target, isIntersecting }) => {

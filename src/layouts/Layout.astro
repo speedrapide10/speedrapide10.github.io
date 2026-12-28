@@ -1,6 +1,7 @@
 ---
 import '../styles/global.css';
-import archivo from '@fontsource-variable/archivo/files/archivo-latin-wdth-normal.woff2?url';
+import display from '@fontsource-variable/hubot-sans/files/hubot-sans-latin-wdth-normal.woff2?url';
+import sans from '@fontsource-variable/mona-sans/files/mona-sans-latin-wght-normal.woff2?url';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import { EMAIL, GITHUB, LINKEDIN } from '../site';
@@ -57,8 +58,8 @@ const person = {
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="sitemap" href="/sitemap-index.xml" />
-    <link rel="preload" as="font" type="font/woff2" href={archivo} crossorigin />
-    <meta name="theme-color" content="#ffffff" />
+    {[display, sans].map((font) => <link rel="preload" as="font" type="font/woff2" href={font} crossorigin />)}
+    <meta name="theme-color" content="#5630e0" />
     <script type="application/ld+json" is:inline set:html={JSON.stringify(person)} />
     <script is:inline>
       // Runs before first paint: theme, and whether to play the boot screen (once per session).
@@ -68,7 +69,6 @@ const person = {
         var theme = read('localStorage', 'theme');
         var dark = theme === 'dark' || (theme !== 'light' && matchMedia('(prefers-color-scheme: dark)').matches);
         root.classList.add('js', dark ? 'dark' : 'light');
-        document.querySelector('meta[name=theme-color]').content = dark ? '#111111' : '#ffffff';
         if (!read('sessionStorage', 'booted') && !location.hash) {
           root.classList.add('booting');
           try { sessionStorage.setItem('booted', '1'); } catch (e) {}
@@ -78,14 +78,13 @@ const person = {
   </head>
   <body>
     <a class="skip" href="#main">{d.skip}</a>
-    <div class="boot" aria-hidden="true">
+    <div class="boot field" aria-hidden="true">
       <p>sysops@karem:~# boot</p>
       <div class="bar"><i></i></div>
     </div>
     <Header lang={lang} path={path ?? '/'} />
     <main id="main" tabindex="-1"><slot /></main>
     <Footer lang={lang} />
-    <div class="penguin" aria-hidden="true">🐧</div>
   </body>
 </html>
 
@@ -113,34 +112,4 @@ const person = {
   @keyframes boot-bar { from { transform: scaleX(0); } }
   @keyframes boot-out { to { opacity: 0; visibility: hidden; } }
   @media (prefers-reduced-motion: reduce) { :global(.booting) .boot { display: none; } }
-
-  .penguin { display: none; }
-  @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
-    .penguin {
-      display: block; position: fixed; top: 0; left: 0; z-index: 40;
-      font-size: 1.15rem; line-height: 1; pointer-events: none; user-select: none; opacity: 0;
-    }
-  }
 </style>
-
-<script>
-  // The penguin follows the pointer, a little behind and to the side so it never covers the target.
-  const penguin = document.querySelector<HTMLElement>('.penguin')!;
-  if (matchMedia('(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)').matches) {
-    let x = 0, y = 0, tx = 0, ty = 0, frame = 0;
-    const step = () => {
-      x += (tx - x) * 0.18;
-      y += (ty - y) * 0.18;
-      penguin.style.transform = `translate(${x}px, ${y}px)`;
-      frame = Math.abs(tx - x) + Math.abs(ty - y) > 0.3 ? requestAnimationFrame(step) : 0;
-    };
-    addEventListener('pointermove', (e) => {
-      if (!penguin.style.opacity) { x = e.clientX + 16; y = e.clientY + 18; }
-      tx = e.clientX + 16;
-      ty = e.clientY + 18;
-      penguin.style.opacity = '1';
-      frame ||= requestAnimationFrame(step);
-    }, { passive: true });
-    document.documentElement.addEventListener('pointerleave', () => { penguin.style.opacity = ''; });
-  }
-</script>
