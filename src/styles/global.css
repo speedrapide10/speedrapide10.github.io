@@ -1,7 +1,7 @@
 @import '@fontsource-variable/mona-sans/wght.css';
 @import '@fontsource-variable/jetbrains-mono/wght.css';
 
-/* Charcoal, soft white and indigo. Dark is the default; visitors can pick light or follow their system. */
+/* Charcoal, soft white and indigo. Follows the visitor's system; they can also pick light or dark. */
 :root {
   color-scheme: light;
   /* No pure black or pure white anywhere: the page stays easy on the eyes. */
@@ -29,21 +29,21 @@
 
 html.dark {
   color-scheme: dark;
-  /* Every grey carries some indigo. Neutral greys at this brightness look washed out. */
-  --bg: #26233f;
-  --panel: #322e54;
-  --ink: #eceaf8;
-  --muted: #bfb9de;
-  --line: #494375;
-  --edge: #7169ab;
-  --accent: #bcabff;
-  --signal: #ff967c;
-  --glow: #4f31cf;
-  --indigo: #5531dc;
-  --shine: #7857f2;
-  --night: #1c1932;
+  /* Every grey carries some indigo. Text and panels stand well clear of the page, or it looks washed out. */
+  --bg: #1a1632;
+  --panel: #292350;
+  --ink: #f4f2fd;
+  --muted: #c8c2ea;
+  --line: #443b7c;
+  --edge: #776cc0;
+  --accent: #c0b0ff;
+  --signal: #ff9075;
+  --glow: #4c2ae0;
+  --indigo: #5a35ee;
+  --shine: #7048f4;
+  --night: #110e24;
 }
-html.dark .field { --panel: #6645e8; --line: #8b72f2; }
+html.dark .field { --muted: #efebff; --panel: #6d4af6; --line: #957cff; }
 
 /* Two areas set their own colors. Everything inside reads the same variables. */
 .field {
@@ -51,7 +51,7 @@ html.dark .field { --panel: #6645e8; --line: #8b72f2; }
   background: var(--bg); color: var(--ink);
 }
 .invert {
-  --bg: var(--night); --ink: #eceaf8; --muted: #b3add0; --line: #453f6b; --accent: #bcabff; --signal: #ff967c; --ok: #86dcae;
+  --bg: var(--night); --ink: #f4f2fd; --muted: #b9b2dc; --line: #3d3568; --accent: #c0b0ff; --signal: #ff9075; --ok: #86dcae;
   background: var(--bg); color: var(--ink);
 }
 

@@ -1,12 +1,12 @@
 const system = matchMedia('(prefers-color-scheme: dark)');
 
 export function currentTheme(): string {
-  return document.documentElement.dataset.theme || 'dark';
+  return document.documentElement.dataset.theme || 'system';
 }
 
 /* The script in Layout.astro does the same before first paint. */
 function show(theme: string) {
-  const dark = theme === 'system' ? system.matches : theme !== 'light';
+  const dark = theme === 'system' ? system.matches : theme === 'dark';
   const root = document.documentElement;
   root.dataset.theme = theme;
   root.classList.toggle('dark', dark);

@@ -25,9 +25,9 @@ const inProject = path.startsWith('/projects/');
       <span class="theme" title={d.theme.label}>
         <span class="light"><Icon name="sun" /></span><span class="dark"><Icon name="moon" /></span><span class="system"><Icon name="system" /></span>
         <select aria-label={d.theme.label} autocomplete="off">
-          <option value="system">{d.theme.system}</option>
+          <option value="system" selected>{d.theme.system}</option>
           <option value="light">{d.theme.light}</option>
-          <option value="dark" selected>{d.theme.dark}</option>
+          <option value="dark">{d.theme.dark}</option>
         </select>
       </span>
     </div>

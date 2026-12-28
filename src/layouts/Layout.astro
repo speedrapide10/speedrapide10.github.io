@@ -60,7 +60,7 @@ const person = {
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="sitemap" href="/sitemap-index.xml" />
     <link rel="preload" as="font" type="font/woff2" href={sans} crossorigin />
-    <meta name="theme-color" content="#26233f" />
+    <meta name="theme-color" content="#1a1632" />
     <script type="application/ld+json" is:inline set:html={JSON.stringify(person)} />
     <script is:inline>
       // Runs before first paint: theme, and whether to play the boot screen (once per session).
@@ -68,7 +68,7 @@ const person = {
         var root = document.documentElement;
         var read = function (store, key) { try { return window[store].getItem(key); } catch (e) { return null; } };
         var theme = read('localStorage', 'theme');
-        if (theme !== 'light' && theme !== 'system') theme = 'dark';
+        if (theme !== 'light' && theme !== 'dark') theme = 'system';
         var dark = theme === 'system' ? matchMedia('(prefers-color-scheme: dark)').matches : theme === 'dark';
         root.dataset.theme = theme;
         if (!dark) document.querySelector('meta[name=theme-color]').content = '#f1f0f5';
