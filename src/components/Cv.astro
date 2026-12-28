@@ -1,0 +1,116 @@
+---
+import { getCollection } from 'astro:content';
+import Layout from '../layouts/Layout.astro';
+import Icon from './Icon.astro';
+import { EMAIL, GITHUB, LINKEDIN } from '../site';
+import { projectUrl, t, type Lang } from '../i18n';
+
+/* Built from the same text as the home page, so the two cannot disagree. Prints on A4. */
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const d = t(lang);
+const projects = (await getCollection('projects', (p) => p.id.startsWith(`${lang}/`))).sort((a, b) => a.data.order - b.data.order).slice(0, 3);
+const bare = (url: string) => url.replace(/^https:\/\/(www\.)?|\/$/g, '');
+const site = Astro.site!.href;
+---
+<Layout lang={lang} title={d.cv.title} description={d.cv.description} path="/cv/">
+  <article class="wrap cv">
+    <header>
+      <div>
+        <h1>Oussama Karem</h1>
+        <p class="role">{d.hero.role}</p>
+      </div>
+      <button class="btn primary" type="button" data-print><Icon name="file" size={18} />{d.cv.print}</button>
+    </header>
+    <ul class="contact">
+      <li><a href={`mailto:${EMAIL}`}>{EMAIL}</a></li>
+      {[site, LINKEDIN, GITHUB].map((u) => <li><a href={u}>{bare(u)}</a></li>)}
+    </ul>
+    <p class="lead">{d.hero.lead}</p>
+
+    <section>
+      <h2>{d.experience.title}</h2>
+      <div>
+        {d.experience.jobs.map((job) => (
+          <div class="job">
+            <div class="top"><h3>{job.role}</h3><p>{job.when}</p></div>
+            <p class="where">{job.where}</p>
+            <ul>{job.points.map((p) => <li>{p}</li>)}</ul>
+          </div>
+        ))}
+        <p class="job"><strong>{d.experience.earlier}.</strong> {d.experience.earlierText}</p>
+      </div>
+    </section>
+    <section>
+      <h2>{d.projects.title}</h2>
+      <dl>{projects.map((p) => <div><dt><a href={projectUrl(lang, p.id.split('/')[1])}>{p.data.title}</a></dt><dd>{p.data.summary}</dd></div>)}</dl>
+    </section>
+    <section class="whole">
+      <h2>{d.skills.title}</h2>
+      <dl class="rows">{d.skills.rows.map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
+    </section>
+    <section>
+      <h2>{d.skills.certs}</h2>
+      <dl class="rows">{d.skills.certList.map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
+    </section>
+    <section>
+      <h2>{d.experience.education}</h2>
+      <p>{d.experience.educationText}</p>
+    </section>
+    <section>
+      <h2>{d.experience.languages}</h2>
+      <p>{d.experience.languagesText}</p>
+    </section>
+  </article>
+</Layout>
+
+<style>
+  .cv { max-width: 62rem; padding-top: clamp(2rem, 5vw, 3.5rem); }
+  header, .top { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.25rem 1.5rem; }
+  header { align-items: center; gap: 1.25rem; }
+  .top { align-items: baseline; }
+  .top p { white-space: nowrap; }
+  @media (min-width: 48rem) { .top { flex-wrap: nowrap; } }
+  h1 { font-size: clamp(2.2rem, 1.6rem + 2.5vw, 3.4rem); }
+  .role { margin-top: 0.4rem; color: var(--accent); font-size: 1.25rem; font-weight: 600; }
+  .contact { display: flex; flex-wrap: wrap; gap: 0.4rem 1.5rem; margin-top: 1.25rem; list-style: none; padding: 0; }
+  .lead { margin-top: 1.5rem; max-width: 62ch; font-size: 1.1875rem; }
+  section { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 10fr); gap: 0.75rem 2rem; margin-top: 2.5rem; padding-top: 1.75rem; border-top: 1px solid var(--line); }
+  h2 { font-size: 1.375rem; letter-spacing: -0.015em; }
+  h3 { font-size: 1.1875rem; }
+  .job + .job { margin-top: 1.75rem; }
+  .top p, .where { color: var(--muted); }
+  .job ul { margin-top: 0.5rem; padding-left: 1.2rem; }
+  .job li::marker { color: var(--accent); }
+  dl, dd { margin: 0; }
+  dt { font-weight: 700; }
+  dl { display: grid; gap: 0.9rem; }
+  .rows { gap: 0.6rem; }
+  .rows > div { display: grid; grid-template-columns: minmax(0, 13rem) minmax(0, 1fr); gap: 0 1.5rem; }
+  [data-print] { display: none; }
+  :global(.js) [data-print] { display: inline-flex; }
+  @media (max-width: 48rem) { section, .rows > div { grid-template-columns: minmax(0, 1fr); } }
+
+  @page { size: A4; margin: 13mm 14mm; }
+  @media print {
+    .cv { max-width: none; padding: 0; font-size: 9.6pt; line-height: 1.42; }
+    h1 { font-size: 23pt; }
+    .role { font-size: 12.5pt; margin-top: 1mm; }
+    .contact { margin-top: 2.5mm; gap: 1mm 4.5mm; font-size: 9pt; }
+    .lead { font-size: 10.5pt; margin-top: 3mm; max-width: none; }
+    section { grid-template-columns: 33mm minmax(0, 1fr); margin-top: 4mm; padding-top: 3.5mm; gap: 0 5mm; }
+    h2 { font-size: 11.5pt; }
+    h3 { font-size: 10.5pt; }
+    .top { flex-wrap: nowrap; }
+    .job, .whole { break-inside: avoid; }
+    .job + .job { margin-top: 3.2mm; }
+    .job ul { margin-top: 1mm; }
+    dl { gap: 1.6mm; }
+    .rows { gap: 0.8mm; }
+    .rows > div { grid-template-columns: 42mm minmax(0, 1fr); break-inside: avoid; }
+  }
+</style>
+
+<script>
+  document.querySelector('[data-print]')!.addEventListener('click', () => print());
+</script>

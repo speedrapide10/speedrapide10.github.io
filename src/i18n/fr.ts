@@ -21,8 +21,7 @@ export const fr: Dict = {
     role: 'Ingénieur réseau et sécurité au Maroc',
     lead: "J’exploite des infrastructures Linux et j’automatise ce qui les entoure : un changement est relu avant d’être appliqué, et un serveur en panne reste un simple contretemps.",
     email: "M’écrire",
-    cv: 'Télécharger le CV',
-    cvFallback: 'LinkedIn',
+    cv: 'CV',
   },
   terminal: {
     title: 'Terminal',
@@ -89,6 +88,7 @@ export const fr: Dict = {
     intro: "Des outils construits par nécessité, et que j’utilise toujours.",
     smaller: 'Autres outils',
     read: 'Lire l’étude de cas',
+    contents: 'Sur cette page',
     source: 'Code source',
     private: 'Sur demande. Je peux vous le présenter.',
     back: 'Tous les projets',
@@ -186,6 +186,11 @@ export const fr: Dict = {
     text: 'Une question sur un projet, ou envie d’échanger sur l’infrastructure ? L’e-mail est le moyen le plus rapide de me joindre.',
     copy: "Copier l’adresse",
     copied: 'Copié',
+  },
+  cv: {
+    title: 'CV d’Oussama Karem, ingénieur réseau et sécurité',
+    description: 'Expérience, compétences, certifications et projets d’Oussama Karem, ingénieur réseau et sécurité au Maroc.',
+    print: 'Imprimer ou enregistrer en PDF',
   },
   footer: { build: 'Build', source: 'Code source du site', top: 'Haut de page' },
   notFound: {

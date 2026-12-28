@@ -113,6 +113,20 @@ code { font-family: var(--mono); font-size: 0.92em; }
 .btn.primary:hover { border-color: var(--accent); }
 .field .btn.primary { background: var(--paper); color: var(--indigo); }
 
+/* A lit panel for the drawings. The light follows the pointer. */
+.show {
+  position: relative; display: grid; place-items: center; overflow: hidden;
+  border: 1px solid var(--line); border-radius: var(--round);
+  background: radial-gradient(ellipse 70% 90% at 15% 0, color-mix(in srgb, var(--glow) 75%, transparent), transparent), var(--panel);
+  transition: border-color 0.25s;
+}
+.show::before {
+  content: ''; position: absolute; inset: 0; opacity: 0; transition: opacity 0.4s;
+  background: radial-gradient(circle 16rem at var(--mx, 50%) var(--my, 50%), color-mix(in srgb, var(--accent) 22%, transparent), transparent);
+}
+.show svg { position: relative; }
+@media (hover: hover) { :is(li, .next, .show):hover > .show::before, .show:hover::before { opacity: 1; } }
+
 .tags { display: flex; flex-wrap: wrap; gap: 0.5rem; list-style: none; padding: 0; }
 .tags li { padding: 0.25rem 0.8rem; border: 1px solid var(--line); border-radius: 99px; background: var(--panel); font-size: 0.975rem; }
 
@@ -142,7 +156,8 @@ code { font-family: var(--mono); font-size: 0.92em; }
 }
 
 @media print {
-  .site-header, .terminal, .boot, .tux, .skip { display: none !important; }
-  html, body { background: #fff; color: #000; }
+  html, html.dark { color-scheme: light; --bg: #fff; --panel: #fff; --ink: #16141f; --muted: #45414f; --line: #c9c6d3; --edge: #c9c6d3; --accent: #35199c; }
+  .site-header, .terminal, .boot, .stage, .skip, footer, .btn { display: none !important; }
   body::before { display: none; }
+  a { text-decoration: none; }
 }

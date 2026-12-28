@@ -1,10 +1,13 @@
 ---
-/* Decorative line drawings for the three main projects. Each plays its idea once when it comes into view, and again on hover. */
+/* Decorative line drawings, one per project. Each plays its idea once when it comes into view, and again on hover. */
 interface Props { slug: string }
 const { slug } = Astro.props;
 const rows = [30, 85, 140];
 const cols = [150, 218, 286];
 const records = [84, 58, 96, 70, 88];
+const stacks = [58, 85, 112];
+// Bulk changes: 1 needs the change, 0 already has it and is left alone.
+const vms = [[1, 1, 0, 1, 1, 0], [1, 0, 1, 1, 0, 1], [0, 1, 1, 0, 1, 1]];
 ---
 {slug === 'ansible-fleet' && (
   <svg viewBox="0 0 332 170" aria-hidden="true" data-diagram>
@@ -39,6 +42,54 @@ const records = [84, 58, 96, 70, 88];
     <rect class="node off" x="230" y="35" width="100" height="100" rx="12" />
   </svg>
 )}
+{slug === 'portainer-dr' && (
+  <svg viewBox="0 0 332 170" aria-hidden="true" data-diagram>
+    <path class="edge" d="M88 85h156" />
+    <path class="packet" d="M88 85h156" pathLength="100" />
+    <rect class="node" x="2" y="30" width="86" height="110" rx="10" />
+    <rect class="node off" x="244" y="30" width="86" height="110" rx="10" />
+    {stacks.map((y, i) => <><path class="record" d={`M20 ${y}h50`} /><path class="record copy" style={`--d:${1.2 + i * 0.3}s`} d={`M262 ${y}h50`} pathLength="100" /></>)}
+    {[130, 166, 202].map((x, i) => <circle class="commit" style={`--d:${0.4 + i * 0.25}s`} cx={x} cy="85" r="8" />)}
+  </svg>
+)}
+{slug === 'hss-import' && (
+  <svg viewBox="0 0 332 170" aria-hidden="true" data-diagram>
+    <path class="edge" d="M44 85h64m116 0h20" />
+    <path class="packet" d="M44 85h64" pathLength="100" />
+    <rect class="node ink" x="2" y="64" width="42" height="42" rx="9" />
+    <path class="mark" d="m15 78 7 7-7 7m11 0h7" />
+    <circle class="edge" cx="166" cy="85" r="56" />
+    <path class="timer" d="M166 29a56 56 0 1 1-.01 0" pathLength="100" />
+    <path class="hand" d="M166 85V50" />
+    <path class="hand still" d="M166 85h22" />
+    <rect class="node" x="244" y="42" width="86" height="86" rx="12" />
+    <path class="lock" d="M275 83v-9a12 12 0 0 1 24 0v9m-30 0h36v24h-36z" />
+  </svg>
+)}
+{slug === 'proxmox-vm-script' && (
+  <svg viewBox="0 0 332 170" aria-hidden="true" data-diagram>
+    {vms.map((row, y) => row.map((on, x) => (
+      <g transform={`translate(${2 + x * 56.500} ${8 + y * 56})`}>
+        <rect class="node" width="45" height="42" rx="8" />
+        {on ? <rect class="node ink pick" style={`--d:${0.3 + (x + y) * 0.13}s`} width="45" height="42" rx="8" /> : <circle class="led" cx="22.500" cy="21" r="3.500" />}
+        {on ? <path class="mark pick" style={`--d:${0.45 + (x + y) * 0.13}s`} d="m15 21 6 6 10-12" /> : null}
+      </g>
+    )))}
+  </svg>
+)}
+{slug === 'forgejo-mirror-fix' && (
+  <svg viewBox="0 0 332 170" aria-hidden="true" data-diagram>
+    <path class="edge" d="M106 58c36-22 84-22 120 0m0 54c-36 22-84 22-120 0" />
+    <path class="packet" d="M106 58c36-22 84-22 120 0" pathLength="100" />
+    <path class="packet late" d="M226 112c-36 22-84 22-120 0" pathLength="100" />
+    <path class="edge" d="m216 47 11 11-14 4m-97 61-11-11 14-4" />
+    <rect class="node ink" x="2" y="35" width="96" height="100" rx="12" />
+    <rect class="node" x="234" y="35" width="96" height="100" rx="12" />
+    <path class="mark" d="M32 62v46m0-20c22 0 34-4 34-16m0-10v10" />
+    <path class="branch" d="M264 62v46m0-20c22 0 34-4 34-16m0-10v10" />
+    <g class="key"><circle cx="157" cy="85" r="8" /><path d="M165 85h20m-6 0v7" /></g>
+  </svg>
+)}
 <style>
   svg { width: 100%; height: auto; --edge: color-mix(in srgb, var(--ink) 45%, transparent); }
   path { fill: none; stroke-linecap: round; stroke-linejoin: round; }
@@ -51,6 +102,23 @@ const records = [84, 58, 96, 70, 88];
   .record { stroke: var(--edge); stroke-width: 5; }
   .drift { stroke: var(--signal); }
   .cross { stroke: var(--signal); stroke-width: 2.5; }
+  circle.edge { fill: var(--bg); }
+  .commit { fill: var(--accent); }
+  .timer { stroke: var(--accent); stroke-width: 5; stroke-dasharray: 100 200; stroke-dashoffset: 28; }
+  .hand { stroke: var(--ink); stroke-width: 3; transform-origin: 166px 85px; }
+  .lock, .branch { stroke: var(--ink); stroke-width: 3; }
+  .key circle { fill: none; stroke: var(--accent); stroke-width: 3.5; }
+  .key path { stroke: var(--accent); stroke-width: 3.5; }
+  .play .copy { stroke-dasharray: 100 200; animation: draw 0.4s var(--d) ease-out backwards; }
+  .play .commit { animation: pop 0.4s var(--d) ease-out backwards; transform-box: fill-box; transform-origin: center; }
+  .play .timer { animation: drain 2.4s 0.8s ease-in-out backwards; }
+  .play .hand:not(.still) { animation: turn 2.4s 0.8s ease-in-out backwards; }
+  .play .pick { animation: pop 0.35s var(--d) ease-out backwards; transform-box: fill-box; transform-origin: center; }
+  .play .late { animation-delay: 0.6s; }
+  .play .key { animation: pop 0.5s 0.2s ease-out backwards; transform-box: fill-box; transform-origin: center; }
+  @keyframes pop { from { opacity: 0; transform: scale(0.4); } }
+  @keyframes drain { from { stroke-dashoffset: 0; } }
+  @keyframes turn { from { transform: rotate(-101deg); } }
   .packet, .ping { stroke: var(--ink); stroke-width: 4; stroke-dasharray: 9 200; stroke-dashoffset: 10; opacity: 0; }
   .play .packet { animation: travel 1.7s ease-in-out 2; }
   .play .led { animation: led 1.7s var(--d) 2 backwards; }
@@ -72,6 +140,6 @@ const records = [84, 58, 96, 70, 88];
   }), { threshold: 0.6 });
   document.querySelectorAll('[data-diagram]').forEach((el) => {
     seen.observe(el);
-    el.closest('li')?.addEventListener('pointerenter', () => play(el));
+    el.closest('li, .next')?.addEventListener('pointerenter', () => play(el));
   });
 </script>

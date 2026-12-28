@@ -34,6 +34,9 @@ for (const [page, body] of html) {
     else if (hash && !html.get(target)?.includes(`id="${hash}"`)) errors.push(`${page}: missing anchor ${url}`);
   }
 
+  const image = body.match(/property="og:image" content="https:\/\/[^/]+([^"]+)"/)?.[1];
+  if (!image || !resolve(image)) errors.push(`${page}: missing share image ${image}`);
+
   if (!is404) {
     const twin = page.startsWith('fr/') ? page.slice(3) : join('fr', page);
     if (!html.has(twin)) errors.push(`${page}: no translation at ${twin}`);

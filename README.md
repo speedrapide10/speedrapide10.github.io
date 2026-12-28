@@ -35,7 +35,8 @@ Work on `dev`, look at the preview, then open a pull request to `WebHost-2025`.
 | A project page | `src/content/projects/{en,fr}/<name>.md` |
 | Email and profile links | `src/site.ts` |
 | Colours and type | the variables at the top of `src/styles/global.css` |
-| The CV | add `public/cv.pdf`: the button and `/cv` switch to it. Without it, they point to LinkedIn |
+| The CV | nothing to do: `/cv/` is built from the same text as the home page and prints on A4 |
+| Share images | `npm run build`, then `python3 scripts/share-images.py` after changing a project title or drawing |
 
 A project needs both language files with the same name. `npm run check` fails if one is missing.
 

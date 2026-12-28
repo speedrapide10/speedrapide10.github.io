@@ -20,8 +20,7 @@ export const en = {
     role: 'Network and security engineer in Morocco',
     lead: 'I run Linux infrastructure and automate the work around it, so that a change is reviewed before it lands and a dead server is an inconvenience.',
     email: 'Email me',
-    cv: 'Download CV',
-    cvFallback: 'LinkedIn',
+    cv: 'CV',
   },
   terminal: {
     title: 'Terminal',
@@ -88,6 +87,7 @@ export const en = {
     intro: 'Things I built because I needed them, and still run.',
     smaller: 'Other tools',
     read: 'Read the case study',
+    contents: 'On this page',
     source: 'Source',
     private: 'On request. I can walk you through it.',
     back: 'All projects',
@@ -185,6 +185,11 @@ export const en = {
     text: 'Questions about a project, or want to compare notes on infrastructure? Email is the quickest way to reach me.',
     copy: 'Copy address',
     copied: 'Copied',
+  },
+  cv: {
+    title: 'CV of Oussama Karem, network and security engineer',
+    description: 'Experience, skills, certifications and projects of Oussama Karem, network and security engineer in Morocco.',
+    print: 'Print or save as PDF',
   },
   footer: { build: 'Build', source: 'Source of this site', top: 'Back to top' },
   notFound: {

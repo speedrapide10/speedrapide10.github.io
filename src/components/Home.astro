@@ -6,8 +6,8 @@ import Terminal from './Terminal.astro';
 import Lab from './Lab.astro';
 import Diagram from './Diagram.astro';
 import Penguin from './Penguin.astro';
-import { EMAIL, GITHUB, HAS_CV, LINKEDIN } from '../site';
-import { projectUrl, t, type Lang } from '../i18n';
+import { EMAIL, GITHUB, LINKEDIN } from '../site';
+import { home, projectUrl, t, type Lang } from '../i18n';
 
 interface Props { lang: Lang }
 const { lang } = Astro.props;
@@ -22,9 +22,8 @@ const groups = [projects.slice(0, 3), projects.slice(3)];
     <ul class="tags">{d.hero.facts.map((f) => <li>{f}</li>)}</ul>
     <div class="actions">
       <a class="btn primary" href={`mailto:${EMAIL}`}><Icon name="mail" />{d.hero.email}</a>
-      {HAS_CV
-        ? <a class="btn" href="/cv.pdf" download="Oussama-Karem-CV.pdf"><Icon name="file" size={18} />{d.hero.cv}</a>
-        : <a class="btn" href={LINKEDIN}><Icon name="linkedin" size={18} />{d.hero.cvFallback}</a>}
+      <a class="btn" href={`${home(lang)}cv/`}><Icon name="file" size={18} />{d.hero.cv}</a>
+      <a class="btn" href={LINKEDIN}><Icon name="linkedin" size={18} />LinkedIn</a>
       <a class="btn" href={GITHUB}><Icon name="github" size={18} />GitHub</a>
     </div>
     <div class="field stage"><Penguin /><Terminal lang={lang} /></div>
@@ -38,7 +37,7 @@ const groups = [projects.slice(0, 3), projects.slice(3)];
         const slug = p.id.split('/')[1];
         return (
           <li class="rise">
-            <div class="show"><Diagram slug={slug} /></div>
+            <div class="show" style={`view-transition-name: ${slug}-art`}><Diagram slug={slug} /></div>
             <div class="about">
               <h3 style={`view-transition-name: ${slug}`}><a href={projectUrl(lang, slug)}>{p.data.title}</a></h3>
               <div>
@@ -58,6 +57,7 @@ const groups = [projects.slice(0, 3), projects.slice(3)];
           const slug = p.id.split('/')[1];
           return (
             <li>
+              <div class="show" style={`view-transition-name: ${slug}-art`}><Diagram slug={slug} /></div>
               <h4 style={`view-transition-name: ${slug}`}><a href={projectUrl(lang, slug)}>{p.data.title}</a></h4>
               <p>{p.data.summary}</p>
             </li>
@@ -142,14 +142,13 @@ const groups = [projects.slice(0, 3), projects.slice(3)];
   .actions { display: flex; flex-wrap: wrap; gap: 0.65rem; margin-top: 1.75rem; }
 
   /* The terminal gets a stage of its own, with a penguin looking over it. */
-  .stage, .show { border-radius: var(--round); }
-  .stage { margin-top: clamp(3rem, 7vw, 5rem); padding: clamp(1.25rem, 4vw, 3rem) clamp(1rem, 7vw, 6rem) clamp(1rem, 5vw, 3.5rem); background: radial-gradient(ellipse at 75% 0, #6a4ddb, transparent 60%), var(--indigo); }
+  .stage { border-radius: var(--round); margin-top: clamp(3rem, 7vw, 5rem); padding: clamp(1.25rem, 4vw, 3rem) clamp(1rem, 7vw, 6rem) clamp(1rem, 5vw, 3.5rem); background: radial-gradient(ellipse at 75% 0, #6a4ddb, transparent 60%), var(--indigo); }
   .stage :global(.tux) { width: clamp(10rem, 22vw, 15rem); margin-left: auto; margin-right: 8%; }
   .stage :global(.terminal) { box-shadow: 0 1.5rem 3rem rgb(20 10 60 / 0.35); }
 
   .featured { display: grid; gap: clamp(4rem, 8vw, 6.5rem); margin-top: 2.75rem; }
   .featured > li, .small li { position: relative; }
-  .show { display: grid; place-items: center; padding: clamp(2rem, 6vw, 4.5rem) clamp(1.25rem, 8vw, 7rem); border: 1px solid var(--line); background: radial-gradient(ellipse 70% 90% at 15% 0, color-mix(in srgb, var(--glow) 75%, transparent), transparent), var(--panel); transition: border-color 0.25s; }
+  .show { padding: clamp(2rem, 6vw, 4.5rem) clamp(1.25rem, 8vw, 7rem); }
   .show :global(svg) { max-width: 38rem; }
   .featured > li:hover .show { border-color: var(--accent); }
   .about { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 1rem clamp(2rem, 5vw, 4rem); margin-top: 1.75rem; padding-inline: clamp(0rem, 1.5vw, 1rem); }
@@ -165,8 +164,10 @@ const groups = [projects.slice(0, 3), projects.slice(3)];
   .others { margin-top: clamp(4rem, 8vw, 6.5rem); }
   .others > h3 { font-size: 1.6rem; }
   .small { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
-  .small li { padding: 1.4rem 1.5rem 1.5rem; border: 1px solid var(--line); border-radius: var(--round); background: var(--panel); transition: border-color 0.25s; }
-  .small li:hover { border-color: var(--accent); }
+  .small { row-gap: 2.5rem; }
+  .small .show { margin-bottom: 1.1rem; padding: 1.75rem 2rem; }
+  .small .show :global(svg) { max-width: 15rem; }
+  .small li:hover .show { border-color: var(--accent); }
   .small h4 { font-size: 1.2rem; }
   .small p { margin-top: 0.5rem; color: var(--muted); }
 

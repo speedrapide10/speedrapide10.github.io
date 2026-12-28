@@ -1,6 +1,7 @@
 ---
 import { render, type CollectionEntry } from 'astro:content';
 import Layout from '../layouts/Layout.astro';
+import Diagram from './Diagram.astro';
 import Icon from './Icon.astro';
 import { EMAIL } from '../site';
 import { home, projectUrl, t, type Lang } from '../i18n';
@@ -8,28 +9,42 @@ import { home, projectUrl, t, type Lang } from '../i18n';
 interface Props { lang: Lang; project: CollectionEntry<'projects'>; next: CollectionEntry<'projects'> }
 const { lang, project, next } = Astro.props;
 const d = t(lang);
-const { Content } = await render(project);
+const { Content, headings } = await render(project);
 const slug = (p: CollectionEntry<'projects'>) => p.id.split('/')[1];
 const { title, summary, stack, repo } = project.data;
 ---
-<Layout lang={lang} title={`${title}, Oussama Karem`} description={summary} path={`/projects/${slug(project)}/`}>
+<Layout lang={lang} title={`${title}, Oussama Karem`} description={summary} path={`/projects/${slug(project)}/`} image={`/og/${lang}-${slug(project)}.png`}>
   <article>
     <header><div class="wrap">
     <a class="back" href={`${home(lang)}#projects`}>{d.projects.back}</a>
     <h1 style={`view-transition-name: ${slug(project)}`}>{title}</h1>
     <p class="summary">{summary}</p>
     <ul class="tags" aria-label={d.projects.stack}>{stack.map((s) => <li>{s}</li>)}</ul>
+      <div class="show art" style={`view-transition-name: ${slug(project)}-art`}><Diagram slug={slug(project)} /></div>
     </div></header>
     <div class="wrap cols">
       <div class="body"><Content /></div>
       <aside>
+        <nav class="toc" aria-label={d.projects.contents}>
+          <h2>{d.projects.contents}</h2>
+          <ul>{headings.filter((h) => h.depth === 2).map((h) => <li><a href={`#${h.slug}`}>{h.text}</a></li>)}</ul>
+        </nav>
         <h2>{d.projects.source}</h2>
         {repo ? <p><a href={repo}>{new URL(repo).pathname.slice(1)}</a></p> : <p>{d.projects.private}</p>}
         <h2>{d.projects.talk}</h2>
         <a class="btn primary" href={`mailto:${EMAIL}?subject=${encodeURIComponent(title)}`}><Icon name="mail" />{d.hero.email}</a>
       </aside>
     </div>
-    <div class="wrap"><p class="next">{d.projects.next}<br /><a href={projectUrl(lang, slug(next))}>{next.data.title}</a></p></div>
+    <div class="wrap">
+      <div class="next">
+        <div>
+          <p>{d.projects.next}</p>
+          <h2><a href={projectUrl(lang, slug(next))}>{next.data.title}</a></h2>
+          <p class="about">{next.data.summary}</p>
+        </div>
+        <div class="show"><Diagram slug={slug(next)} /></div>
+      </div>
+    </div>
   </article>
 </Layout>
 
@@ -55,8 +70,32 @@ const { title, summary, stack, repo } = project.data;
   aside h2:first-child { margin-top: 0; }
   aside { position: sticky; top: 6rem; }
   aside .btn { margin-top: 0.4rem; }
-  .next { margin-top: var(--gap); color: var(--muted); }
-  .next a { font-size: clamp(1.6rem, 1.2rem + 1.4vw, 2.25rem); font-weight: 750; letter-spacing: -0.025em; line-height: 1.3; color: var(--ink); }
-  .next a:hover { color: var(--accent); }
-  @media (max-width: 56rem) { .cols { grid-template-columns: minmax(0, 1fr); } aside { position: static; } }
+  .art { margin-top: clamp(2rem, 5vw, 3.5rem); padding: clamp(2rem, 6vw, 4.5rem) clamp(1.25rem, 8vw, 7rem); }
+  .art :global(svg) { max-width: 38rem; }
+  .toc { margin-bottom: 2rem; }
+  .toc ul { list-style: none; padding: 0; border-left: 2px solid var(--line); }
+  .toc a { display: block; margin-left: -2px; padding: 0.3rem 0 0.3rem 1rem; border-left: 2px solid transparent; color: var(--muted); text-decoration: none; }
+  .toc a:hover { color: var(--ink); }
+  .toc a[aria-current] { border-color: var(--accent); color: var(--ink); font-weight: 600; }
+  .next { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 1.5rem clamp(1.5rem, 4vw, 3.5rem); align-items: center; margin-top: var(--gap); padding-top: clamp(2.5rem, 5vw, 4rem); border-top: 1px solid var(--line); }
+  .next p { color: var(--muted); }
+  .next h2 { margin-block: 0.4rem 0.8rem; font-size: clamp(1.6rem, 1.3rem + 1.1vw, 2.1rem); }
+  .next a { text-decoration: none; }
+  .next a::after { content: ''; position: absolute; inset: 0; }
+  .next .show { padding: 2rem; }
+  .next .show :global(svg) { max-width: 18rem; }
+  .next:hover .show { border-color: var(--accent); }
+  @media (max-width: 56rem) { .cols { grid-template-columns: minmax(0, 1fr); } aside { position: static; } .toc { display: none; } .next { grid-template-columns: minmax(0, 1fr); } }
 </style>
+
+<script>
+  // Marks the part being read in the list of contents.
+  const links = new Map([...document.querySelectorAll<HTMLAnchorElement>('.toc a')].map((a) => [decodeURIComponent(a.hash.slice(1)), a]));
+  const heads = [...links.keys()].map((id) => document.getElementById(id)!);
+  const mark = () => {
+    const now = heads.filter((h) => h.getBoundingClientRect().top < 180).pop() ?? heads[0];
+    links.forEach((a, id) => { if (id === now.id) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); });
+  };
+  addEventListener('scroll', mark, { passive: true });
+  mark();
+</script>

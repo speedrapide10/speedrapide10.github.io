@@ -1,7 +1,6 @@
 import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
-import { existsSync } from 'node:fs';
-import { appendFile, readdir, readFile, writeFile } from 'node:fs/promises';
+import { readdir, readFile, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -24,12 +23,6 @@ function cloudflarePages() {
             html.replace(/<script(?![^>]*(?:data-cfasync|application\/ld\+json))/g, '<script data-cfasync="false"'),
           );
         }
-
-        // /cv serves the PDF once public/cv.pdf exists, and LinkedIn until then.
-        const cv = existsSync(join(dist, 'cv.pdf'))
-          ? '/cv /cv.pdf 302\n'
-          : '/cv https://www.linkedin.com/in/oussama-karem/ 302\n/cv.pdf https://www.linkedin.com/in/oussama-karem/ 302\n';
-        await appendFile(join(dist, '_redirects'), cv);
       },
     },
   };
