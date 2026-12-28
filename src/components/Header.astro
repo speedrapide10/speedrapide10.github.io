@@ -12,7 +12,7 @@ const inProject = path.startsWith('/projects/');
 ---
 <header class="site-header">
   <div class="bar">
-    <a class="brand" href={`${base}#top`}>Oussama Karem</a>
+    <a class="brand" href={`${base}#top`}><svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="16" /><path d="m15 20 13 12-13 12M34 45h16" /></svg><span>Oussama Karem</span></a>
     <nav aria-label={d.menu}>
       <a class="home" href={`${base}#top`} aria-label={d.home} title={d.home}><Icon name="home" /></a>
       {links.map(([id, label]) => (
@@ -42,7 +42,12 @@ const inProject = path.startsWith('/projects/');
     mask-image: linear-gradient(#000 60%, transparent);
   }
   .bar { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; gap: 1rem; padding: 0.9rem clamp(1.25rem, 2.5vw, 2rem); }
-  .brand { justify-self: start; text-decoration: none; font-weight: 800; font-size: 1.3rem; letter-spacing: -0.02em; padding-block: 0.4rem; }
+  .brand { display: flex; align-items: center; justify-self: start; white-space: nowrap; text-decoration: none; font-weight: 800; font-size: 1.3rem; letter-spacing: -0.02em; padding-block: 0.4rem; }
+  .brand svg { flex: none; width: 2.4rem; height: 2.4rem; fill: var(--brand); }
+  .brand path { fill: none; stroke: var(--paper); stroke-width: 7; stroke-linecap: round; stroke-linejoin: round; }
+  .brand span { max-width: 12rem; padding-left: 0.7rem; overflow: hidden; transition: max-width 0.35s, padding 0.35s, opacity 0.25s; }
+  /* Where the page itself opens with the name, the header adds it only once that one has scrolled away. */
+  :global(html:has([data-name])) .site-header:not(.past) .brand span { max-width: 0; padding-left: 0; opacity: 0; }
   nav, .tools { display: flex; align-items: center; }
   nav { gap: 0.2rem; padding: 0.3rem; border: 1px solid var(--edge); border-radius: 99px; background: var(--panel); box-shadow: 0 8px 28px rgb(8 18 40 / 0.28); }
   nav a { display: flex; align-items: center; gap: 0.5rem; min-height: 2.6rem; padding: 0 0.95rem; border-radius: 99px; text-decoration: none; font-weight: 600; font-size: 1rem; transition: none; }
@@ -91,6 +96,10 @@ const inProject = path.startsWith('/projects/');
     .full { display: none; }
     .short { display: inline; }
   }
+  /* No room for the name: the icon stands alone. */
+  @media (max-width: 23rem), (max-width: 72rem) and (max-height: 30rem) {
+    .site-header .brand span { max-width: 0; padding-left: 0; opacity: 0; }
+  }
   @media (max-width: 23rem) { nav a { padding: 0 0.15rem; font-size: 0.65rem; letter-spacing: -0.02em; } }
 </style>
 
@@ -102,6 +111,9 @@ const inProject = path.startsWith('/projects/');
   theme.addEventListener('change', () => applyTheme(theme.value));
   addEventListener('themechange', sync);
   sync();
+
+  const name = document.querySelector('[data-name]');
+  if (name) new IntersectionObserver(([e]) => document.querySelector('.site-header')!.classList.toggle('past', !e.isIntersecting), { rootMargin: '-64px 0px 0px' }).observe(name);
 
   const links = new Map([...document.querySelectorAll<HTMLAnchorElement>('.site-header nav a')].map((a) => [a.hash.slice(1), a]));
   const spy = new IntersectionObserver((entries) => entries.forEach(({ target, isIntersecting }) => {

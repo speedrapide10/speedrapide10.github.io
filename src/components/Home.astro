@@ -21,7 +21,7 @@ const groups = [projects.slice(0, 3), projects.slice(3)];
 <Layout lang={lang} title={d.meta.title} description={d.meta.description} path="/">
   <section class="wrap hero" id="top">
     <p class="status"><i aria-hidden="true"></i>{d.place}<span class="clock" hidden> <time data-clock></time></span></p>
-    <h1><span>Oussama</span> <span class="outline">Karem</span></h1>
+    <h1 data-name><span>Oussama</span> <span class="outline">Karem</span></h1>
     <p class="title">{d.hero.title}</p>
     <p class="lead">{d.hero.intro[0]} <code>{d.hero.employer}</code>, {d.hero.intro[1]}</p>
     <ul class="tags">{d.hero.facts.map((f) => <li>{f}</li>)}</ul>
