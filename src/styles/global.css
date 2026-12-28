@@ -5,15 +5,18 @@
 /* Black, white and indigo. */
 :root {
   color-scheme: light;
-  --bg: #ffffff;
-  --ink: #12101a;
-  --muted: #595666;
-  --line: #dbd9e4;
-  --accent: #5630e0;
-  --on-accent: #ffffff;
-  --signal: #d93a1a;
-  --indigo: #5630e0;
-  --mark: #d6ccff;
+  /* No pure black or pure white anywhere: the page stays easy on the eyes. */
+  --bg: #efeef4;
+  --ink: #27243a;
+  --muted: #575369;
+  --line: #cfccdc;
+  --accent: #4122b0;
+  --on-accent: #f1effa;
+  --signal: #b83216;
+  --indigo: #4122b0;
+  --mark: #cfc5f7;
+  --night: #24222f;
+  --paper: #f1effa;
 
   --sans: 'Mona Sans Variable', system-ui, sans-serif;
   --display: 'Hubot Sans Variable', system-ui, sans-serif;
@@ -25,22 +28,22 @@
 
 html.dark {
   color-scheme: dark;
-  --bg: #100f16;
-  --ink: #f2f1f7;
-  --muted: #a9a6b8;
-  --line: #34313f;
-  --accent: #b7a6ff;
-  --on-accent: #12101a;
-  --signal: #ff7d5e;
+  --bg: #1d1b26;
+  --ink: #dddae8;
+  --muted: #a5a1b6;
+  --line: #413e50;
+  --accent: #b9abf5;
+  --on-accent: #24222f;
+  --signal: #f58a70;
 }
 
 /* Two areas keep their own colors in both themes. Everything inside reads the same variables. */
 .field {
-  --bg: var(--indigo); --ink: #ffffff; --muted: #e2dbff; --line: #9279f2; --accent: #ffffff; --on-accent: #5630e0; --signal: #ffc2b0;
+  --bg: var(--indigo); --ink: var(--paper); --muted: #d3caf5; --line: #7f66d9; --accent: var(--paper); --on-accent: var(--indigo); --signal: #ffc2b0;
   background: var(--bg); color: var(--ink);
 }
 .invert {
-  --bg: #12101a; --ink: #f2f1f7; --muted: #a9a6b8; --line: #3a3746; --accent: #b7a6ff; --on-accent: #12101a; --signal: #ff7d5e; --ok: #8fd6ae;
+  --bg: var(--night); --ink: #dddae8; --muted: #a5a1b6; --line: #464358; --accent: #b9abf5; --on-accent: var(--night); --signal: #f58a70; --ok: #8fd0ab;
   background: var(--bg); color: var(--ink);
 }
 
@@ -67,16 +70,16 @@ h3 { font-size: 1.375rem; }
 p { text-wrap: pretty; }
 a { color: inherit; text-underline-offset: 0.22em; text-decoration-thickness: 1px; transition: background-color 0.15s, color 0.15s; }
 /* Links are marked with a highlighter. Inside the indigo areas the marker is white. */
-a:hover { background: var(--mark); color: #12101a; }
-.field a:hover { background: #fff; color: var(--indigo); }
+a:hover { background: var(--mark); color: var(--night); }
+.field a:hover { background: var(--paper); color: var(--indigo); }
 button, input { font: inherit; color: inherit; }
 button { cursor: pointer; }
 svg { display: block; flex: none; }
 code { font-family: var(--mono); font-size: 0.92em; }
 
 :focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
-::selection { background: var(--mark); color: #12101a; }
-.field ::selection { background: #fff; color: var(--indigo); }
+::selection { background: var(--mark); color: var(--night); }
+.field ::selection { background: var(--paper); color: var(--indigo); }
 [hidden] { display: none !important; }
 
 .wrap { max-width: 84rem; margin-inline: auto; padding-inline: var(--pad); }
@@ -98,8 +101,8 @@ code { font-family: var(--mono); font-size: 0.92em; }
   text-underline-offset: 0.3em;
 }
 .btn.primary { padding: 0 1.4rem; border-radius: var(--radius); background: var(--ink); color: var(--bg); text-decoration: none; }
-.btn.primary:hover { background: var(--mark); color: #12101a; }
-.field .btn.primary:hover { background: #12101a; color: #fff; }
+.btn.primary:hover { background: var(--mark); color: var(--night); }
+.field .btn.primary:hover { background: var(--night); color: var(--paper); }
 
 /* Content rises gently as it scrolls into view. Browsers without scroll timelines simply show it. */
 @media (prefers-reduced-motion: no-preference) {

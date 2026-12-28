@@ -10,7 +10,7 @@ const other: Lang = lang === 'en' ? 'fr' : 'en';
 const links = Object.entries(d.nav);
 const themes = [['light', 'sun'], ['system', 'monitor'], ['dark', 'moon']] as const;
 ---
-<header class="site-header field">
+<header class="site-header">
   <div class="wrap bar">
     <a class="brand" href={base}>O.Karem</a>
     <button class="toggle" type="button" aria-expanded="false" aria-controls="nav"><Icon name="menu" />{d.menu}</button>
@@ -33,42 +33,41 @@ const themes = [['light', 'sun'], ['system', 'monitor'], ['dark', 'moon']] as co
 </header>
 
 <style>
-  .site-header { position: sticky; top: 0; z-index: 30; }
-  .site-header:not(.field) { background: var(--bg); border-bottom: 1px solid var(--line); }
-  .bar { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 4.5rem; }
-  /* The header switches colors in one step: text fading separately would vanish into the background halfway. */
-  .site-header a { transition: none; }
-  .brand { text-decoration: none; font-family: var(--display); font-weight: 800; font-stretch: 112%; font-size: 1.2rem; letter-spacing: -0.02em; padding-block: 0.4rem; }
+  .site-header { position: sticky; top: 0; z-index: 30; background: var(--bg); border-bottom: 1px solid var(--line); box-shadow: 0 6px 20px rgb(20 16 40 / 0.14); }
+  .bar { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 4.75rem; }
+  .brand { text-decoration: none; font-family: var(--display); font-weight: 850; font-stretch: 112%; font-size: 1.45rem; letter-spacing: -0.015em; padding-block: 0.4rem; }
+  .brand:hover { background: none; color: var(--accent); }
   .panel, .tools, ul { display: flex; align-items: center; }
-  .panel { gap: clamp(1.25rem, 2.5vw, 2.5rem); }
-  .tools { gap: 1rem; }
-  ul { list-style: none; padding: 0; gap: 2rem; }
-  nav a, .lang { color: var(--muted); text-decoration: none; font-weight: 500; font-size: 1rem; padding-block: 0.6rem; }
-  nav a:hover, .lang:hover, nav a[aria-current] { background: none; color: var(--ink); }
-  nav a { position: relative; }
-  /* Marks the section being read. */
-  nav a::before { content: ''; position: absolute; left: -0.75rem; top: 50%; width: 5px; height: 5px; margin-top: -2px; border-radius: 50%; background: var(--accent); transform: scale(0); transition: transform 0.3s cubic-bezier(0.2, 0.8, 0.2, 1); }
-  nav a[aria-current]::before { transform: none; }
+  .panel { gap: clamp(1rem, 2vw, 2rem); }
+  .tools { gap: 0.75rem; }
+  ul { list-style: none; padding: 0; gap: 0.25rem; }
+  nav a, .lang { display: block; padding: 0.55rem 0.95rem; border-radius: var(--radius); text-decoration: none; font-weight: 650; font-size: 1.0625rem; }
+  nav a:hover, .lang:hover { background: var(--mark); color: var(--night); }
+  /* No fading here: text and background would pass through the same shade halfway. */
+  nav a, .lang { transition: none; }
+  /* The section being read. */
+  nav a[aria-current] { background: var(--indigo); color: var(--paper); }
+  .lang { border: 1.5px solid var(--line); }
   .themes { display: none; }
   :global(.js) .themes { display: flex; }
-  .themes button { display: grid; place-items: center; width: 2.2rem; height: 2.2rem; border: 0; border-radius: 99px; background: none; color: var(--muted); }
+  .themes button { display: grid; place-items: center; width: 2.5rem; height: 2.5rem; border: 0; border-radius: var(--radius); background: none; color: var(--ink); }
   .themes button:hover { color: var(--ink); }
-  .themes button[aria-pressed='true'] { background: color-mix(in srgb, var(--ink) 14%, transparent); color: var(--ink); }
+  .themes button[aria-pressed='true'] { background: var(--indigo); color: var(--paper); }
   .themes button:focus-visible { outline-offset: -3px; }
   .toggle { display: none; }
 
-  @media (max-width: 64rem) {
+  @media (max-width: 66rem) {
     .bar { flex-wrap: wrap; padding-block: 0.85rem; }
     .panel { width: 100%; flex-wrap: wrap; justify-content: space-between; padding-bottom: 1rem; }
     ul { flex-wrap: wrap; }
     :global(.js) .toggle {
-      display: inline-flex; align-items: center; gap: 0.5rem; min-height: 2.75rem; padding: 0;
-      border: 0; background: none; font-weight: 550;
+      display: inline-flex; align-items: center; gap: 0.5rem; min-height: 2.75rem; padding: 0 1.1rem;
+      border: 0; border-radius: var(--radius); background: var(--indigo); color: var(--paper); font-weight: 650;
     }
     :global(.js) .panel { display: none; }
     :global(.js) .panel.open { display: block; }
     .open ul { flex-direction: column; align-items: stretch; gap: 0; }
-    .open nav a { display: block; padding-block: 0.7rem; font-size: 1.375rem; color: var(--ink); }
+    .open nav a { padding: 0.7rem 0.9rem; margin-inline: -0.9rem; font-size: 1.375rem; }
     .open .tools { justify-content: space-between; padding-top: 1rem; }
     .themes button { width: 2.9rem; height: 2.75rem; }
   }
@@ -83,11 +82,6 @@ const themes = [['light', 'sun'], ['system', 'monitor'], ['dark', 'moon']] as co
   addEventListener('themechange', sync);
   matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => applyTheme(currentTheme()));
   sync();
-
-  // Indigo over the opening panel, then the page color.
-  const header = document.querySelector<HTMLElement>('.site-header')!;
-  const hero = document.querySelector('[data-hero]');
-  if (hero) new IntersectionObserver(([e]) => header.classList.toggle('field', e.isIntersecting), { rootMargin: '-72px 0px 0px 0px' }).observe(hero);
 
   const links = new Map([...document.querySelectorAll<HTMLAnchorElement>('nav a')].map((a) => [a.hash.slice(1), a]));
   const spy = new IntersectionObserver((entries) => entries.forEach(({ target, isIntersecting }) => {

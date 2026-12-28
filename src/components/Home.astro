@@ -16,7 +16,7 @@ const projects = (await getCollection('projects', (p) => p.id.startsWith(`${lang
 const groups = [projects.slice(0, 3), projects.slice(3)];
 ---
 <Layout lang={lang} title={d.meta.title} description={d.meta.description} path="/">
-  <section class="field hero" data-hero>
+  <section class="field hero">
     <div class="wrap">
       <h1>
         <span class="sr">Oussama Karem</span>
@@ -184,9 +184,9 @@ const groups = [projects.slice(0, 3), projects.slice(3)];
   .small p { margin-top: 0.4rem; }
   /* The whole entry is the link. A highlighter sweeps across its title on hover. */
   .featured a, .small a { text-decoration: none; background: linear-gradient(var(--mark), var(--mark)) 0 88% / 0 42% no-repeat; transition: background-size 0.4s cubic-bezier(0.2, 0.8, 0.2, 1); }
-  .featured .field a { background-image: linear-gradient(#12101a66, #12101a66); }
+  .featured .field a { background-image: linear-gradient(#24222f80, #24222f80); }
   .featured li:hover a, .small li:hover a { background-size: 100% 42%; color: inherit; }
-  :global(html.dark) :is(.featured li:not(.field), .small li):hover a { background-size: 100% 100%; background-position: 0 0; color: #12101a; }
+  :global(html.dark) :is(.featured li:not(.field), .small li):hover a { background-size: 100% 100%; background-position: 0 0; color: var(--night); }
   .featured a::after, .small a::after { content: ''; position: absolute; inset: 0; }
 
   .prose { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem clamp(2rem, 5vw, 5rem); margin-top: 2.5rem; font-size: clamp(1.25rem, 1rem + 0.9vw, 1.65rem); line-height: 1.4; font-weight: 500; letter-spacing: -0.01em; }

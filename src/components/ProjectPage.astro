@@ -14,7 +14,7 @@ const { title, summary, stack, repo } = project.data;
 ---
 <Layout lang={lang} title={`${title}, Oussama Karem`} description={summary} path={`/projects/${slug(project)}/`}>
   <article>
-    <header class="field" data-hero><div class="wrap">
+    <header class="field"><div class="wrap">
     <a class="back" href={`${home(lang)}#projects`}>{d.projects.back}</a>
     <h1 style={`view-transition-name: ${slug(project)}`}>{title}</h1>
     <p class="summary">{summary}</p>
@@ -47,7 +47,7 @@ const { title, summary, stack, repo } = project.data;
   .body :global(ul), .body :global(ol) { padding-left: 1.3rem; }
   .body :global(li + li) { margin-top: 0.55rem; }
   .body :global(li::marker) { color: var(--accent); }
-  .body :global(pre) { margin-top: 1.5rem; padding: 1.1rem 1.25rem; overflow-x: auto; border-radius: var(--radius); background: #12101a !important; font: 400 0.84rem/1.6 var(--mono); }
+  .body :global(pre) { margin-top: 1.5rem; padding: 1.1rem 1.25rem; overflow-x: auto; border-radius: var(--radius); background: var(--night) !important; font: 400 0.84rem/1.6 var(--mono); }
   aside h2 { font-size: 1.0625rem; letter-spacing: 0; margin: 2rem 0 0.5rem; }
   aside h2:first-child { margin-top: 0; }
   aside { position: sticky; top: 6rem; }
