@@ -11,7 +11,7 @@ export const fr: Dict = {
   nav: { experience: 'Expérience', projects: 'Projets', lab: 'Lab', skills: 'Compétences', contact: 'Contact' },
   menu: 'Menu',
   place: 'Maroc',
-  theme: { label: 'Thème', light: 'Clair', system: 'Système', dark: 'Sombre', toggle: 'Thème sombre' },
+  theme: { label: 'Thème', light: 'Clair', system: 'Système', dark: 'Sombre' },
   switchLang: 'English',
   hero: {
     title: 'Ingénieur réseau et sécurité',

@@ -9,7 +9,7 @@ export const en = {
   nav: { experience: 'Experience', projects: 'Projects', lab: 'Lab', skills: 'Skills', contact: 'Contact' },
   menu: 'Menu',
   place: 'Morocco',
-  theme: { label: 'Theme', light: 'Light', system: 'System', dark: 'Dark', toggle: 'Dark theme' },
+  theme: { label: 'Theme', light: 'Light', system: 'System', dark: 'Dark' },
   switchLang: 'Français',
   hero: {
     title: 'Network & security engineer',

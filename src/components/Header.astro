@@ -22,9 +22,14 @@ const inProject = path.startsWith('/projects/');
     <div class="tools">
       <p class="clock" hidden>{d.place} <time data-clock></time></p>
       <a class="lang" href={other === 'en' ? path : `/fr${path}`} hreflang={other} lang={other}><span class="full">{d.switchLang}</span><span class="short">{other.toUpperCase()}</span></a>
-      <button class="theme" type="button" aria-pressed="true" aria-label={d.theme.toggle} title={d.theme.toggle}>
-        <span class="sun"><Icon name="sun" /></span><span class="moon"><Icon name="moon" /></span>
-      </button>
+      <span class="theme" title={d.theme.label}>
+        <span class="light"><Icon name="sun" /></span><span class="dark"><Icon name="moon" /></span><span class="system"><Icon name="system" /></span>
+        <select aria-label={d.theme.label} autocomplete="off">
+          <option value="system">{d.theme.system}</option>
+          <option value="light">{d.theme.light}</option>
+          <option value="dark" selected>{d.theme.dark}</option>
+        </select>
+      </span>
     </div>
   </div>
 </header>
@@ -51,10 +56,15 @@ const inProject = path.startsWith('/projects/');
   .lang, .theme { display: grid; place-items: center; min-height: 2.75rem; border: 1px solid var(--edge); border-radius: 99px; background: var(--panel); color: var(--ink); }
   .short { display: none; }
   .lang { padding: 0 1rem; font-weight: 600; text-decoration: none; }
-  .theme { display: none; width: 2.75rem; padding: 0; }
+  .theme { display: none; position: relative; width: 2.75rem; }
+  .theme > span { display: none; }
+  :global(html[data-theme='light']) .light, :global(html[data-theme='dark']) .dark, :global(html[data-theme='system']) .system { display: grid; }
+  /* The browser's own menu, laid invisibly over the icon: it works everywhere, phones included. */
+  .theme select { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; font: 1rem var(--sans); }
+  .theme option { background: var(--panel); color: var(--ink); }
+  .theme:has(:focus-visible) { outline: 3px solid var(--accent); outline-offset: 3px; }
   :global(.js) .theme { display: grid; }
   .lang:hover, .theme:hover { border-color: var(--accent); color: var(--ink); }
-  :global(html.dark) .moon, :global(html:not(.dark)) .sun { display: none; }
 
   @media (max-width: 86rem) { .clock { display: none; } }
   /* Small screens: the menu moves within reach of the thumb, with a name under each icon. */
@@ -76,12 +86,10 @@ const inProject = path.startsWith('/projects/');
 <script>
   import { applyTheme, currentTheme } from '../scripts/theme';
 
-  const theme = document.querySelector<HTMLButtonElement>('.theme')!;
-  const isDark = () => document.documentElement.classList.contains('dark');
-  const sync = () => theme.setAttribute('aria-pressed', String(isDark()));
-  theme.addEventListener('click', () => applyTheme(isDark() ? 'light' : 'dark'));
+  const theme = document.querySelector<HTMLSelectElement>('.theme select')!;
+  const sync = () => { theme.value = currentTheme(); };
+  theme.addEventListener('change', () => applyTheme(theme.value));
   addEventListener('themechange', sync);
-  matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => applyTheme(currentTheme()));
   sync();
 
   const clock = document.querySelector<HTMLTimeElement>('[data-clock]')!;
