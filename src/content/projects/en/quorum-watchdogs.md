@@ -1,9 +1,11 @@
 ---
 title: "Self-healing for a two-node cluster"
-summary: "A quorum monitor that keeps guests manageable when a Proxmox node dies, and refuses to act if the other node still answers."
+summary: "A quorum monitor built to keep guests manageable when a Proxmox node dies. It refuses to act if the other node still answers."
 order: 3
 stack: [Bash, Proxmox VE, Corosync, systemd]
 ---
+
+**Status:** tested on a nested Proxmox cluster. Rollout to the two production nodes is still to be done.
 
 ## The problem
 
@@ -13,7 +15,7 @@ The usual fix is to lower the expected votes by hand. Automating it carelessly i
 
 ## What I built
 
-A monitor designed to run on both nodes of the cluster. It handles exactly one case, a single survivor, and looks for reasons not to act:
+A monitor that runs on both nodes of a cluster. It handles exactly one case, a single survivor, and looks for reasons not to act:
 
 1. Has the node just booted? Then it waits, because it may still be joining the cluster.
 2. Can it read the cluster state at all? If not, it never touches the votes.

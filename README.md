@@ -9,7 +9,7 @@ Needs Node 24 (see `.node-version`).
 ```bash
 npm ci
 npm run dev      # http://localhost:4321
-npm run check    # types, build, links, metadata, translations
+npm run build    # types, build, links, metadata, translations: any error stops it
 ```
 
 Without Node on the host:
@@ -38,7 +38,7 @@ Work on `dev`, look at the preview, then open a pull request to `WebHost-2025`.
 | The CV | nothing to do: `/cv/` is built from the same text as the home page and prints on A4 |
 | Share images | `npm run build`, then `python3 scripts/share-images.py` after changing a project title or drawing |
 
-A project needs both language files with the same name. `npm run check` fails if one is missing.
+A project needs both language files with the same name. The build fails if one is missing.
 
 ## Live data
 

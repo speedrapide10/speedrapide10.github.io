@@ -12,8 +12,7 @@ const projects = (await getCollection('projects', (p) => p.id.startsWith(`${lang
 const data: TerminalData = {
   lang, email: EMAIL, linkedin: LINKEDIN, github: GITHUB, commit: COMMIT,
   role: d.hero.role, lead: d.hero.lead, skills: d.skills.rows, certs: d.skills.certList,
-  // The first sentence of each description in the lab section.
-  homelab: (['pve1', 'pve2', 'pve3', 'docker', 'nas', 'pbs'] as const).map((n) => [d.lab.nodes[n][0], d.lab.nodes[n][1].split('. ')[0].replace(/\.$/, '')]),
+  homelab: d.terminal.homelab,
   projects: projects.map((p) => {
     const slug = p.id.split('/')[1];
     return { slug, title: p.data.title, summary: p.data.summary, url: projectUrl(lang, slug) };

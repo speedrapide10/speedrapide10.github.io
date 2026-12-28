@@ -27,6 +27,7 @@ const looks = { control: ['prompt', 'blue'], edge: ['cloud', 'violet'], compute:
     <div class="story">
       <div class="panel" aria-live="polite">
         <h3 data-title>{d.nodes.pve1[0]}</h3>
+        <ul class="tags hits" data-hits hidden></ul>
         <p data-text>{d.nodes.pve1[1]}</p>
       </div>
       <div class="controls" data-controls hidden>
@@ -65,6 +66,8 @@ const looks = { control: ['prompt', 'blue'], edge: ['cloud', 'violet'], compute:
   .picks button[aria-pressed='true'] { background: var(--brand); border-color: var(--brand); color: var(--paper); }
   .panel h3 { font-size: 1.75rem; }
   .panel p { margin-top: 0.9rem; font-size: 1.3125rem; line-height: 1.55; }
+  .hits { display: none; }
+  .hits :global(li) { background: var(--brand); border-color: var(--brand); color: var(--paper); font-weight: 600; }
   .controls { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 1.5rem; }
   .controls .btn:not(.primary) { background: var(--bg); }
   .btn:disabled { opacity: 0.5; pointer-events: none; }
@@ -83,7 +86,9 @@ const looks = { control: ['prompt', 'blue'], edge: ['cloud', 'violet'], compute:
     .grid { grid-template-columns: minmax(0, 1fr); gap: 2rem; }
     /* At rest the text follows the map that was tapped. During an incident it sits right under the incident buttons. */
     .lab:not(.playing) .story { order: 1; }
-    .playing .incidents p { display: none; }
+    .playing .incidents p, .playing .picks [aria-pressed='false'] { display: none; }
+    /* The map is below the fold here, so the step names the parts it touches. */
+    .hits:not([hidden]) { display: flex; margin-top: 0.8rem; }
   }
   @media (max-width: 44rem) {
     .picks { grid-template-columns: minmax(0, 1fr); gap: 0.5rem; }
@@ -101,14 +106,14 @@ const looks = { control: ['prompt', 'blue'], edge: ['cloud', 'violet'], compute:
   const $ = <T extends HTMLElement>(s: string) => lab.querySelector<T>(s)!;
   const nodes = [...lab.querySelectorAll<HTMLButtonElement>('[data-node]')];
   const picks = [...lab.querySelectorAll<HTMLButtonElement>('[data-scenario]')];
-  const title = $('[data-title]'), text = $('[data-text]'), controls = $('[data-controls]');
+  const title = $('[data-title]'), text = $('[data-text]'), controls = $('[data-controls]'), hits = $('[data-hits]');
   const prev = $<HTMLButtonElement>('[data-prev]'), next = $<HTMLButtonElement>('[data-next]');
   let active = -1, step = 0;
 
   const showNode = (node: HTMLButtonElement) => {
     active = -1;
     lab.classList.remove('playing');
-    controls.hidden = true;
+    controls.hidden = hits.hidden = true;
     picks.forEach((p) => p.setAttribute('aria-pressed', 'false'));
     nodes.forEach((n) => { n.classList.remove('hit'); n.setAttribute('aria-pressed', String(n === node)); });
     title.textContent = node.textContent;
@@ -118,7 +123,8 @@ const looks = { control: ['prompt', 'blue'], edge: ['cloud', 'violet'], compute:
   const showStep = () => {
     const { steps } = scenarios[active];
     lab.classList.add('playing');
-    controls.hidden = false;
+    controls.hidden = hits.hidden = false;
+    hits.replaceChildren(...nodes.filter((n) => steps[step].hit.includes(n.dataset.node!)).map((n) => Object.assign(document.createElement('li'), { textContent: n.textContent })));
     picks.forEach((p, i) => p.setAttribute('aria-pressed', String(i === active)));
     nodes.forEach((n) => {
       n.classList.toggle('hit', steps[step].hit.includes(n.dataset.node!));

@@ -99,12 +99,13 @@ export function startTerminal(root: HTMLElement, data: TerminalData) {
     print([key(x.page), { t: `${x.first} ${firstByte} ms, ${x.ready} ${ready} ms`, c: 'ok' }, dim(size)]);
   }
 
-  const listProjects = () => data.projects.forEach((p) => print([{ t: p.slug, href: p.url }, dim(`  ${p.title}`)]));
+  const slugs = Math.max(...data.projects.map((p) => p.slug.length));
+  const listProjects = () => data.projects.forEach((p) => print([{ t: p.slug, href: p.url }, dim(`${' '.repeat(slugs - p.slug.length + 2)}${p.title}`)]));
 
   const commands: Record<string, (arg: string) => void | Promise<void>> = {
     help() {
       print(`${x.help}:`);
-      for (const [name, desc] of Object.entries(x.desc)) print([key(name), dim(desc)]);
+      for (const [name, desc] of Object.entries(x.desc)) print([key(name, 13), dim(desc)]);
     },
     trace,
     projects: listProjects,
@@ -120,7 +121,7 @@ export function startTerminal(root: HTMLElement, data: TerminalData) {
       print(dim(x.sample));
       print([{ t: '$ ', c: 'ok' }, 'ansible-playbook site.yml --check --diff']);
       for (const [task, state] of [['harden_sshd', 'ok'], ['manage_fail2ban', 'ok'], ['proxmox_scripts', 'changed'], ['deploy_portainer_backup', 'ok']]) {
-        print([dim('TASK '), `[${task}]`.padEnd(27), { t: state, c: state === 'ok' ? 'ok' : 'warn' }]);
+        print([{ t: state.padEnd(9), c: state === 'ok' ? 'ok' : 'warn' }, task]);
       }
     },
     certs: () => data.certs.forEach(([k, v]) => print([key(k), v])),
@@ -155,10 +156,13 @@ export function startTerminal(root: HTMLElement, data: TerminalData) {
     if (past.at(-1) !== line) past.push(line);
     cursor = past.length;
     print([{ t: '$ ', c: 'ok' }, { t: line, c: 'cmd' }]);
+    const asked = log.lastElementChild;
     const [name, ...rest] = line.toLowerCase().split(/\s+/);
     const command = Object.hasOwn(commands, name) ? commands[name] : undefined;
     if (command) await command(rest.join(' '));
     else print(`${name}: ${x.notFound}`);
+    // Long answers are read from their first line.
+    if (asked?.isConnected) screen.scrollTop = Math.min(screen.scrollTop, screen.scrollTop + asked.getBoundingClientRect().top - screen.getBoundingClientRect().top - 12);
   }
 
   form.addEventListener('submit', (e) => {

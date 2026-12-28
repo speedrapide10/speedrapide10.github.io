@@ -6,7 +6,7 @@ export const en = {
   },
   skip: 'Skip to content',
   home: 'Home',
-  nav: { experience: 'Experience', projects: 'Projects', lab: 'Lab', skills: 'Skills', contact: 'Contact' },
+  nav: { experience: 'Experience', skills: 'Skills', projects: 'Projects', lab: 'Lab', contact: 'Contact' },
   menu: 'Menu',
   place: 'Morocco',
   theme: { label: 'Theme', light: 'Light', system: 'System', dark: 'Dark' },
@@ -14,7 +14,7 @@ export const en = {
   hero: {
     title: 'Network & security engineer',
     // The employer sits between the two halves, set as a small tag.
-    intro: ['I run managed Cloudflare services at', 'and a Linux lab at home, automated so that a dead server is only an inconvenience.'],
+    intro: ['I run managed Cloudflare services at', 'after 20 months building AWS and Proxmox platforms. I also run an automated Linux lab at home.'],
     employer: 'Brixio',
     facts: ['RHCSA', 'Over 5 years in IT operations', 'French and English'],
     role: 'Network and security engineer in Morocco',
@@ -24,6 +24,7 @@ export const en = {
   },
   terminal: {
     hint: 'Tab to complete',
+    homelab: [['Proxmox 1, 2', 'two-node cluster for the guests'], ['Proxmox 3', 'standalone, hosts the test cluster'], ['Docker', 'four hosts, managed with Portainer'], ['Storage', 'OpenMediaVault over NFS'], ['Backups', 'Proxmox Backup Server, deduplicated']],
     title: 'Terminal',
     label: 'Type a command',
     placeholder: 'try help',
@@ -114,10 +115,10 @@ export const en = {
       alerts: ['Mattermost', 'The scripts report failures here. The quorum monitor falls back to email, because Mattermost runs on the cluster it watches.'],
       cloudflare: ['Cloudflare', 'Tunnels publish services without opening a port at home. Admin pages sit behind Access with passkeys.'],
       tailscale: ['Tailscale', 'A WireGuard mesh for management traffic. Who can reach what is defined in a versioned policy file.'],
-      pve1: ['Proxmox 1', 'Half of a two-node cluster. Runs guests, and is one of the two nodes the quorum monitor is designed for.'],
+      pve1: ['Proxmox 1', 'Half of a two-node cluster. Runs guests. If its partner dies, it loses quorum too.'],
       pve2: ['Proxmox 2', 'The other half of the cluster. Same Ansible roles, different hardware.'],
       pve3: ['Proxmox 3', 'Standalone on purpose. It hosts a nested test cluster where playbooks are tried before production.'],
-      docker: ['Docker hosts', 'Four hosts managed with Portainer. Compose files are the source of truth, not the dashboard.'],
+      docker: ['Docker hosts', 'Four hosts managed with Portainer. Tagged Compose files are backed up to Git.'],
       nas: ['NFS storage', 'OpenMediaVault serving NFS. If the service stops, a watchdog tests the disks with a real write before restarting it.'],
       pbs: ['Backup server', 'Proxmox Backup Server with deduplicated copies of the guests, ready to restore onto any host.'],
     },
@@ -161,11 +162,11 @@ export const en = {
     flow: 'From commit to page',
     steps: [
       ['Version control', 'GitHub', 'Changes start on a dev branch. Production has a branch of its own.'],
-      ['Checks', 'Astro and Docker', 'Types, links and translations are verified in a container.'],
+      ['Checks', 'Astro build', 'Each build checks types, links and translations. An error stops it.'],
       ['Preview', 'Cloudflare Pages', 'Each push to dev builds a private copy, behind Cloudflare Access.'],
       ['Delivery', 'Cloudflare edge', 'A merge to production publishes the files across the network.'],
     ],
-    facts: [['Rollback', 'Any earlier build'], ['JavaScript', 'About 6 kB'], ['Edge security', 'Cloudflare WAF'], ['Languages', 'English, French']],
+    facts: [['Rollback', 'Previous release'], ['JavaScript', 'About 6 kB'], ['Edge security', 'Cloudflare WAF'], ['Fonts', 'Self-hosted']],
   },
   about: {
     title: 'How I work',

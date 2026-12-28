@@ -56,6 +56,24 @@ const groups = [projects.slice(0, 3), projects.slice(3)];
     </div>
   </section>
 
+  <section class="wrap section split" id="skills" aria-labelledby="skills-title">
+    <h2 class="side" id="skills-title">{d.skills.title}</h2>
+    <div>
+      <div class="skills">
+        {d.skills.rows.map(([k, v], i) => (
+          <div class={`card tone-${tones[i % 4]}`}>
+            <div class="cap"><span class="chip"><Icon name={skillIcons[i]} size={24} /></span><h3>{k}</h3></div>
+            <ul class="tags">{v.split(', ').map((s) => <li>{s}</li>)}</ul>
+          </div>
+        ))}
+      </div>
+      <div class="board certified">
+        <h3>{d.skills.certs}</h3>
+        <dl class="certs">{d.skills.certList.map(([k, v]) => <div><dt><CertBadge name={k} />{k}</dt><dd>{v}</dd></div>)}</dl>
+      </div>
+    </div>
+  </section>
+
   <section class="wrap section" id="projects" aria-labelledby="projects-title">
     <h2 id="projects-title">{d.projects.title}</h2>
     <p class="intro">{d.projects.intro}</p>
@@ -103,24 +121,6 @@ const groups = [projects.slice(0, 3), projects.slice(3)];
     <div class="prose">
       {d.about.paragraphs.map((p) => <p>{p}</p>)}
       <p class="learning">{d.about.learning}</p>
-    </div>
-  </section>
-
-  <section class="wrap section split" id="skills" aria-labelledby="skills-title">
-    <h2 class="side" id="skills-title">{d.skills.title}</h2>
-    <div>
-      <div class="skills">
-        {d.skills.rows.map(([k, v], i) => (
-          <div class={`card tone-${tones[i % 4]}`}>
-            <div class="cap"><span class="chip"><Icon name={skillIcons[i]} size={24} /></span><h3>{k}</h3></div>
-            <ul class="tags">{v.split(', ').map((s) => <li>{s}</li>)}</ul>
-          </div>
-        ))}
-      </div>
-      <div class="board certified">
-        <h3>{d.skills.certs}</h3>
-        <dl class="certs">{d.skills.certList.map(([k, v]) => <div><dt><CertBadge name={k} />{k}</dt><dd>{v}</dd></div>)}</dl>
-      </div>
     </div>
   </section>
 
@@ -246,6 +246,11 @@ const groups = [projects.slice(0, 3), projects.slice(3)];
     .hero .tags { margin-top: 0.9rem; gap: 0.35rem; }
     .hero .tags li { font-size: 0.8125rem; padding: 0.15rem 0.6rem; }
     .hero .tags + * { margin-top: 1rem; }
+  }
+  @media (max-width: 44rem) {
+    /* Drawings only where they are large enough to read. */
+    .small .show { display: none; }
+    .show { padding-inline: 0.6rem; }
   }
   @media (max-width: 44rem) { h1 { font-size: 16.5vw; line-height: 0.9; } }
   @media (max-width: 44rem) { .featured, .about, .small, .certs, .skills, .defs { grid-template-columns: minmax(0, 1fr); } }
