@@ -1,0 +1,63 @@
+---
+import { STATUS_PAGE } from '../site';
+import { t, type Lang } from '../i18n';
+interface Props { lang: Lang }
+const d = t(Astro.props.lang).status;
+---
+<section class="wrap section" id="status" aria-labelledby="status-title">
+  <h2 id="status-title">{d.title}</h2>
+  <p class="intro">{d.intro} <a href={STATUS_PAGE}>{d.link}</a></p>
+  <p class="note" data-status-note data-failed={d.failed} role="status">{d.loading}</p>
+  <div class="scroll" hidden data-status-table data-up={d.up} data-down={d.down} data-degraded={d.degraded}>
+    <table>
+      <thead><tr><th scope="col">{d.service}</th><th scope="col">{d.state}</th><th scope="col">{d.month}</th><th scope="col">{d.year}</th><th scope="col">{d.response}</th></tr></thead>
+      <tbody></tbody>
+    </table>
+  </div>
+</section>
+
+<style>
+  /* Reserves the table's height so the page does not jump when the data arrives. */
+  :global(.js) section { min-height: 27rem; }
+  .note { display: none; margin-top: 2rem; color: var(--muted); }
+  :global(.js) .note { display: block; }
+  .scroll { margin-top: 2rem; }
+  table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+  th { color: var(--muted); font-weight: 500; font-size: 0.95rem; }
+  th, .scroll :global(td), .scroll :global(tbody th) { padding: 0.8rem 1rem 0.8rem 0; text-align: left; border-bottom: 1px solid var(--line); }
+  .scroll :global(tbody th) { color: var(--ink); font-weight: 650; font-size: 1.0625rem; }
+  .scroll :global(tr > :nth-child(n + 3)) { text-align: right; padding-right: 0; }
+  .scroll :global(.up) { color: var(--ok); font-weight: 650; }
+  .scroll :global(.down) { color: var(--bad); font-weight: 650; }
+  .scroll :global(.degraded) { color: var(--warn); font-weight: 650; }
+  @media (max-width: 40rem) {
+    .scroll :global(tr > :nth-child(3)), .scroll :global(tr > :nth-child(5)) { display: none; }
+  }
+</style>
+
+<script>
+  import { getServices } from '../scripts/live';
+  const note = document.querySelector<HTMLElement>('[data-status-note]')!;
+  const box = document.querySelector<HTMLElement>('[data-status-table]')!;
+  getServices().then((services) => {
+    box.querySelector('tbody')!.replaceChildren(...services.map((s) => {
+      const tr = document.createElement('tr');
+      const cell = (value: string, tag = 'td', cls = '') => {
+        const el = document.createElement(tag);
+        if (tag === 'th') el.setAttribute('scope', 'row');
+        el.textContent = value;
+        el.className = cls;
+        tr.append(el);
+      };
+      const state = s.status in box.dataset ? s.status : 'degraded';
+      cell(s.name, 'th');
+      cell(box.dataset[state]!, 'td', state);
+      cell(s.uptimeMonth);
+      cell(s.uptimeYear);
+      cell(`${s.timeWeek} ms`);
+      return tr;
+    }));
+    note.hidden = true;
+    box.hidden = false;
+  }).catch(() => { note.textContent = note.dataset.failed!; });
+</script>

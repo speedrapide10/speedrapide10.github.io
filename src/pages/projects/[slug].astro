@@ -1,0 +1,6 @@
+---
+import ProjectPage from '../../components/ProjectPage.astro';
+import { projectPaths } from '../../i18n/paths';
+export const getStaticPaths = () => projectPaths('en');
+---
+<ProjectPage lang="en" {...Astro.props} />

@@ -1,0 +1,73 @@
+---
+import { getCollection } from 'astro:content';
+import { COMMIT, EMAIL, GITHUB, LINKEDIN, STATUS_PAGE } from '../site';
+import { projectUrl, t, type Lang } from '../i18n';
+import type { TerminalData } from '../scripts/terminal';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const d = t(lang);
+const projects = (await getCollection('projects', (p) => p.id.startsWith(`${lang}/`))).sort((a, b) => a.data.order - b.data.order);
+const data: TerminalData = {
+  lang, email: EMAIL, linkedin: LINKEDIN, github: GITHUB, statusPage: STATUS_PAGE, commit: COMMIT,
+  role: d.hero.role, lead: d.hero.lead, skills: d.skills.rows, certs: d.skills.certList,
+  projects: projects.map((p) => {
+    const slug = p.id.split('/')[1];
+    return { slug, title: p.data.title, summary: p.data.summary, url: projectUrl(lang, slug) };
+  }),
+};
+---
+<section class="terminal" aria-label={d.terminal.title} data-terminal={JSON.stringify(data)}>
+  <div class="screen" data-screen>
+    <div class="log" data-log role="log" tabindex="0" aria-label={d.terminal.title}></div>
+    <form>
+      <span class="ok" aria-hidden="true">$</span>
+      <input type="text" aria-label={d.terminal.label} placeholder={d.terminal.placeholder} autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="go" />
+    </form>
+    <noscript><p>{d.terminal.noscript}</p></noscript>
+  </div>
+  <div class="chips" role="group" aria-label={d.terminal.chips}>
+    {['help', 'status', 'projects', 'contact', 'clear'].map((c) => <button type="button" data-run={c}>{c}</button>)}
+  </div>
+</section>
+
+<style>
+  .terminal {
+    display: flex; flex-direction: column; min-width: 0;
+    background: var(--term-bg); color: var(--term-ink);
+    border: 1px solid var(--term-line); border-radius: var(--radius);
+    font: 400 0.875rem/1.65 var(--mono); overflow: clip;
+  }
+  .screen { height: 19rem; overflow-y: auto; padding: 1.25rem 1.25rem 1rem; overscroll-behavior: contain; scrollbar-color: var(--term-line) transparent; }
+  .log :global(p) { white-space: pre-wrap; overflow-wrap: anywhere; }
+  .log :global(.dim) { color: var(--term-muted); }
+  .log :global(.key), .log :global(a) { color: var(--term-accent); }
+  .log :global(.ok), .ok { color: var(--term-ok); }
+  .log :global(.warn) { color: var(--term-warn); }
+  .log :global(.cmd) { color: #fff; font-weight: 600; }
+  form { display: none; gap: 0.6rem; align-items: center; }
+  :global(.js) form { display: flex; }
+  input { flex: 1; min-width: 0; padding: 0.35rem 0; border: 0; background: none; color: #fff; caret-color: var(--term-ok); }
+  input:focus { outline: none; }
+  form:focus-within { box-shadow: 0 2px 0 var(--term-accent); }
+  input::placeholder { color: var(--term-muted); opacity: 1; }
+  .chips { display: none; flex-wrap: wrap; border-top: 1px solid var(--term-line); }
+  :global(.js) .chips { display: flex; }
+  .chips button { flex: 1; min-height: 2.75rem; padding: 0 0.75rem; border: 0; border-right: 1px solid var(--term-line); background: none; color: var(--term-muted); }
+  .chips button:last-child { border-right: 0; }
+  .chips button:hover { background: var(--term-line); color: #fff; }
+  .terminal :focus-visible { outline-color: var(--term-accent); outline-offset: -3px; }
+  @media (max-width: 40rem) {
+    .terminal { font-size: 0.8125rem; }
+    .screen { padding: 1rem; }
+    .chips button { padding: 0 0.2rem; font-size: 0.75rem; }
+    /* 16px stops iOS from zooming in on focus */
+    input { font-size: 1rem; }
+  }
+</style>
+
+<script>
+  import { startTerminal } from '../scripts/terminal';
+  const root = document.querySelector<HTMLElement>('[data-terminal]')!;
+  startTerminal(root, JSON.parse(root.dataset.terminal!));
+</script>

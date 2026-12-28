@@ -1,0 +1,25 @@
+---
+import { COMMIT, GITHUB, LINKEDIN, REPO } from '../site';
+import { t, type Lang } from '../i18n';
+interface Props { lang: Lang }
+const d = t(Astro.props.lang);
+---
+<footer class="wrap">
+  <p>
+    Oussama Karem, Salé
+    {COMMIT && <> · {d.footer.build} <a href={`${REPO}/commit/${COMMIT}`}><code>{COMMIT}</code></a></>}
+  </p>
+  <p class="links">
+    <a href={REPO}>{d.footer.source}</a>
+    <a href={GITHUB}>GitHub</a>
+    <a href={LINKEDIN}>LinkedIn</a>
+    <a href="#main">{d.footer.top}</a>
+  </p>
+</footer>
+<style>
+  footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem 2rem; margin-top: var(--gap); padding-block: 2rem; color: var(--muted); font-size: 0.95rem; }
+  /* The contact band on the home page runs straight into the footer. */
+  :global(main:has(#contact)) + footer { margin-top: 0; }
+  .links { display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; }
+  a { color: var(--ink); }
+</style>

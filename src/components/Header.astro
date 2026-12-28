@@ -1,148 +1,93 @@
 ---
-import { Sun, Moon, Monitor, FileText, Menu, X } from 'lucide-react';
+import Icon from './Icon.astro';
+import { home, t, type Lang } from '../i18n';
 
-const RESUME_PATH = "/cv.pdf"; 
-const LINKEDIN_URL = "https://linkedin.com/in/oussama-karem";
-const CV_LINK = RESUME_PATH ? RESUME_PATH : LINKEDIN_URL;
+interface Props { lang: Lang; path: string }
+const { lang, path } = Astro.props;
+const d = t(lang);
+const base = home(lang);
+const other: Lang = lang === 'en' ? 'fr' : 'en';
+const links = Object.entries(d.nav);
+const themes = [['light', 'sun'], ['system', 'monitor'], ['dark', 'moon']] as const;
 ---
-
-<header class="fixed top-0 left-0 w-full z-[100] border-b border-zinc-500/20 bg-background/90 backdrop-blur-md">
-    <nav class="max-w-screen-2xl mx-auto px-4 lg:px-8 xl:px-16 py-2.5 lg:py-3 xl:py-5 flex justify-between items-center">
-        <a href="#" id="brand-logo" class="font-bold tracking-tighter text-base lg:text-lg xl:text-2xl uppercase hover:text-blue-500 transition-colors shrink-0 z-[110]">O.KAREM</a>
-        
-        <div class="flex items-center gap-2 lg:gap-4 xl:gap-6">
-            <!-- DESKTOP NAVIGATION -->
-            <ul class="hidden lg:flex gap-3.5 xl:gap-8 font-mono text-xs xl:text-sm uppercase tracking-wider xl:tracking-widest mr-2">
-                <li><a href="#about" class="text-foreground border-b-2 border-blue-500/50 hover:border-blue-500 transition-all pb-0.5">About</a></li>
-                <li><a href="#certifications" class="text-foreground border-b-2 border-blue-500/50 hover:border-blue-500 transition-all pb-0.5">Certifications</a></li>
-                <li><a href="#arsenal" class="text-foreground border-b-2 border-blue-500/50 hover:border-blue-500 transition-all pb-0.5">Skills</a></li>
-                <li><a href="#projects" class="text-foreground border-b-2 border-blue-500/50 hover:border-blue-500 transition-all pb-0.5">Projects</a></li>
-                <li><a href="#infrastructure" class="text-foreground border-b-2 border-blue-500/50 hover:border-blue-500 transition-all pb-0.5">Infra</a></li>
-                <li><a href="#services" class="text-foreground border-b-2 border-blue-500/50 hover:border-blue-500 transition-all pb-0.5">Services</a></li>
-                <li><a href="#connect" class="text-foreground border-b-2 border-blue-500/50 hover:border-blue-500 transition-all pb-0.5">Connect</a></li>
-            </ul>
-
-            <!-- THEME SWITCHER (System Mode default selected) -->
-            <div class="flex items-center gap-0.5 sm:gap-1 p-1 bg-zinc-500/10 rounded-full border border-zinc-500/20 shrink-0 z-[110]" id="theme-switcher">
-                <button data-theme="light" class="p-1.5 lg:p-2 rounded-full transition-all hover:bg-zinc-500/20 text-zinc-500 aria-pressed:bg-blue-500 aria-pressed:text-white cursor-pointer" aria-label="Light Mode">
-                    <Sun class="w-3.5 h-3.5 lg:w-3.5 lg:h-3.5" />
-                </button>
-                <button data-theme="system" class="p-1.5 lg:p-2 rounded-full transition-all hover:bg-zinc-500/20 text-zinc-500 aria-pressed:bg-blue-500 aria-pressed:text-white cursor-pointer" aria-label="System Mode">
-                    <Monitor class="w-3.5 h-3.5 lg:w-3.5 lg:h-3.5" />
-                </button>
-                <button data-theme="dark" class="p-1.5 lg:p-2 rounded-full transition-all hover:bg-zinc-500/20 text-zinc-500 aria-pressed:bg-blue-500 aria-pressed:text-white cursor-pointer" aria-label="Dark Mode">
-                    <Moon class="w-3.5 h-3.5 lg:w-3.5 lg:h-3.5" />
-                </button>
-            </div>
-
-            <!-- MOBILE MENU TOGGLE -->
-            <button id="mobile-menu-toggle" class="lg:hidden p-2 text-white bg-blue-600 border-2 border-blue-400/30 rounded-full transition-all z-[110] shadow-lg active:scale-90 cursor-pointer" aria-label="Toggle Menu">
-                <span id="menu-icon-open"><Menu size={18} strokeWidth={2.5} /></span>
-                <span id="menu-icon-close" class="hidden"><X size={18} strokeWidth={2.5} /></span>
+<header class="site-header">
+  <div class="wrap bar">
+    <a class="brand" href={base}>O.Karem</a>
+    <button class="toggle" type="button" aria-expanded="false" aria-controls="nav"><Icon name="menu" />{d.menu}</button>
+    <div class="panel" id="nav">
+      <nav aria-label={d.menu}>
+        <ul>{links.map(([id, label]) => <li><a href={`${base}#${id}`}>{label}</a></li>)}</ul>
+      </nav>
+      <div class="tools">
+        <a class="lang" href={other === 'en' ? path : `/fr${path}`} hreflang={other} lang={other}>{d.switchLang}</a>
+        <div class="themes" role="group" aria-label={d.theme.label}>
+          {themes.map(([id, icon]) => (
+            <button type="button" data-theme={id} aria-pressed="false" aria-label={d.theme[id]} title={d.theme[id]}>
+              <Icon name={icon} size={16} />
             </button>
+          ))}
         </div>
-    </nav>
+      </div>
+    </div>
+  </div>
 </header>
 
-<!-- MOBILE MENU OVERLAY -->
-<div id="mobile-menu-overlay" class="fixed inset-0 z-[90] bg-zinc-950/98 backdrop-blur-3xl flex flex-col items-center justify-center invisible opacity-0 lg:hidden">
-    <ul class="flex flex-col gap-6 sm:gap-8 font-mono text-xl sm:text-2xl uppercase tracking-[0.2em] text-center">
-        <li><a href="#about" class="mobile-nav-link text-white font-black hover:text-blue-500 transition-all">About</a></li>
-        <li><a href="#certifications" class="mobile-nav-link text-white font-black hover:text-blue-500 transition-all">Certifications</a></li>
-        <li><a href="#arsenal" class="mobile-nav-link text-white font-black hover:text-blue-500 transition-all">Skills</a></li>
-        <li><a href="#projects" class="mobile-nav-link text-white font-black hover:text-blue-500 transition-all">Projects</a></li>
-        <li><a href="#infrastructure" class="mobile-nav-link text-white font-black hover:text-blue-500 transition-all">Infra</a></li>
-        <li><a href="#services" class="mobile-nav-link text-white font-black hover:text-blue-500 transition-all">Services</a></li>
-        <li><a href="#connect" class="mobile-nav-link text-white font-black hover:text-blue-500 transition-all">Connect</a></li>
-        <li class="mt-4 px-10 w-full">
-            <a href={CV_LINK} target="_blank" class="mobile-nav-link flex justify-center items-center gap-3 px-8 py-3.5 bg-blue-600 text-white text-sm font-bold uppercase tracking-widest rounded-full shadow-2xl">
-                <FileText size={18} /> Resume
-            </a>
-        </li>
-    </ul>
-</div>
+<style>
+  .site-header { position: sticky; top: 0; z-index: 30; background: var(--bg); border-bottom: 1px solid var(--line); }
+  .bar { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 4.25rem; }
+  .brand { color: var(--ink); text-decoration: none; font-weight: 850; font-stretch: 120%; font-size: 1.2rem; letter-spacing: -0.02em; padding-block: 0.6rem; }
+  .panel, .tools, ul { display: flex; align-items: center; }
+  .panel { gap: clamp(1.25rem, 2.5vw, 2.5rem); }
+  .tools { gap: 1.1rem; }
+  ul { list-style: none; padding: 0; gap: clamp(1rem, 2vw, 1.9rem); }
+  nav a, .lang { color: var(--ink); text-decoration: none; font-weight: 550; font-size: 0.98rem; padding-block: 0.6rem; }
+  nav a:hover, .lang:hover { color: var(--accent); text-decoration: underline; }
+  .lang { color: var(--muted); }
+  .themes { display: none; border: 1px solid var(--line); border-radius: var(--radius); overflow: clip; }
+  :global(.js) .themes { display: flex; }
+  .themes button { display: grid; place-items: center; width: 2.4rem; height: 2.4rem; border: 0; background: none; color: var(--muted); }
+  .themes button:hover { color: var(--ink); }
+  .themes button[aria-pressed='true'] { background: var(--accent); color: var(--on-accent); }
+  .themes button:focus-visible { outline-offset: -3px; }
+  .themes button[aria-pressed='true']:focus-visible { outline-color: var(--on-accent); }
+  .toggle { display: none; }
+
+  @media (max-width: 62rem) {
+    .bar { flex-wrap: wrap; }
+    .panel { width: 100%; flex-wrap: wrap; justify-content: space-between; padding-bottom: 1rem; }
+    ul { flex-wrap: wrap; }
+    :global(.js) .toggle {
+      display: inline-flex; align-items: center; gap: 0.5rem; min-height: 2.75rem; padding: 0 0.9rem;
+      border: 1.5px solid var(--ink); border-radius: var(--radius); background: none; font-weight: 600;
+    }
+    :global(.js) .panel { display: none; }
+    :global(.js) .panel.open { display: block; }
+    .open ul { flex-direction: column; align-items: stretch; gap: 0; }
+    .open nav a { display: block; padding-block: 0.8rem; font-size: 1.2rem; border-bottom: 1px solid var(--line); }
+    .open .tools { justify-content: space-between; padding-top: 1rem; }
+    .themes button { width: 2.9rem; height: 2.75rem; }
+  }
+</style>
 
 <script>
-    import gsap from 'gsap';
+  import { applyTheme, currentTheme } from '../scripts/theme';
 
-    const themeButtons = document.querySelectorAll('#theme-switcher button');
-    const mediaQuery = window.matchMedia('(prefers-color-scheme: dark)');
+  const buttons = document.querySelectorAll<HTMLButtonElement>('[data-theme]');
+  const sync = () => buttons.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.theme === currentTheme())));
+  buttons.forEach((b) => b.addEventListener('click', () => applyTheme(b.dataset.theme!)));
+  addEventListener('themechange', sync);
+  matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => applyTheme(currentTheme()));
+  sync();
 
-    const getEffectiveTheme = (selectedTheme) => {
-        if (selectedTheme === 'system') {
-            return mediaQuery.matches ? 'dark' : 'light';
-        }
-        return selectedTheme;
-    };
-
-    const updateThemeUI = (selectedTheme) => {
-        const effectiveTheme = getEffectiveTheme(selectedTheme);
-        const root = document.documentElement;
-
-        root.classList.remove('light', 'dark');
-        root.classList.add(effectiveTheme);
-
-        themeButtons.forEach(btn => {
-            const isSelected = btn.getAttribute('data-theme') === selectedTheme;
-            btn.setAttribute('aria-pressed', isSelected.toString());
-        });
-    };
-
-    const applyTheme = (theme) => {
-        localStorage.setItem('theme', theme);
-        updateThemeUI(theme);
-    };
-
-    // Guarantee default is 'system' on first visit
-    const savedTheme = localStorage.getItem('theme') || 'system';
-    updateThemeUI(savedTheme);
-
-    // Listen for manual button clicks
-    themeButtons.forEach(btn => {
-        btn.addEventListener('click', () => {
-            const mode = btn.getAttribute('data-theme') || 'system';
-            applyTheme(mode);
-        });
-    });
-
-    // Real-time OS System theme change listener
-    mediaQuery.addEventListener('change', () => {
-        const currentPreference = localStorage.getItem('theme') || 'system';
-        if (currentPreference === 'system') {
-            updateThemeUI('system');
-        }
-    });
-
-    // Mobile Menu GSAP Logic
-    const toggleBtn = document.getElementById('mobile-menu-toggle');
-    const overlay = document.getElementById('mobile-menu-overlay');
-    const openIcon = document.getElementById('menu-icon-open');
-    const closeIcon = document.getElementById('menu-icon-close');
-    const mobileLinks = document.querySelectorAll('.mobile-nav-link');
-    const brandLogo = document.getElementById('brand-logo');
-
-    let isOpen = false;
-    gsap.set(overlay, { xPercent: 100 });
-
-    const toggleMenu = () => {
-        isOpen = !isOpen;
-        if (isOpen) {
-            gsap.to(overlay, { xPercent: 0, autoAlpha: 1, duration: 0.4, ease: "power4.out" });
-            gsap.fromTo(".mobile-nav-link", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.3, stagger: 0.08, delay: 0.15 });
-            openIcon?.classList.add('hidden');
-            closeIcon?.classList.remove('hidden');
-            brandLogo?.classList.add('text-white');
-            document.body.style.overflow = 'hidden'; 
-        } else {
-            gsap.to(overlay, { xPercent: 100, autoAlpha: 0, duration: 0.3, ease: "power4.in" });
-            openIcon?.classList.remove('hidden');
-            closeIcon?.classList.add('hidden');
-            brandLogo?.classList.remove('text-white');
-            document.body.style.overflow = 'auto'; 
-        }
-    };
-
-    toggleBtn?.addEventListener('click', toggleMenu);
-    mobileLinks.forEach(link => link.addEventListener('click', () => { if (isOpen) toggleMenu(); }));
-    brandLogo?.addEventListener('click', () => { if (isOpen) toggleMenu(); });
+  const toggle = document.querySelector<HTMLButtonElement>('.toggle')!;
+  const panel = document.querySelector<HTMLElement>('.panel')!;
+  const setOpen = (open: boolean) => {
+    panel.classList.toggle('open', open);
+    toggle.setAttribute('aria-expanded', String(open));
+  };
+  toggle.addEventListener('click', () => setOpen(!panel.classList.contains('open')));
+  panel.querySelectorAll('nav a').forEach((a) => a.addEventListener('click', () => setOpen(false)));
+  addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && panel.classList.contains('open')) { setOpen(false); toggle.focus(); }
+  });
 </script>

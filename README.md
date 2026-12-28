@@ -1,24 +1,50 @@
-### 🛠️ Project 1: Ansible Fleet Security
-**Technical Description:** An automated security orchestration framework designed to enforce infrastructure compliance and OS hardening across hybrid Linux environments (RHEL & Debian). This project leverages idempotent Ansible playbooks to standardize server configurations, automate critical security patching cycles, and implement SSH hardening policies at scale.
+# oussama.speednight.win
 
-* **Core Logic:** Idempotent configuration management.
-* **Tech Stack:** Ansible, Python, RHEL, Debian GNU/Linux.
-* **Value:** Eliminates configuration drift and ensures 100% compliance with organizational security baselines.
+Portfolio of Oussama Karem, SysOps engineer. Static site built with [Astro](https://astro.build), in English and French, served by Cloudflare Pages.
 
----
+## Develop
 
-### 🌍 Project 2: Cloudflare IaC Security
-**Technical Description:** Infrastructure-as-Code (IaC) implementation for global edge security management. This project utilizes Terraform to provision and manage Cloudflare resources, including WAF (Web Application Firewall) custom rule sets, DNS zone configurations, and Zero Trust access policies. 
+Needs Node 24 (see `.node-version`).
 
-* **Core Logic:** GitOps-driven infrastructure provisioning.
-* **Tech Stack:** Terraform, Cloudflare API, HCL (HashiCorp Configuration Language).
-* **Value:** Provides a version-controlled, reproducible security perimeter with automated deployment pipelines.
+```bash
+npm ci
+npm run dev      # http://localhost:4321
+npm run check    # types, build, links, metadata, translations
+```
 
----
+Without Node on the host:
 
-### 🛡️ Project 3: OPNSense Virtual Security
-**Technical Description:** Advanced network orchestration and virtualization security project focused on Proxmox VE environments. It involves the deployment of virtualized OPNSense firewalls to manage internal VM traffic segmentation (VLANs), implement site-to-site VPN tunnels (WireGuard/OpenVPN), and enforce strict firewall rules within automated clusters.
+```bash
+docker build -t portfolio . && docker run --rm -p 8080:80 portfolio
+```
 
-* **Core Logic:** Virtualized network segmentation and encrypted tunneling.
-* **Tech Stack:** OPNSense, Proxmox VE, WireGuard, OpenVPN.
-* **Value:** Secures internal cloud traffic and enables reliable, encrypted cross-site connectivity for distributed infrastructure.
+## Branches
+
+| Branch | Deploys to |
+| --- | --- |
+| `dev` | Cloudflare Pages preview, behind Access |
+| `WebHost-2025` | https://oussama.speednight.win |
+
+Work on `dev`, look at the preview, then open a pull request to `WebHost-2025`.
+
+## Edit
+
+| To change | Edit |
+| --- | --- |
+| Any text on the home page | `src/i18n/en.ts` and `src/i18n/fr.ts` |
+| A project page | `src/content/projects/{en,fr}/<name>.md` |
+| Email and profile links | `src/site.ts` |
+| Colours and type | the variables at the top of `src/styles/global.css` |
+| The CV | add `public/cv.pdf`: the button and `/cv` switch to it. Without it, they point to LinkedIn |
+
+A project needs both language files with the same name. `npm run check` fails if one is missing.
+
+## Live data
+
+Nothing on the page is an invented number:
+
+- **Service status** comes from the public [Upptime repository](https://github.com/speedrapide10/upptime), read by the visitor's browser.
+- **The terminal's `trace`** uses `/cdn-cgi/trace` (Cloudflare) and the browser's own timings. It only shows Cloudflare details on the deployed site.
+- **The build id** in the footer is the deployed commit.
+
+`public/_headers` lists the only external hosts the page may contact. Update it when adding another.

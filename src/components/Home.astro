@@ -1,0 +1,181 @@
+---
+import { getCollection } from 'astro:content';
+import Layout from '../layouts/Layout.astro';
+import Icon from './Icon.astro';
+import Terminal from './Terminal.astro';
+import Status from './Status.astro';
+import Lab from './Lab.astro';
+import { EMAIL, GITHUB, HAS_CV, LINKEDIN } from '../site';
+import { projectUrl, t, type Lang } from '../i18n';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const d = t(lang);
+const projects = (await getCollection('projects', (p) => p.id.startsWith(`${lang}/`))).sort((a, b) => a.data.order - b.data.order);
+---
+<Layout lang={lang} title={d.meta.title} description={d.meta.description} path="/">
+  <section class="wrap hero">
+    <h1>
+      <span class="solid">Oussama</span>
+      <span class="outline">Karem</span>
+    </h1>
+    <div class="cols">
+      <div class="pitch">
+        <p class="role">{d.hero.role}<span class="clock" hidden>, <time data-clock></time> {d.hero.time}</span></p>
+        <p class="lead">{d.hero.lead}</p>
+        <p class="free">{d.hero.available}</p>
+        <div class="actions">
+          <a class="btn primary" href={`mailto:${EMAIL}`}><Icon name="mail" />{d.hero.email}</a>
+          {HAS_CV
+            ? <a class="btn" href="/cv.pdf" download="Oussama-Karem-CV.pdf"><Icon name="file" />{d.hero.cv}</a>
+            : <a class="btn" href={LINKEDIN}><Icon name="linkedin" />{d.hero.cvFallback}</a>}
+          <a class="btn" href={GITHUB}><Icon name="github" />GitHub</a>
+        </div>
+      </div>
+      <Terminal lang={lang} />
+    </div>
+  </section>
+
+  <Status lang={lang} />
+
+  <section class="wrap section" id="projects" aria-labelledby="projects-title">
+    <h2 id="projects-title">{d.projects.title}</h2>
+    <p class="intro">{d.projects.intro}</p>
+    <ul class="projects">
+      {projects.map((p) => (
+        <li>
+          <h3><a href={projectUrl(lang, p.id.split('/')[1])}>{p.data.title}</a></h3>
+          <p>{p.data.summary}</p>
+          <p class="stack">{p.data.stack.join(', ')}</p>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <Lab lang={lang} />
+
+  <section class="wrap section split" aria-labelledby="about-title">
+    <h2 id="about-title">{d.about.title}</h2>
+    <div class="prose">
+      {d.about.paragraphs.map((p) => <p>{p}</p>)}
+      <p class="muted">{d.about.learning}</p>
+    </div>
+  </section>
+
+  <section class="wrap section split" id="skills" aria-labelledby="skills-title">
+    <h2 id="skills-title">{d.skills.title}</h2>
+    <div>
+      <dl class="rows">
+        {d.skills.rows.map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}
+      </dl>
+      <h3 class="certs">{d.skills.certs}</h3>
+      <dl class="rows">
+        {d.skills.certList.map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}
+      </dl>
+    </div>
+  </section>
+
+  <section class="wrap section" id="services" aria-labelledby="services-title">
+    <h2 id="services-title">{d.services.title}</h2>
+    <p class="intro">{d.services.intro}</p>
+    <ul class="services">
+      {d.services.items.map(([title, text]) => <li><h3>{title}</h3><p>{text}</p></li>)}
+    </ul>
+  </section>
+
+  <section class="section" id="contact" aria-labelledby="contact-title">
+    <div class="band">
+      <div class="wrap">
+        <h2 id="contact-title">{d.contact.title}</h2>
+        <p>{d.contact.text}</p>
+        <a class="mail" href={`mailto:${EMAIL}`}>{EMAIL}</a>
+        <div class="actions">
+          <button class="btn copy" type="button" data-copy={EMAIL} data-done={d.contact.copied}>{d.contact.copy}</button>
+          <a class="btn" href={LINKEDIN}><Icon name="linkedin" />LinkedIn</a>
+          <a class="btn" href={GITHUB}><Icon name="github" />GitHub</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</Layout>
+
+<style>
+  .hero { padding-top: clamp(2rem, 4vw, 3.25rem); container-type: inline-size; }
+  h1 {
+    /* The first name fills the column at every width. */
+    font-size: 14.9cqi; white-space: nowrap;
+    font-weight: 900; font-stretch: 125%; line-height: 0.84; letter-spacing: -0.045em;
+    text-transform: uppercase; margin-left: -0.04em;
+  }
+  h1 span { display: block; }
+  /* The fill is painted over the inner half of the stroke, which hides the overlaps between glyph contours. */
+  .outline { color: var(--bg); -webkit-text-stroke: max(3px, 0.45cqi) var(--ink); paint-order: stroke fill; margin-top: 0.04em; }
+  .cols { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: clamp(2rem, 5vw, 4.5rem); margin-top: clamp(2rem, 4vw, 3.5rem); align-items: start; }
+  .role { font-weight: 650; }
+  .lead { margin-top: 0.75rem; font-size: clamp(1.2rem, 1rem + 0.8vw, 1.5rem); line-height: 1.42; max-width: 34ch; }
+  .free { margin-top: 1.1rem; color: var(--ok); font-weight: 650; }
+  .actions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1.75rem; }
+
+  .projects { list-style: none; padding: 0; margin-top: 2.5rem; border-top: 1px solid var(--line); }
+  .projects li {
+    position: relative; display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr) minmax(0, 3fr); gap: 0.5rem 2.5rem; align-items: baseline;
+    padding-block: 1.6rem; border-bottom: 1px solid var(--line);
+  }
+  .projects h3 { font-size: clamp(1.25rem, 1rem + 1vw, 1.7rem); }
+  .projects a { color: var(--ink); text-decoration: none; }
+  .projects a::after { content: ''; position: absolute; inset: 0; }
+  .projects li:hover a, .projects a:focus-visible { color: var(--accent); text-decoration: underline; }
+  .stack { color: var(--muted); font-size: 0.95rem; }
+
+  .split { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: 2rem clamp(2rem, 5vw, 4.5rem); }
+  .split h2 { align-self: start; position: sticky; top: 6.5rem; }
+  .prose { font-size: clamp(1.15rem, 1rem + 0.6vw, 1.4rem); line-height: 1.5; max-width: 58ch; }
+  .prose p + p { margin-top: 1.1em; }
+  .muted { color: var(--muted); font-size: 1.0625rem; }
+  .rows div { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); gap: 0.2rem 2rem; padding-block: 0.95rem; border-bottom: 1px solid var(--line); }
+  dt { font-weight: 650; }
+  dd { margin: 0; }
+  .certs { margin: 3rem 0 0.5rem; }
+
+  .services { list-style: none; padding: 0; margin-top: 3rem; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2.75rem clamp(2rem, 6vw, 5rem); }
+  .services p { margin-top: 0.6rem; color: var(--muted); max-width: 48ch; }
+
+  .band { background: var(--band); color: var(--on-band); padding-block: clamp(3.5rem, 8vw, 6.5rem); }
+  .band p { margin-top: 1rem; max-width: 52ch; font-size: 1.15rem; }
+  .mail { display: inline-block; margin-top: 2rem; color: inherit; font-size: clamp(1.05rem, 0.5rem + 2.7vw, 2.5rem); font-weight: 700; letter-spacing: -0.02em; }
+  .band .btn { border-color: currentColor; color: inherit; }
+  .band .btn:hover { background: var(--on-band); color: var(--band); }
+  .band :focus-visible { outline-color: var(--on-band); }
+  .copy { display: none; }
+  :global(.js) .copy { display: inline-flex; }
+
+  @media (max-width: 62rem) {
+    .cols, .split { grid-template-columns: minmax(0, 1fr); }
+    .split h2 { position: static; }
+    .projects li { grid-template-columns: minmax(0, 1fr); }
+    .lead { max-width: 44ch; }
+  }
+  @media (max-width: 40rem) {
+    .services, .rows div { grid-template-columns: minmax(0, 1fr); }
+  }
+</style>
+
+<script>
+  const clock = document.querySelector<HTMLTimeElement>('[data-clock]')!;
+  const tick = () => {
+    clock.textContent = new Date().toLocaleTimeString('fr', { timeZone: 'Africa/Casablanca', hour: '2-digit', minute: '2-digit' });
+  };
+  tick();
+  clock.parentElement!.hidden = false;
+  setInterval(tick, 10_000);
+
+  const copy = document.querySelector<HTMLButtonElement>('[data-copy]')!;
+  const label = copy.textContent;
+  copy.addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText(copy.dataset.copy!);
+      copy.textContent = copy.dataset.done!;
+      setTimeout(() => { copy.textContent = label; }, 2000);
+    } catch { /* The address is right above, ready to select. */ }
+  });
+</script>

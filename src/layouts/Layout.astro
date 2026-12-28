@@ -1,46 +1,146 @@
 ---
 import '../styles/global.css';
+import archivo from '@fontsource-variable/archivo/files/archivo-latin-wdth-normal.woff2?url';
 import Header from '../components/Header.astro';
-import BackToTop from '../components/BackToTop.astro';
-import Loader from '../components/Loader.astro';
+import Footer from '../components/Footer.astro';
+import { EMAIL, GITHUB, LINKEDIN } from '../site';
+import { t, type Lang } from '../i18n';
 
 interface Props {
+  lang: Lang;
   title: string;
+  description: string;
+  /** Path of this page in English, used to link the two languages. Leave out for pages without a translation. */
+  path?: string;
 }
-
-const { title } = Astro.props;
+const { lang, title, description, path } = Astro.props;
+const d = t(lang);
+const url = (l: Lang) => new URL(l === 'en' ? path! : `/fr${path}`, Astro.site).href;
+const person = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: 'Oussama Karem',
+  jobTitle: 'SysOps Engineer',
+  url: Astro.site!.href,
+  email: `mailto:${EMAIL}`,
+  address: { '@type': 'PostalAddress', addressLocality: 'Salé', addressCountry: 'MA' },
+  sameAs: [LINKEDIN, GITHUB],
+  knowsAbout: ['Linux', 'Ansible', 'OpenTofu', 'Proxmox VE', 'Docker', 'Cloudflare'],
+};
 ---
-
-<!DOCTYPE html>
-<html lang="en">
+<!doctype html>
+<html lang={lang}>
   <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <meta name="generator" content={Astro.generator} />
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
-
-    <!-- Pre-hydration Script: Defaults to 'system' if no theme key exists in localStorage -->
+    <meta name="description" content={description} />
+    {path ? (
+      <>
+        <link rel="canonical" href={url(lang)} />
+        <link rel="alternate" hreflang="en" href={url('en')} />
+        <link rel="alternate" hreflang="fr" href={url('fr')} />
+        <link rel="alternate" hreflang="x-default" href={url('en')} />
+        <meta property="og:url" content={url(lang)} />
+      </>
+    ) : <meta name="robots" content="noindex" />}
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Oussama Karem" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:locale" content={lang === 'en' ? 'en_US' : 'fr_FR'} />
+    <meta property="og:image" content={new URL('/og.png', Astro.site).href} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Oussama Karem, SysOps engineer" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    <link rel="preload" as="font" type="font/woff2" href={archivo} crossorigin />
+    <meta name="theme-color" content="#e6ebf1" />
+    <script type="application/ld+json" is:inline set:html={JSON.stringify(person)} />
     <script is:inline>
-      (function() {
-        let savedTheme = localStorage.getItem('theme');
-        if (!savedTheme) {
-          savedTheme = 'system';
-          localStorage.setItem('theme', 'system');
+      // Runs before first paint: theme, and whether to play the boot screen (once per session).
+      (function () {
+        var root = document.documentElement;
+        var read = function (store, key) { try { return window[store].getItem(key); } catch (e) { return null; } };
+        var theme = read('localStorage', 'theme');
+        var dark = theme === 'dark' || (theme !== 'light' && matchMedia('(prefers-color-scheme: dark)').matches);
+        root.classList.add('js', dark ? 'dark' : 'light');
+        document.querySelector('meta[name=theme-color]').content = dark ? '#0c1627' : '#e6ebf1';
+        if (!read('sessionStorage', 'booted') && !location.hash) {
+          root.classList.add('booting');
+          try { sessionStorage.setItem('booted', '1'); } catch (e) {}
         }
-        
-        const systemDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-        const effectiveTheme = savedTheme === 'system' ? (systemDark ? 'dark' : 'light') : savedTheme;
-        
-        document.documentElement.classList.remove('light', 'dark');
-        document.documentElement.classList.add(effectiveTheme);
       })();
     </script>
   </head>
-  <body class="min-h-screen text-foreground bg-background antialiased selection:bg-blue-500 selection:text-white">
-    <Loader />
-    <Header />
-    <slot />
-    <BackToTop />
+  <body>
+    <a class="skip" href="#main">{d.skip}</a>
+    <div class="boot" aria-hidden="true">
+      <p>sysops@karem:~# boot</p>
+      <div class="bar"><i></i></div>
+    </div>
+    <Header lang={lang} path={path ?? '/'} />
+    <main id="main" tabindex="-1"><slot /></main>
+    <Footer lang={lang} />
+    <div class="penguin" aria-hidden="true">🐧</div>
   </body>
 </html>
+
+<style>
+  main:focus { outline: none; }
+  .skip {
+    position: fixed; top: 0.75rem; left: 0.75rem; z-index: 60;
+    padding: 0.6rem 1rem; border-radius: var(--radius);
+    background: var(--ink); color: var(--bg);
+    transform: translateY(-200%);
+  }
+  .skip:focus { transform: none; }
+
+  /* Decorative and CSS only: it can never block the page, and a click goes straight through. */
+  .boot { display: none; }
+  :global(.booting) .boot {
+    position: fixed; inset: 0; z-index: 50; pointer-events: none;
+    display: grid; place-content: center; gap: 0.9rem;
+    background: var(--term-bg); color: var(--term-accent);
+    font: 600 0.95rem var(--mono);
+    animation: boot-out 0.3s 0.75s ease-in forwards;
+  }
+  .bar { width: 15rem; height: 4px; border-radius: 2px; background: var(--term-line); overflow: hidden; }
+  .bar i { display: block; height: 100%; background: var(--term-accent); transform-origin: left; animation: boot-bar 0.7s ease-out both; }
+  @keyframes boot-bar { from { transform: scaleX(0); } }
+  @keyframes boot-out { to { opacity: 0; visibility: hidden; } }
+  @media (prefers-reduced-motion: reduce) { :global(.booting) .boot { display: none; } }
+
+  .penguin { display: none; }
+  @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+    .penguin {
+      display: block; position: fixed; top: 0; left: 0; z-index: 40;
+      font-size: 1.15rem; line-height: 1; pointer-events: none; user-select: none; opacity: 0;
+    }
+  }
+</style>
+
+<script>
+  // The penguin follows the pointer, a little behind and to the side so it never covers the target.
+  const penguin = document.querySelector<HTMLElement>('.penguin')!;
+  if (matchMedia('(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)').matches) {
+    let x = 0, y = 0, tx = 0, ty = 0, frame = 0;
+    const step = () => {
+      x += (tx - x) * 0.18;
+      y += (ty - y) * 0.18;
+      penguin.style.transform = `translate(${x}px, ${y}px)`;
+      frame = Math.abs(tx - x) + Math.abs(ty - y) > 0.3 ? requestAnimationFrame(step) : 0;
+    };
+    addEventListener('pointermove', (e) => {
+      if (!penguin.style.opacity) { x = e.clientX + 16; y = e.clientY + 18; }
+      tx = e.clientX + 16;
+      ty = e.clientY + 18;
+      penguin.style.opacity = '1';
+      frame ||= requestAnimationFrame(step);
+    }, { passive: true });
+    document.documentElement.addEventListener('pointerleave', () => { penguin.style.opacity = ''; });
+  }
+</script>

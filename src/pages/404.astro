@@ -1,0 +1,26 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { home, t, type Lang } from '../i18n';
+const langs: Lang[] = ['en', 'fr'];
+---
+<Layout lang="en" title="404, Oussama Karem" description={t('en').notFound.text}>
+  <div class="wrap">
+    <p class="cmd"><code>$ cat <span data-path>page</span></code></p>
+    {langs.map((l) => {
+      const n = t(l).notFound;
+      const Tag = l === 'en' ? 'h1' : 'h2';
+      return <section lang={l}><Tag>{n.title}</Tag><p>{n.text}</p><a class="btn" href={home(l)}>{n.home}</a></section>;
+    })}
+  </div>
+</Layout>
+<style>
+  .wrap { padding-top: clamp(3rem, 8vw, 6rem); }
+  .cmd { color: var(--muted); overflow-wrap: anywhere; }
+  section { margin-top: 1.5rem; }
+  section + section { margin-top: 4rem; }
+  h1 { font-size: clamp(2.2rem, 1.2rem + 4.4vw, 4.5rem); font-weight: 850; font-stretch: 118%; letter-spacing: -0.035em; }
+  section p { margin-block: 1rem 1.5rem; }
+</style>
+<script>
+  document.querySelector('[data-path]')!.textContent = location.pathname;
+</script>

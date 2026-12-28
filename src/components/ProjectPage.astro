@@ -1,0 +1,55 @@
+---
+import { render, type CollectionEntry } from 'astro:content';
+import Layout from '../layouts/Layout.astro';
+import Icon from './Icon.astro';
+import { EMAIL } from '../site';
+import { home, projectUrl, t, type Lang } from '../i18n';
+
+interface Props { lang: Lang; project: CollectionEntry<'projects'>; next: CollectionEntry<'projects'> }
+const { lang, project, next } = Astro.props;
+const d = t(lang);
+const { Content } = await render(project);
+const slug = (p: CollectionEntry<'projects'>) => p.id.split('/')[1];
+const { title, summary, stack, repo } = project.data;
+---
+<Layout lang={lang} title={`${title}, Oussama Karem`} description={summary} path={`/projects/${slug(project)}/`}>
+  <article class="wrap">
+    <a class="back" href={`${home(lang)}#projects`}>{d.projects.back}</a>
+    <h1>{title}</h1>
+    <p class="summary">{summary}</p>
+    <div class="cols">
+      <div class="body"><Content /></div>
+      <aside>
+        <h2>{d.projects.stack}</h2>
+        <ul>{stack.map((s) => <li>{s}</li>)}</ul>
+        <h2>{d.projects.source}</h2>
+        {repo ? <p><a href={repo}>{new URL(repo).pathname.slice(1)}</a></p> : <p>{d.projects.private}</p>}
+        <h2>{d.projects.talk}</h2>
+        <a class="btn primary" href={`mailto:${EMAIL}?subject=${encodeURIComponent(title)}`}><Icon name="mail" />{d.hero.email}</a>
+      </aside>
+    </div>
+    <p class="next">{d.projects.next}<br /><a href={projectUrl(lang, slug(next))}>{next.data.title}</a></p>
+  </article>
+</Layout>
+
+<style>
+  article { padding-top: clamp(2rem, 5vw, 4rem); }
+  h1 { margin-top: 1.5rem; font-size: clamp(2.2rem, 1.2rem + 4.4vw, 5rem); font-weight: 850; font-stretch: 118%; letter-spacing: -0.035em; line-height: 1; max-width: 16ch; }
+  .summary { margin-top: 1.5rem; max-width: 46ch; font-size: clamp(1.2rem, 1rem + 0.8vw, 1.5rem); line-height: 1.42; color: var(--muted); }
+  .cols { display: grid; grid-template-columns: minmax(0, 8fr) minmax(0, 3fr); gap: 3rem clamp(2rem, 7vw, 6rem); margin-top: clamp(2.5rem, 5vw, 4rem); padding-top: clamp(2rem, 4vw, 3rem); border-top: 1px solid var(--line); }
+  .body { max-width: 66ch; font-size: 1.125rem; }
+  .body :global(h2) { font-size: 1.6rem; margin-top: 2.75rem; }
+  .body :global(h2:first-child) { margin-top: 0; }
+  .body :global(p), .body :global(ul), .body :global(ol) { margin-top: 1rem; }
+  .body :global(ul), .body :global(ol) { padding-left: 1.3rem; }
+  .body :global(li + li) { margin-top: 0.55rem; }
+  .body :global(li::marker) { color: var(--accent); }
+  aside h2 { font-size: 1.0625rem; letter-spacing: 0; font-stretch: 100%; margin: 2rem 0 0.5rem; }
+  aside h2:first-child { margin-top: 0; }
+  aside ul { list-style: none; padding: 0; }
+  aside .btn { margin-top: 0.4rem; }
+  .next { margin-top: var(--gap); color: var(--muted); }
+  .next a { font-size: clamp(1.5rem, 1rem + 2vw, 2.5rem); font-weight: 780; font-stretch: 112%; letter-spacing: -0.02em; line-height: 1.2; color: var(--ink); }
+  .next a:hover { color: var(--accent); }
+  @media (max-width: 56rem) { .cols { grid-template-columns: minmax(0, 1fr); } }
+</style>

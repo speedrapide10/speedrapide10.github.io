@@ -1,0 +1,136 @@
+---
+import { t, type Lang } from '../i18n';
+interface Props { lang: Lang }
+const d = t(Astro.props.lang).lab;
+type Node = keyof typeof d.nodes;
+const layers: [keyof typeof d.layers, Node[]][] = [
+  ['control', ['ansible', 'tofu', 'forgejo', 'alerts']],
+  ['edge', ['cloudflare', 'tailscale']],
+  ['compute', ['pve1', 'pve2', 'pve3', 'docker']],
+  ['data', ['nas', 'pbs']],
+];
+---
+<section class="wrap section" id="lab" aria-labelledby="lab-title" data-lab={JSON.stringify(d.scenarios)} data-step={d.step} data-of={d.of}>
+  <h2 id="lab-title">{d.title}</h2>
+  <p class="intro">{d.intro}</p>
+  <div class="grid">
+    <div class="map">
+      {layers.map(([layer, nodes]) => (
+        <div class="layer" role="group" aria-label={d.layers[layer]}>
+          <span class="name" aria-hidden="true">{d.layers[layer]}</span>
+          <div class="nodes">
+            {nodes.map((n) => <button type="button" data-node={n} data-about={d.nodes[n][1]} aria-pressed="false">{d.nodes[n][0]}</button>)}
+          </div>
+        </div>
+      ))}
+    </div>
+    <div class="side">
+      <div class="panel" aria-live="polite">
+        <h3 data-title>{d.nodes.pve1[0]}</h3>
+        <p data-text>{d.nodes.pve1[1]}</p>
+      </div>
+      <div class="controls" data-controls hidden>
+        <button class="btn" type="button" data-prev>{d.prev}</button>
+        <button class="btn primary" type="button" data-next>{d.next}</button>
+        <button class="btn" type="button" data-reset>{d.reset}</button>
+      </div>
+      <div class="incidents">
+        <h3>{d.incidents}</h3>
+        {d.scenarios.map((s, i) => <button type="button" data-scenario={i} aria-pressed="false">{s.name}</button>)}
+        <p>{d.legend}</p>
+      </div>
+    </div>
+  </div>
+  <noscript>
+    {d.scenarios.map((s) => <><h3>{s.name}</h3><ol>{s.steps.map((x) => <li>{x.text}</li>)}</ol></>)}
+  </noscript>
+</section>
+
+<style>
+  .grid { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: clamp(2rem, 5vw, 4.5rem); margin-top: 3rem; }
+  .map { display: grid; gap: 0.75rem; align-content: start; }
+  .layer { padding: 1rem 1.1rem 1.1rem; border-radius: var(--radius); background: var(--surface); }
+  .name { display: block; margin-bottom: 0.7rem; color: var(--muted); font-size: 0.95rem; }
+  .nodes { display: grid; grid-template-columns: repeat(auto-fit, minmax(8.5rem, 1fr)); gap: 0.6rem; }
+  .nodes button {
+    min-height: 3.75rem; padding: 0.6rem 0.8rem; text-align: left; line-height: 1.25; font-weight: 600;
+    border: 1.5px solid var(--line); border-radius: 7px; background: var(--bg);
+    transition: background-color 0.25s, border-color 0.25s, opacity 0.25s;
+  }
+  .nodes button:hover { border-color: var(--ink); }
+  .nodes button[aria-pressed='true'] { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
+  .playing .nodes button { opacity: 0.6; }
+  .playing .nodes button.hit { opacity: 1; background: var(--hit); border-color: var(--warn); box-shadow: inset 0 0 0 1px var(--warn); }
+  .side { display: flex; flex-direction: column; gap: 1.5rem; }
+  .panel { min-height: 13rem; }
+  .panel h3 { font-size: 1.5rem; }
+  .panel p { margin-top: 0.75rem; font-size: 1.125rem; }
+  .controls { display: flex; flex-wrap: wrap; gap: 0.6rem; }
+  .btn:disabled { opacity: 0.45; pointer-events: none; }
+  .incidents { border-top: 1px solid var(--line); padding-top: 1.5rem; }
+  .incidents button {
+    display: block; width: 100%; min-height: 3rem; margin-top: 0.6rem; padding: 0.6rem 1rem; text-align: left; font-weight: 600;
+    border: 1.5px solid var(--line); border-radius: 7px; background: none;
+  }
+  .incidents button:hover { border-color: var(--ink); }
+  .incidents button[aria-pressed='true'] { background: var(--hit); border-color: var(--warn); }
+  .incidents p { margin-top: 0.9rem; color: var(--muted); font-size: 0.95rem; }
+  :global(html:not(.js)) .incidents { display: none; }
+  @media (max-width: 56rem) {
+    /* One column, compact enough to see the map and the explanation together. */
+    .grid { grid-template-columns: minmax(0, 1fr); gap: 1.25rem; margin-top: 2rem; }
+    .side { display: contents; }
+    .incidents { order: -1; border: 0; padding: 0; }
+    .map { gap: 0.5rem; }
+    .layer { padding: 0.5rem 0.6rem 0.6rem; }
+    .name { margin-bottom: 0.3rem; font-size: 0.875rem; }
+    .nodes { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.4rem; }
+    .nodes button { min-height: 2.75rem; padding: 0.3rem 0.7rem; font-size: 0.95rem; }
+    .panel { min-height: 0; }
+  }
+</style>
+
+<script>
+  interface Scenario { name: string; steps: { hit: string[]; text: string }[] }
+  const lab = document.querySelector<HTMLElement>('[data-lab]')!;
+  const scenarios: Scenario[] = JSON.parse(lab.dataset.lab!);
+  const $ = <T extends HTMLElement>(s: string) => lab.querySelector<T>(s)!;
+  const nodes = [...lab.querySelectorAll<HTMLButtonElement>('[data-node]')];
+  const picks = [...lab.querySelectorAll<HTMLButtonElement>('[data-scenario]')];
+  const title = $('[data-title]'), text = $('[data-text]'), controls = $('[data-controls]');
+  const prev = $<HTMLButtonElement>('[data-prev]'), next = $<HTMLButtonElement>('[data-next]');
+  let active = -1, step = 0;
+
+  const showNode = (node: HTMLButtonElement) => {
+    active = -1;
+    lab.classList.remove('playing');
+    controls.hidden = true;
+    picks.forEach((p) => p.setAttribute('aria-pressed', 'false'));
+    nodes.forEach((n) => { n.classList.remove('hit'); n.setAttribute('aria-pressed', String(n === node)); });
+    title.textContent = node.textContent;
+    text.textContent = node.dataset.about!;
+  };
+
+  const showStep = () => {
+    const { steps } = scenarios[active];
+    lab.classList.add('playing');
+    controls.hidden = false;
+    picks.forEach((p, i) => p.setAttribute('aria-pressed', String(i === active)));
+    nodes.forEach((n) => {
+      n.classList.toggle('hit', steps[step].hit.includes(n.dataset.node!));
+      n.setAttribute('aria-pressed', 'false');
+    });
+    title.textContent = `${lab.dataset.step} ${step + 1} ${lab.dataset.of} ${steps.length}`;
+    text.textContent = steps[step].text;
+    prev.disabled = step === 0;
+    next.disabled = step === steps.length - 1;
+  };
+
+  nodes.forEach((n) => n.addEventListener('click', () => showNode(n)));
+  picks.forEach((p, i) => p.addEventListener('click', () => { active = i; step = 0; showStep(); }));
+  prev.addEventListener('click', () => { step--; showStep(); if (prev.disabled) next.focus(); });
+  next.addEventListener('click', () => { step++; showStep(); if (next.disabled) prev.focus(); });
+  const initial = nodes.find((n) => n.dataset.node === 'pve1')!;
+  $('[data-reset]').addEventListener('click', () => { showNode(initial); initial.focus({ preventScroll: true }); });
+  showNode(initial);
+</script>
