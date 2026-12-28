@@ -183,11 +183,19 @@ export function startTerminal(root: HTMLElement, data: TerminalData) {
   });
 
   // Timings are only final once the page has loaded.
-  const first = () => setTimeout(async () => {
-    await run('trace');
-    // Only where both answers fit without scrolling, and only if the visitor has not started typing.
-    if (past.length === 1 && matchMedia('(min-width: 68rem)').matches) await run('projects');
-  }, 0);
-  if (document.readyState === 'complete') first();
+  const first = async () => {
+    // Types the first command, and stops at once if the visitor starts using the terminal.
+    const word = 'trace';
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      for (let i = 0; i <= word.length; i++) {
+        if (past.length || document.activeElement === input) break;
+        input.value = word.slice(0, i);
+        await new Promise((r) => setTimeout(r, i === word.length ? 260 : 90));
+      }
+    }
+    if (word.startsWith(input.value)) input.value = '';
+    if (!past.length) void run(word);
+  };
+  if (document.readyState === 'complete') void first();
   else addEventListener('load', first, { once: true });
 }

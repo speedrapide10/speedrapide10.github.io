@@ -4,54 +4,31 @@
 :root {
   color-scheme: light;
   --bg: #ffffff;
-  --surface: #f2f3f6;
-  --ink: #0d0e12;
-  --muted: #555a67;
-  --line: #dcdfe6;
-  --accent: #1b3cf0;
+  --surface: #f5f5f4;
+  --ink: #161616;
+  --muted: #62625f;
+  --line: #e2e2df;
+  --accent: #cc3a10;
   --on-accent: #ffffff;
-  --warn: #c2370f;
-  --hit: #ffe1d6;
-  --signal: #ff5a2c;
-  --lead: #0d0e12;
-
-  /* The cobalt panels: hero, project headers, contact. */
-  --field: #1b3cf0;
-  --on-field: #ffffff;
-  --on-field-soft: #dde3ff;
-
-  /* The terminal keeps the same dark palette in both themes. */
-  --term-bg: #0b0c12;
-  --term-ink: #e3e5ee;
-  --term-muted: #9a9fb2;
-  --term-line: #292c39;
-  --term-accent: #9db0ff;
-  --term-ok: #6fe0ac;
-  --term-warn: #ffb199;
+  --term-ok: #1c7048;
 
   --sans: 'Archivo Variable', system-ui, sans-serif;
   --mono: 'JetBrains Mono Variable', ui-monospace, monospace;
-  --pad: clamp(1.25rem, 5vw, 4.5rem);
-  --gap: clamp(5rem, 10vw, 8.5rem);
-  --gutter: clamp(0.5rem, 1vw, 0.9rem);
-  --radius: 14px;
-  --radius-card: clamp(1.25rem, 2vw, 1.75rem);
-  --radius-panel: clamp(1.5rem, 3vw, 2.5rem);
+  --pad: clamp(1.25rem, 5vw, 3.5rem);
+  --gap: clamp(5.5rem, 12vw, 10rem);
+  --radius: 10px;
 }
 
 html.dark {
   color-scheme: dark;
-  --bg: #0b0c0f;
-  --surface: #17191e;
-  --ink: #f3f4f6;
-  --muted: #a7abb6;
-  --line: #2c2f37;
-  --accent: #9db0ff;
-  --on-accent: #0b0c0f;
-  --warn: #ff9a7a;
-  --hit: #4a2115;
-  --field: #1c37d4;
-  --lead: #2a2e38;
+  --bg: #111111;
+  --surface: #1b1b1a;
+  --ink: #ededeb;
+  --muted: #a1a19d;
+  --line: #30302e;
+  --accent: #ff8259;
+  --on-accent: #111111;
+  --term-ok: #7fd1a5;
 }
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -70,18 +47,13 @@ body {
   overflow-wrap: break-word;
 }
 
-h1, h2, h3, h4 { line-height: 1.15; text-wrap: balance; }
-h2 {
-  font-size: clamp(2rem, 1.2rem + 3vw, 3.5rem);
-  font-weight: 760;
-  font-stretch: 110%;
-  line-height: 1.04;
-  letter-spacing: -0.03em;
-}
-h3 { font-size: 1.25rem; font-weight: 700; font-stretch: 106%; letter-spacing: -0.005em; }
+h1, h2, h3, h4 { font-weight: 600; line-height: 1.2; letter-spacing: -0.015em; text-wrap: balance; }
+h1 { font-size: clamp(2.4rem, 1.4rem + 3.6vw, 4.25rem); line-height: 1.04; letter-spacing: -0.035em; }
+h2 { font-size: 1.375rem; }
+h3 { font-size: 1.375rem; }
 p { text-wrap: pretty; }
-a { color: var(--accent); text-underline-offset: 0.2em; text-decoration-thickness: 1px; }
-a:hover { text-decoration-thickness: 2px; }
+a { color: inherit; text-underline-offset: 0.22em; text-decoration-thickness: 1px; text-decoration-color: color-mix(in srgb, currentColor 40%, transparent); transition: color 0.2s, text-decoration-color 0.2s; }
+a:hover { color: var(--accent); text-decoration-color: currentColor; }
 button, input { font: inherit; color: inherit; }
 button { cursor: pointer; }
 svg { display: block; flex: none; }
@@ -91,39 +63,41 @@ code { font-family: var(--mono); font-size: 0.92em; }
 ::selection { background: var(--accent); color: var(--on-accent); }
 [hidden] { display: none !important; }
 
-.wrap { max-width: 84rem; margin-inline: auto; padding-inline: var(--pad); }
-/* Anchors land on the heading, not on the space above it. */
-.section { padding-top: var(--gap); scroll-margin-top: calc(2.5rem - var(--gap)); }
-.intro { max-width: 60ch; margin-top: 1rem; color: var(--muted); }
+.wrap { max-width: 76rem; margin-inline: auto; padding-inline: var(--pad); }
+/* Section name on the left, content on the right. Anchors land on the heading, not on the space above it. */
+.section { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 9fr); gap: 2rem; padding-top: var(--gap); scroll-margin-top: calc(2.5rem - var(--gap)); }
+.section > h2 { position: sticky; top: 6rem; align-self: start; }
+.intro { max-width: 56ch; margin-bottom: 3rem; color: var(--muted); }
 
 .btn {
   display: inline-flex;
   align-items: center;
-  gap: 0.6rem;
-  min-height: 3rem;
-  padding: 0.6rem 1.35rem;
-  border: 1.5px solid var(--line);
-  border-radius: 99px;
-  background: transparent;
-  color: var(--ink);
-  font-weight: 650;
-  text-decoration: none;
-  transition: background-color 0.15s, color 0.15s;
+  gap: 0.55rem;
+  min-height: 2.75rem;
+  padding: 0;
+  border: 0;
+  background: none;
+  font-weight: 550;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.3em;
+  text-decoration-color: color-mix(in srgb, currentColor 40%, transparent);
+  transition: color 0.2s, text-decoration-color 0.2s;
 }
-.btn:hover { background: var(--ink); border-color: var(--ink); color: var(--bg); }
-.btn.primary { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
-.btn.primary:hover { background: var(--ink); border-color: var(--ink); color: var(--bg); }
+.btn:hover { color: var(--accent); text-decoration-color: currentColor; }
 
-/* A saturated panel, inset from the window edges. */
-.field { margin-inline: var(--gutter); border-radius: var(--radius-panel); background: var(--field); color: var(--on-field); }
-/* Text inside a panel stays on the same edges as text outside it. */
-.field > .wrap { max-width: calc(84rem - 2 * var(--gutter)); padding-inline: calc(var(--pad) - var(--gutter)); }
-.field .btn { border-color: color-mix(in srgb, var(--on-field) 45%, transparent); color: inherit; }
-.field .btn:hover, .field .btn.primary { background: var(--on-field); border-color: var(--on-field); color: var(--field); }
-.field .btn.primary:hover { background: #0d0e12; border-color: #0d0e12; color: #fff; }
-.field :focus-visible { outline-color: var(--on-field); }
+/* Content rises gently as it scrolls into view. Browsers without scroll timelines simply show it. */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .rise { animation: rise linear both; animation-timeline: view(); animation-range: entry 0% entry 90%; }
+    @keyframes rise { from { transform: translateY(2.5rem); } }
+  }
+}
 
-.card { border-radius: var(--radius-card); background: var(--surface); padding: clamp(1.4rem, 2.4vw, 2rem); }
+@media (max-width: 62rem) {
+  .section { grid-template-columns: minmax(0, 1fr); }
+  .section > h2 { position: static; }
+}
 
 .sr {
   position: absolute;

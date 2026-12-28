@@ -1,63 +1,77 @@
 ---
-/* Decorative pictures for the three main projects. The text next to them says the same thing. */
+/* Decorative line drawings for the three main projects. Each plays its idea once when it comes into view, and again on hover. */
 interface Props { slug: string }
 const { slug } = Astro.props;
-const hosts = Array.from({ length: 9 }, (_, i) => ({ x: 150 + (i % 3) * 92, y: 14 + Math.floor(i / 3) * 74, i }));
-const records = [96, 72, 110, 84, 100];
+const rows = [30, 85, 140];
+const cols = [150, 218, 286];
+const records = [84, 58, 96, 70, 88];
 ---
 {slug === 'ansible-fleet' && (
-  <svg viewBox="0 0 420 232" aria-hidden="true">
-    <path class="wire" d="M62 116H150M62 116C112 116 98 43 150 43M62 116C112 116 98 191 150 191" />
-    {[43, 117, 191].map((y) => <path class="wire" d={`M228 ${y}h14m78 0h14`} />)}
-    <rect class="solid" x="6" y="88" width="56" height="56" rx="16" />
-    <path class="mark" d="m24 107 9 9-9 9m14 0h10" />
-    {hosts.map(({ x, y, i }) => (
-      <g class="host" style={`--i:${i}`}>
-        <rect class="box" x={x} y={y} width="78" height="58" rx="12" />
-        <path class="slot" d={`M${x + 14} ${y + 22}h30M${x + 14} ${y + 36}h20`} />
-        <circle class="led" cx={x + 61} cy={y + 29} r="5" />
-      </g>
-    ))}
+  <svg viewBox="0 0 332 170" aria-hidden="true" data-diagram>
+    {rows.map((y) => {
+      const d = `M44 85C100 85 90 ${y} 150 ${y}H286`;
+      return <><path class="edge" d={d} /><path class="packet" d={d} pathLength="100" /></>;
+    })}
+    <rect class="node ink" x="2" y="64" width="42" height="42" rx="9" />
+    <path class="mark" d="m15 78 7 7-7 7m11 0h7" />
+    {rows.map((y, r) => cols.map((x, c) => (
+      <g><rect class="node" x={x} y={y - 18} width="44" height="36" rx="8" /><circle class="led" style={`--d:${0.7 + c * 0.35 + r * 0.05}s`} cx={x + 22} cy={y} r="4" /></g>
+    )))}
   </svg>
 )}
 {slug === 'cloudflare-iac' && (
-  <svg viewBox="0 0 320 170" aria-hidden="true">
-    {[0, 1].map((side) => (
-      <g transform={`translate(${side * 168} 0)`}>
-        <rect class="box" x="2" y="2" width="148" height="166" rx="14" />
-        {records.map((w, i) => {
-          const drift = side === 1 && i === 2;
-          return <rect class:list={['line', { drift }]} x="20" y={24 + i * 27} width={drift ? 64 : w} height="12" rx="6" />;
-        })}
+  <svg viewBox="0 0 332 170" aria-hidden="true" data-diagram>
+    {[0, 176].map((x) => (
+      <g transform={`translate(${x} 0)`}>
+        <rect class="node" x="2" y="8" width="150" height="154" rx="10" />
+        {records.map((w, i) => <path class:list={['record', { drift: x > 0 && i === 2 }]} d={`M24 ${33 + i * 26}h${w}`} pathLength="100" />)}
       </g>
     ))}
-    <path class="drift-link" d="M130 84H188" />
   </svg>
 )}
 {slug === 'quorum-watchdogs' && (
-  <svg viewBox="0 0 320 170" aria-hidden="true">
-    <path class="cut" d="M112 85h34m28 0h34" />
-    <path class="cross" d="m152 77 16 16m0-16-16 16" />
-    <rect class="solid" x="4" y="30" width="108" height="110" rx="18" />
-    <path class="mark" d="m40 86 13 13 25-28" />
-    <rect class="box off" x="208" y="30" width="108" height="110" rx="18" />
-    <path class="slot" d="M234 66h56M234 85h56M234 104h32" />
+  <svg viewBox="0 0 332 170" aria-hidden="true" data-diagram>
+    <path class="edge" d="M102 85h48m32 0h48" />
+    <path class="ping" d="M102 85h48" pathLength="100" />
+    <path class="cross" d="m159 78 14 14m0-14-14 14" />
+    <rect class="node ink" x="2" y="35" width="100" height="100" rx="12" />
+    <path class="mark check" d="m36 86 11 11 21-24" pathLength="100" />
+    <rect class="node off" x="230" y="35" width="100" height="100" rx="12" />
   </svg>
 )}
 <style>
-  svg { width: 100%; height: auto; --edge: color-mix(in srgb, currentColor 30%, transparent); }
+  svg { width: 100%; height: auto; --edge: color-mix(in srgb, var(--ink) 28%, transparent); }
   path { fill: none; stroke-linecap: round; stroke-linejoin: round; }
-  .wire { stroke: var(--edge); stroke-width: 1.5; }
-  .box { fill: color-mix(in srgb, currentColor 7%, transparent); stroke: var(--edge); stroke-width: 1.5; }
-  .solid { fill: var(--pic, var(--accent)); }
-  .mark { stroke: var(--pic-mark, var(--on-accent)); stroke-width: 5; }
-  .slot { stroke: var(--edge); stroke-width: 5; }
-  .led { fill: var(--pic, var(--accent)); animation: led 5s calc(var(--i) * 0.18s) infinite; }
-  .line { fill: var(--edge); }
-  .drift { fill: var(--signal); }
-  .drift-link, .cross { stroke: var(--signal); stroke-width: 4; }
-  .drift-link { stroke-dasharray: 1 9; }
-  .cut { stroke: var(--edge); stroke-width: 4; }
-  .off { stroke-dasharray: 6 6; }
-  @keyframes led { 0%, 12%, 100% { opacity: 1; } 5% { opacity: 0.25; } }
+  .edge { stroke: var(--edge); stroke-width: 1.5; }
+  .node { fill: var(--bg); stroke: var(--edge); stroke-width: 1.5; }
+  .ink { fill: var(--ink); stroke: none; }
+  .mark { stroke: var(--bg); stroke-width: 3; }
+  .off { stroke-dasharray: 4 5; }
+  .led { fill: var(--ink); }
+  .record { stroke: var(--edge); stroke-width: 5; }
+  .drift { stroke: var(--accent); }
+  .cross { stroke: var(--accent); stroke-width: 2.5; }
+  .packet, .ping { stroke: var(--accent); stroke-width: 3; stroke-dasharray: 9 200; stroke-dashoffset: 10; opacity: 0; }
+  .play .packet { animation: travel 1.7s ease-in-out 2; }
+  .play .led { animation: led 1.7s var(--d) 2 backwards; }
+  .play .drift { stroke-dasharray: 100 200; animation: drift 2.6s ease-in-out; }
+  .play .ping { animation: travel 0.8s ease-in 3; }
+  .play .cross { animation: blink 0.8s 0.5s 3 backwards; }
+  .play .check { stroke-dasharray: 100 200; animation: draw 0.5s 2.6s ease-out backwards; }
+  @keyframes travel { 0% { stroke-dashoffset: 10; opacity: 1; } 90% { opacity: 1; } 100% { stroke-dashoffset: -100; opacity: 0; } }
+  @keyframes led { 0% { fill: var(--edge); } 15% { fill: var(--accent); } 60% { fill: var(--ink); } }
+  @keyframes drift { 0%, 20% { stroke: var(--edge); stroke-dashoffset: 0; } 45%, 100% { stroke: var(--accent); stroke-dashoffset: 45; } }
+  .drift { stroke-dasharray: 100 200; stroke-dashoffset: 45; }
+  @keyframes blink { 0% { opacity: 0.2; } 40% { opacity: 1; } }
+  @keyframes draw { from { stroke-dashoffset: 100; } }
 </style>
+<script>
+  const play = (el: Element) => { el.classList.remove('play'); el.getBoundingClientRect(); el.classList.add('play'); };
+  const seen = new IntersectionObserver((entries) => entries.forEach((e) => {
+    if (e.isIntersecting) { play(e.target); seen.unobserve(e.target); }
+  }), { threshold: 0.6 });
+  document.querySelectorAll('[data-diagram]').forEach((el) => {
+    seen.observe(el);
+    el.closest('li')?.addEventListener('pointerenter', () => play(el));
+  });
+</script>

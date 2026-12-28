@@ -18,8 +18,7 @@ const d = t(Astro.props.lang);
 </footer>
 <style>
   footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem 2rem; margin-top: var(--gap); padding-block: 2rem; color: var(--muted); font-size: 0.95rem; }
-  /* The contact band on the home page runs straight into the footer. */
-  :global(main:has(#contact)) + footer { margin-top: 0; }
+
+  a { color: inherit; }
   .links { display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; }
-  a { color: var(--ink); }
 </style>

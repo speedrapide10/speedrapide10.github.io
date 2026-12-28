@@ -68,7 +68,7 @@ const person = {
         var theme = read('localStorage', 'theme');
         var dark = theme === 'dark' || (theme !== 'light' && matchMedia('(prefers-color-scheme: dark)').matches);
         root.classList.add('js', dark ? 'dark' : 'light');
-        document.querySelector('meta[name=theme-color]').content = dark ? '#0b0c0f' : '#ffffff';
+        document.querySelector('meta[name=theme-color]').content = dark ? '#111111' : '#ffffff';
         if (!read('sessionStorage', 'booted') && !location.hash) {
           root.classList.add('booting');
           try { sessionStorage.setItem('booted', '1'); } catch (e) {}
@@ -104,12 +104,12 @@ const person = {
   :global(.booting) .boot {
     position: fixed; inset: 0; z-index: 50; pointer-events: none;
     display: grid; place-content: center; gap: 0.9rem;
-    background: var(--term-bg); color: var(--term-accent);
+    background: var(--bg); color: var(--ink);
     font: 600 0.95rem var(--mono);
     animation: boot-out 0.3s 0.75s ease-in forwards;
   }
-  .bar { width: 15rem; height: 4px; border-radius: 2px; background: var(--term-line); overflow: hidden; }
-  .bar i { display: block; height: 100%; background: var(--term-accent); transform-origin: left; animation: boot-bar 0.7s ease-out both; }
+  .bar { width: 15rem; height: 4px; border-radius: 2px; background: var(--line); overflow: hidden; }
+  .bar i { display: block; height: 100%; background: var(--ink); transform-origin: left; animation: boot-bar 0.7s ease-out both; }
   @keyframes boot-bar { from { transform: scaleX(0); } }
   @keyframes boot-out { to { opacity: 0; visibility: hidden; } }
   @media (prefers-reduced-motion: reduce) { :global(.booting) .boot { display: none; } }

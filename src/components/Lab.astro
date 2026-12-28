@@ -12,6 +12,7 @@ const layers: [keyof typeof d.layers, Node[]][] = [
 ---
 <section class="wrap section" id="lab" aria-labelledby="lab-title" data-lab={JSON.stringify(d.scenarios)} data-step={d.step} data-of={d.of}>
   <h2 id="lab-title">{d.title}</h2>
+  <div>
   <p class="intro">{d.intro}</p>
   <div class="grid">
     <div class="map">
@@ -44,52 +45,42 @@ const layers: [keyof typeof d.layers, Node[]][] = [
   <noscript>
     {d.scenarios.map((s) => <><h3>{s.name}</h3><ol>{s.steps.map((x) => <li>{x.text}</li>)}</ol></>)}
   </noscript>
+  </div>
 </section>
 
 <style>
-  .grid { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: clamp(2rem, 5vw, 4.5rem); margin-top: 3rem; }
-  .map { display: grid; gap: 0.75rem; align-content: start; }
-  .layer { padding: 1.1rem 1.25rem 1.25rem; border-radius: var(--radius-card); background: var(--surface); }
-  .name { display: block; margin-bottom: 0.7rem; color: var(--muted); font-size: 0.95rem; }
-  .nodes { display: grid; grid-template-columns: repeat(auto-fit, minmax(8.5rem, 1fr)); gap: 0.6rem; }
-  .nodes button {
-    min-height: 3.75rem; padding: 0.6rem 0.8rem; text-align: left; line-height: 1.25; font-weight: 600;
-    border: 1.5px solid transparent; border-radius: var(--radius); background: var(--bg);
-    transition: background-color 0.25s, border-color 0.25s, opacity 0.25s;
-  }
-  .nodes button:hover { border-color: var(--ink); }
-  .nodes button[aria-pressed='true'] { background: var(--accent); color: var(--on-accent); }
-  .playing .nodes button { opacity: 0.6; }
-  .playing .nodes button.hit { opacity: 1; background: var(--hit); border-color: var(--warn); box-shadow: inset 0 0 0 1px var(--warn); }
-  .side { display: flex; flex-direction: column; gap: 1.5rem; }
-  .panel { min-height: 13rem; }
-  .panel h3 { font-size: 1.8rem; letter-spacing: -0.02em; }
-  .panel p { margin-top: 0.75rem; font-size: 1.125rem; }
-  .controls { display: flex; flex-wrap: wrap; gap: 0.6rem; }
+  .grid { display: grid; gap: 3rem; }
+  .map { display: grid; gap: 1.25rem; }
+  .layer { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 7fr); gap: 1rem; align-items: center; }
+  .name { color: var(--muted); }
+  .nodes { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+  .nodes button, .incidents button { border: 1px solid var(--line); border-radius: var(--radius); background: none; font-weight: 550; line-height: 1.25; text-align: left; transition: color 0.3s, background-color 0.3s, border-color 0.3s; }
+  .nodes button { min-height: 2.9rem; padding: 0.5rem 1rem; }
+  .nodes button:hover, .incidents button:hover { border-color: var(--ink); }
+  .nodes button[aria-pressed='true'] { background: var(--ink); border-color: var(--ink); color: var(--bg); }
+  .playing .nodes button { color: var(--muted); }
+  .playing .nodes button.hit { background: var(--accent); border-color: var(--accent); color: var(--on-accent); animation: hit 0.9s ease-out; }
+  @keyframes hit { from { box-shadow: 0 0 0 0 color-mix(in srgb, var(--accent) 60%, transparent); } to { box-shadow: 0 0 0 1rem transparent; } }
+  .side { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-rows: auto 1fr; gap: 1rem 2.5rem; }
+  .panel { min-height: 9.5rem; }
+  .panel p { margin-top: 0.6rem; }
+  .controls { display: flex; flex-wrap: wrap; gap: 0 1.5rem; align-content: start; }
   .btn:disabled { opacity: 0.45; pointer-events: none; }
-  .incidents { border-top: 1px solid var(--line); padding-top: 1.5rem; }
-  .incidents button {
-    display: block; width: 100%; min-height: 3rem; margin-top: 0.6rem; padding: 0.6rem 1rem; text-align: left; font-weight: 600;
-    border: 1.5px solid var(--line); border-radius: var(--radius); background: none;
-  }
-  .incidents button:hover { border-color: var(--ink); }
-  .incidents button[aria-pressed='true'] { background: var(--hit); border-color: var(--warn); }
+  .incidents { grid-column: 2; grid-row: 1 / span 2; }
+  .incidents button { display: block; width: 100%; min-height: 2.9rem; margin-top: 0.5rem; padding: 0.5rem 1rem; }
+  .incidents h3 { margin-bottom: 0.9rem; }
+  .incidents button[aria-pressed='true'] { border-color: var(--accent); color: var(--accent); }
   .incidents p { margin-top: 0.9rem; color: var(--muted); font-size: 0.95rem; }
   :global(html:not(.js)) .incidents { display: none; }
-  @media (max-width: 56rem) {
+  @media (max-width: 44rem) {
     /* One column. During an incident the explanation moves up, right under the button that was tapped. */
-    .grid { grid-template-columns: minmax(0, 1fr); gap: 1.25rem; margin-top: 2rem; }
+    .grid { grid-template-columns: minmax(0, 1fr); gap: 1.25rem; }
     .side { display: contents; }
     .playing .panel { order: -2; }
     .playing .controls { order: -1; }
     .playing .incidents p { display: none; }
-    .controls .btn { flex: 1 1 auto; justify-content: center; padding-inline: 0.8rem; }
-    .incidents { order: -3; border: 0; padding: 0; }
-    .map { gap: 0.5rem; }
-    .layer { padding: 0.6rem 0.7rem 0.7rem; }
-    .name { margin-bottom: 0.3rem; font-size: 0.875rem; }
-    .nodes { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.4rem; }
-    .nodes button { min-height: 2.75rem; padding: 0.3rem 0.7rem; font-size: 0.95rem; }
+    .incidents { order: -3; grid-area: auto; }
+    .layer { grid-template-columns: minmax(0, 1fr); gap: 0.4rem; }
     .panel { min-height: 0; }
   }
 </style>

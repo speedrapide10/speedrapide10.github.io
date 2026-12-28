@@ -15,224 +15,184 @@ const projects = (await getCollection('projects', (p) => p.id.startsWith(`${lang
 const groups = [projects.slice(0, 3), projects.slice(3)];
 ---
 <Layout lang={lang} title={d.meta.title} description={d.meta.description} path="/">
-  <section class="field hero">
-    <div class="wrap">
+  <section class="wrap hero">
     <h1>
-      <span class="solid">Oussama</span>{' '}
-      <span class="outline">Karem</span>
+      <span class="sr">Oussama Karem</span>
+      <span class="name" aria-hidden="true" data-name>{['Oussama', 'Karem'].map((word, w) => (
+        <span class="word">{[...word].map((c, i) => <span style={`--i:${w * 7 + i}`}>{c}</span>)}</span>
+      ))}</span>
     </h1>
+    <p class="lead">{d.hero.lead}</p>
     <div class="cols">
-      <div class="pitch">
-        <p class="role">{d.hero.role}<span class="clock" hidden>, <time data-clock></time> {d.hero.time}</span></p>
-        <p class="lead">{d.hero.lead}</p>
-        <p class="now">{d.hero.now}</p>
+      <div class="facts">
+        <p>{d.hero.role}<span class="clock" hidden>, <time data-clock></time> {d.hero.time}</span></p>
+        <p>{d.hero.now}</p>
         <p>{d.hero.credential}</p>
         <div class="actions">
-          <a class="btn primary" href={`mailto:${EMAIL}`}><Icon name="mail" />{d.hero.email}</a>
+          <a class="btn" href={`mailto:${EMAIL}`}><Icon name="mail" size={18} />{d.hero.email}</a>
           {HAS_CV
-            ? <a class="btn" href="/cv.pdf" download="Oussama-Karem-CV.pdf"><Icon name="file" />{d.hero.cv}</a>
-            : <a class="btn" href={LINKEDIN}><Icon name="linkedin" />{d.hero.cvFallback}</a>}
-          <a class="btn" href={GITHUB}><Icon name="github" />GitHub</a>
+            ? <a class="btn" href="/cv.pdf" download="Oussama-Karem-CV.pdf"><Icon name="file" size={18} />{d.hero.cv}</a>
+            : <a class="btn" href={LINKEDIN}><Icon name="linkedin" size={18} />{d.hero.cvFallback}</a>}
+          <a class="btn" href={GITHUB}><Icon name="github" size={18} />GitHub</a>
         </div>
       </div>
       <Terminal lang={lang} />
-    </div>
     </div>
   </section>
 
   <section class="wrap section" id="experience" aria-labelledby="experience-title">
     <h2 id="experience-title">{d.experience.title}</h2>
-    <ol class="jobs">
-      {d.experience.jobs.map((job) => (
-        <li class="card">
-          <p class="when">{job.when}</p>
-          <div>
+    <div>
+      <ol class="jobs">
+        {d.experience.jobs.map((job) => (
+          <li class="rise">
             <h3>{job.role}</h3>
-            <p class="where">{job.where}</p>
+            <p class="where">{job.where}<br /><span>{job.when}</span></p>
             <p>{job.text}</p>
-          </div>
-        </li>
-      ))}
-    </ol>
-    <dl class="more">
-      <div><dt>{d.experience.earlier}</dt><dd>{d.experience.earlierText}</dd></div>
-      <div><dt>{d.experience.education}</dt><dd>{d.experience.educationText}</dd></div>
-      <div><dt>{d.experience.languages}</dt><dd>{d.experience.languagesText}</dd></div>
-    </dl>
+          </li>
+        ))}
+      </ol>
+      <dl class="defs rise">
+        <div><dt>{d.experience.earlier}</dt><dd>{d.experience.earlierText}</dd></div>
+        <div><dt>{d.experience.education}</dt><dd>{d.experience.educationText}</dd></div>
+        <div><dt>{d.experience.languages}</dt><dd>{d.experience.languagesText}</dd></div>
+      </dl>
+    </div>
   </section>
 
   <section class="wrap section" id="projects" aria-labelledby="projects-title">
     <h2 id="projects-title">{d.projects.title}</h2>
-    <p class="intro">{d.projects.intro}</p>
-    <ul class="featured">
-      {groups[0].map((p) => {
-        const slug = p.id.split('/')[1];
-        return (
-          <li class="card">
-            <div class="text">
-              <h3 style={`view-transition-name: ${slug}`}><a href={projectUrl(lang, slug)}>{p.data.title}</a></h3>
+    <div>
+      <p class="intro">{d.projects.intro}</p>
+      <ul class="featured">
+        {groups[0].map((p) => {
+          const slug = p.id.split('/')[1];
+          return (
+            <li class="rise">
+              <div>
+                <h3 style={`view-transition-name: ${slug}`}><a href={projectUrl(lang, slug)}>{p.data.title}</a></h3>
+                <p>{p.data.summary}</p>
+                <p class="stack">{p.data.stack.join(', ')}</p>
+              </div>
+              <Diagram slug={slug} />
+            </li>
+          );
+        })}
+      </ul>
+      <h3 class="smaller">{d.projects.smaller}</h3>
+      <ul class="small">
+        {groups[1].map((p) => {
+          const slug = p.id.split('/')[1];
+          return (
+            <li class="rise">
+              <h4 style={`view-transition-name: ${slug}`}><a href={projectUrl(lang, slug)}>{p.data.title}</a></h4>
               <p>{p.data.summary}</p>
-              <p class="stack">{p.data.stack.join(', ')}</p>
-            </div>
-            <div class="pic"><Diagram slug={slug} /></div>
-          </li>
-        );
-      })}
-    </ul>
-    <h3 class="smaller">{d.projects.smaller}</h3>
-    <ul class="small">
-      {groups[1].map((p) => {
-        const slug = p.id.split('/')[1];
-        return (
-          <li class="card">
-            <h4 style={`view-transition-name: ${slug}`}><a href={projectUrl(lang, slug)}>{p.data.title}</a></h4>
-            <p>{p.data.summary}</p>
-            <p class="stack">{p.data.stack.join(', ')}</p>
-          </li>
-        );
-      })}
-    </ul>
+            </li>
+          );
+        })}
+      </ul>
+    </div>
   </section>
 
   <Lab lang={lang} />
 
-  <section class="wrap section split" aria-labelledby="about-title">
+  <section class="wrap section" aria-labelledby="about-title">
     <h2 id="about-title">{d.about.title}</h2>
     <div class="prose">
-      {d.about.paragraphs.map((p) => <p>{p}</p>)}
+      {d.about.paragraphs.map((p) => <p class="rise">{p}</p>)}
       <p class="muted">{d.about.learning}</p>
     </div>
   </section>
 
   <section class="wrap section" id="skills" aria-labelledby="skills-title">
     <h2 id="skills-title">{d.skills.title}</h2>
-    <div class="skills">
-      <dl>
-        {d.skills.rows.map(([k, v]) => (
-          <div class="card"><dt>{k}</dt><dd><ul>{v.split(', ').map((x) => <li>{x}</li>)}</ul></dd></div>
-        ))}
+    <div>
+      <dl class="defs">
+        {d.skills.rows.map(([k, v]) => <div class="rise"><dt>{k}</dt><dd>{v}</dd></div>)}
       </dl>
-      <div class="card certs">
-        <h3>{d.skills.certs}</h3>
-        <dl>{d.skills.certList.map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
-      </div>
+      <h3 class="smaller">{d.skills.certs}</h3>
+      <dl class="defs">
+        {d.skills.certList.map(([k, v]) => <div class="rise"><dt>{k}</dt><dd>{v}</dd></div>)}
+      </dl>
     </div>
   </section>
 
-  <section class="section" id="contact" aria-labelledby="contact-title">
-    <div class="field band">
-      <div class="wrap">
-        <h2 id="contact-title">{d.contact.title}</h2>
-        <p>{d.contact.text}</p>
-        <a class="mail" href={`mailto:${EMAIL}`}>{EMAIL}</a>
-        <div class="actions">
-          <button class="btn copy" type="button" data-copy={EMAIL} data-done={d.contact.copied}>{d.contact.copy}</button>
-          <a class="btn" href={LINKEDIN}><Icon name="linkedin" />LinkedIn</a>
-          <a class="btn" href={GITHUB}><Icon name="github" />GitHub</a>
-        </div>
+  <section class="wrap section" id="contact" aria-labelledby="contact-title">
+    <h2 id="contact-title">{d.contact.title}</h2>
+    <div>
+      <p class="ask">{d.contact.text}</p>
+      <a class="mail" href={`mailto:${EMAIL}`}>{EMAIL}</a>
+      <div class="actions">
+        <button class="btn copy" type="button" data-copy={EMAIL} data-done={d.contact.copied}>{d.contact.copy}</button>
+        <a class="btn" href={LINKEDIN}><Icon name="linkedin" size={18} />LinkedIn</a>
+        <a class="btn" href={GITHUB}><Icon name="github" size={18} />GitHub</a>
       </div>
     </div>
   </section>
 </Layout>
 
 <style>
-  .hero { margin-top: 0.75rem; padding-block: clamp(2rem, 5vw, 4.25rem) clamp(1.25rem, 5vw, 4.25rem); }
-  .hero > .wrap { container-type: inline-size; }
-  h1 {
-    /* One line, edge to edge. Phones get two lines, below. */
-    font-size: 8.55cqi; white-space: nowrap;
-    font-weight: 900; font-stretch: 125%; line-height: 0.9; letter-spacing: -0.045em;
-    text-transform: uppercase; margin-left: -0.04em;
+  .hero { padding-top: clamp(3rem, 9vw, 7.5rem); }
+  h1 { font-size: clamp(2.9rem, 1.2rem + 6.2vw, 6rem); line-height: 1; }
+  .name { display: flex; flex-wrap: wrap; gap: 0 0.24em; }
+  .word { white-space: nowrap; }
+  /* Archivo has a width axis: letters open up on load, and again near the pointer. */
+  .word span {
+    display: inline-block; font-stretch: calc(102% + var(--near, 0) * 23%); font-weight: calc(600 + var(--near, 0) * 250);
+    transition: font-stretch 0.25s ease-out, font-weight 0.25s ease-out;
+    animation: open 0.9s calc(var(--i) * 35ms) cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
   }
-  /* The fill is painted over the inner half of the stroke, which hides the overlaps between glyph contours. */
-  .outline { margin-left: 0.12em; color: var(--field); -webkit-text-stroke: clamp(3px, 0.4cqi, 5px) var(--on-field); paint-order: stroke fill; }
-  .cols { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: clamp(2rem, 5vw, 4.5rem); margin-top: clamp(1.75rem, 5cqi, 4rem); align-items: stretch; }
-  .pitch { display: flex; flex-direction: column; align-items: flex-start; }
-  .role { color: var(--on-field-soft); }
-  .lead { margin-block: 0.9rem 1.5rem; font-size: clamp(1.35rem, 1rem + 1.25vw, 1.95rem); line-height: 1.25; font-weight: 550; letter-spacing: -0.015em; }
-  .now { font-weight: 650; }
-  .actions { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: auto; padding-top: 1.75rem; }
+  @keyframes open { from { font-stretch: 62%; font-weight: 250; } }
+  .lead { max-width: 30ch; margin-top: 1.75rem; font-size: clamp(1.35rem, 1rem + 1.4vw, 2rem); line-height: 1.3; letter-spacing: -0.015em; color: var(--muted); text-wrap: balance; }
+  .cols { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 3rem clamp(2rem, 6vw, 5rem); margin-top: clamp(3rem, 7vw, 5.5rem); align-items: end; }
+  .facts p + p { margin-top: 0.75rem; }
+  .actions { display: flex; flex-wrap: wrap; gap: 0.25rem 1.75rem; margin-top: 1.5rem; }
 
   ol, ul { list-style: none; padding: 0; }
   dl, dd { margin: 0; }
-  dt { font-weight: 650; }
+  dt { font-weight: 600; }
+  .where { font-weight: 550; }
+  .where span, .stack, .muted, .defs dd { color: var(--muted); font-weight: 400; }
 
-  .jobs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; margin-top: 2.75rem; }
-  .jobs li { display: flex; flex-direction: column; gap: 1.25rem; }
-  .jobs h3 { font-size: 1.3rem; }
-  .when { color: var(--muted); }
-  .where { margin: 0.35rem 0 0.9rem; font-weight: 600; }
-  /* The current job leads, across the whole row. */
-  .jobs li:first-child { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); background: var(--lead); color: #fff; }
-  .jobs li:first-child .when { color: inherit; font-weight: 600; }
-  .jobs li:first-child h3 { font-size: clamp(1.5rem, 1rem + 1.7vw, 2.2rem); letter-spacing: -0.02em; }
-  .jobs li:first-child p { max-width: 62ch; }
-  .more { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.5rem 1rem; margin-top: 2rem; }
-  .more div { padding-inline: clamp(0rem, 2.4vw, 2rem) 1rem; }
-  .more dd { color: var(--muted); margin-top: 0.25rem; }
+  .jobs { display: grid; gap: 3.25rem; }
+  .jobs li { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 5fr); gap: 0.5rem 2.5rem; }
+  .jobs h3 { grid-column: 1 / -1; }
 
-  .featured { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; margin-top: 2.75rem; }
-  .featured li { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 2rem; align-items: center; }
-  .featured li:first-child {
-    grid-row: span 2; display: flex; flex-direction: column; justify-content: space-between; align-items: stretch;
-    background: var(--field); color: var(--on-field);
-    --pic: var(--on-field); --pic-mark: var(--field);
-  }
-  .featured h3 { font-size: clamp(1.5rem, 1rem + 1.4vw, 2rem); letter-spacing: -0.02em; }
-  .featured li:first-child h3 { font-size: clamp(1.9rem, 1rem + 2.8vw, 3rem); letter-spacing: -0.03em; line-height: 1.04; }
-  .featured .text p { margin-top: 0.9rem; }
-  .small { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1rem; margin-top: 1.25rem; }
-  .small li { display: flex; flex-direction: column; gap: 0.6rem; }
-  .small h4 { font-size: 1.15rem; font-weight: 700; font-stretch: 106%; }
-  .small .stack { margin-top: auto; padding-top: 0.6rem; }
-  .smaller { margin-top: 3.5rem; }
-  .stack { color: var(--muted); font-size: 0.95rem; }
-  .featured li:first-child .stack { color: var(--on-field-soft); }
-  .featured li, .small li { position: relative; transition: transform 0.25s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.25s; }
-  .featured li:hover, .small li:hover { transform: translateY(-4px); box-shadow: 0 0 0 2px var(--accent); }
-  .featured li:first-child:hover { box-shadow: none; }
-  .featured a, .small a { color: inherit; text-decoration: none; }
-  .featured a::after, .small a::after { content: ''; position: absolute; inset: 0; border-radius: var(--radius-card); }
-  .featured a:focus-visible, .small a:focus-visible { outline: none; }
-  .featured a:focus-visible::after, .small a:focus-visible::after { outline: 3px solid var(--accent); outline-offset: 3px; }
+  .defs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2rem 2.5rem; }
+  .jobs + .defs { grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: 4.5rem; }
+  .defs dd { margin-top: 0.3rem; max-width: 44ch; }
+  .smaller { margin: 5rem 0 1.75rem; }
 
-  .split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: 2rem 1rem; }
-  .prose { font-size: clamp(1.3rem, 1rem + 1.2vw, 1.85rem); line-height: 1.35; font-weight: 500; letter-spacing: -0.012em; max-width: 46ch; }
-  .prose p + p { margin-top: 1em; }
-  .prose .muted { color: var(--muted); font-size: 1.0625rem; font-weight: 400; letter-spacing: 0; line-height: 1.6; }
+  .featured { display: grid; gap: clamp(3.5rem, 7vw, 5.5rem); }
+  .featured li { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 20.75rem); gap: 1.75rem clamp(2rem, 5vw, 4rem); align-items: center; }
+  .featured h3 { font-size: clamp(1.6rem, 1.2rem + 1.4vw, 2.25rem); letter-spacing: -0.025em; line-height: 1.12; }
+  .featured h3 + p { margin-top: 0.9rem; }
+  .stack { margin-top: 0.6rem; font-size: 0.95rem; }
+  .small { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2.25rem 2.5rem; }
+  .small li { position: relative; }
+  .small h4 { font-size: 1.0625rem; letter-spacing: 0; }
+  .small p { margin-top: 0.3rem; color: var(--muted); }
+  /* The whole entry is the link. Its underline is drawn from the left on hover. */
+  .featured a, .small a { text-decoration: none; background: linear-gradient(currentColor, currentColor) 0 100% / 0 1.5px no-repeat; transition: background-size 0.45s cubic-bezier(0.2, 0.8, 0.2, 1), color 0.2s; }
+  li:hover > h4 a, li:hover h3 a { background-size: 100% 1.5px; color: var(--accent); }
+  .featured a::after, .small a::after { content: ''; position: absolute; inset: 0; }
 
-  .skills { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; margin-top: 2.75rem; }
-  .skills > dl { display: contents; }
-  .skills dt, .certs h3 { line-height: 1.3; font-size: 1.15rem; font-weight: 700; font-stretch: 106%; }
-  .skills ul { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 1rem; }
-  .skills li { padding: 0.25rem 0.75rem; border-radius: 99px; background: var(--bg); font-size: 0.95rem; }
-  .skills li::first-letter { text-transform: uppercase; }
-  .certs { grid-column: span 2; }
-  .certs dl { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.9rem 1.5rem; margin-top: 1rem; }
-  .certs dt { font-size: 1.0625rem; color: var(--accent); }
+  .prose { max-width: 40ch; font-size: clamp(1.35rem, 1rem + 1.4vw, 1.9rem); line-height: 1.38; letter-spacing: -0.012em; }
+  .prose p + p { margin-top: 1.1em; }
+  .prose .muted { max-width: 60ch; font-size: 1.0625rem; line-height: 1.6; letter-spacing: 0; }
 
-  .band { padding-block: clamp(3rem, 8vw, 6.5rem); }
-  .band p { margin-top: 1rem; max-width: 52ch; font-size: 1.15rem; }
-  .band .actions { margin-top: 0; }
-  .mail { display: inline-block; margin-top: 2.25rem; color: inherit; font-size: clamp(1.05rem, 0.3rem + 3.6vw, 3.4rem); font-weight: 700; letter-spacing: -0.03em; text-underline-offset: 0.15em; }
+  .ask { max-width: 48ch; color: var(--muted); }
+  .mail { display: inline-block; margin-top: 1rem; font-size: clamp(1.15rem, 0.3rem + 3.6vw, 2.9rem); font-weight: 600; letter-spacing: -0.03em; text-underline-offset: 0.16em; }
   .copy { display: none; }
   :global(.js) .copy { display: inline-flex; }
 
-  @media (max-width: 68rem) {
-    .cols, .split, .featured { grid-template-columns: minmax(0, 1fr); }
-    .featured li:first-child .pic { max-width: 34rem; }
-    .small, .skills { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .certs { grid-column: auto; }
-    .certs dl { grid-template-columns: minmax(0, 1fr); }
-    .jobs li:not(:first-child) { grid-column: 1 / -1; }
-    .more { grid-template-columns: minmax(0, 1fr); }
+  @media (max-width: 62rem) {
+    .cols { grid-template-columns: minmax(0, 1fr); }
   }
   @media (max-width: 44rem) {
-    h1 { font-size: 14.9cqi; }
-    h1 span { display: block; margin-left: 0; }
-    .jobs li:first-child, .small, .skills { grid-template-columns: minmax(0, 1fr); }
-    .featured li { display: flex; flex-direction: column; align-items: stretch; }
-    .featured li:not(:first-child) .pic { max-width: 17rem; }
+    .word { width: 100%; }
+    .jobs li, .defs, .jobs + .defs, .small, .featured li { grid-template-columns: minmax(0, 1fr); }
+    .featured svg { max-width: 18rem; }
   }
 </style>
 
@@ -244,6 +204,28 @@ const groups = [projects.slice(0, 3), projects.slice(3)];
   tick();
   clock.parentElement!.hidden = false;
   setInterval(tick, 10_000);
+
+  // Letters near the pointer get wider and heavier.
+  const name = document.querySelector<HTMLElement>('[data-name]')!;
+  if (matchMedia('(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)').matches) {
+    const letters = [...name.querySelectorAll<HTMLElement>('.word > span')];
+    let frame = 0;
+    name.addEventListener('pointermove', (e) => {
+      frame ||= requestAnimationFrame(() => {
+        frame = 0;
+        const boxes = letters.map((l) => l.getBoundingClientRect());
+        letters.forEach((l, i) => {
+          const far = Math.abs(e.clientX - (boxes[i].left + boxes[i].width / 2)) / (boxes[i].height * 1.8);
+          l.style.setProperty('--near', Math.max(0, 1 - far).toFixed(2));
+        });
+      });
+    }, { passive: true });
+    name.addEventListener('pointerleave', () => {
+      cancelAnimationFrame(frame);
+      frame = 0;
+      letters.forEach((l) => l.style.removeProperty('--near'));
+    });
+  }
 
   const copy = document.querySelector<HTMLButtonElement>('[data-copy]')!;
   const label = copy.textContent;
