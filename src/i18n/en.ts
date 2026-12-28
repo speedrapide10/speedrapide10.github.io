@@ -14,7 +14,7 @@ export const en = {
   hero: {
     title: 'Network & security engineer',
     // The employer sits between the two halves, set as a small tag.
-    intro: ['I’m Oussama. I run managed Cloudflare services at', 'and a Linux lab at home, automated so that a dead server is only an inconvenience.'],
+    intro: ['I run managed Cloudflare services at', 'and a Linux lab at home, automated so that a dead server is only an inconvenience.'],
     employer: 'Brixio',
     facts: ['RHCSA', 'Over 5 years in IT operations', 'French and English'],
     role: 'Network and security engineer in Morocco',
@@ -23,6 +23,7 @@ export const en = {
     cv: 'CV',
   },
   terminal: {
+    hint: 'Tab to complete',
     title: 'Terminal',
     label: 'Type a command',
     placeholder: 'try help',

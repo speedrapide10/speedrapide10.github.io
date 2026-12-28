@@ -12,6 +12,7 @@ export interface TerminalData {
   projects: { slug: string; title: string; summary: string; url: string }[];
   skills: string[][];
   certs: string[][];
+  homelab: string[][];
 }
 
 type Part = string | { t: string; c?: string; href?: string };
@@ -22,28 +23,28 @@ const text = {
     help: 'Commands',
     desc: {
       trace: 'how this page reached you', projects: 'list projects',
-      open: 'open a project', skills: 'what I work with', certs: 'certifications', whoami: 'who this is',
+      open: 'open a project', skills: 'what I work with', homelab: 'the machines at home', 'ansible-run': 'what a dry run looks like', certs: 'certifications', whoami: 'who this is',
       contact: 'how to reach me', theme: 'light, dark or system', fr: 'version française', clear: 'empty the screen',
     },
     you: 'you', edge: 'edge', origin: 'build', page: 'page',
     yourBrowser: 'your browser', edgeText: 'Cloudflare', noEdge: 'served without Cloudflare (local build)',
     built: 'static files built from commit', first: 'first byte', ready: 'ready', sent: 'transferred',
     notFound: 'command not found. Try help.', noProject: 'no such project. Try projects.',
-    usage: 'usage', opening: 'opening',
+    usage: 'usage', opening: 'opening', sample: 'Sample of a dry run. Nothing is running.',
     sudo: 'Nice try. This incident will be reported.', rm: 'Backups exist. Permission denied anyway.', exit: 'There is no escape. Try clear.',
   },
   fr: {
     help: 'Commandes',
     desc: {
       trace: 'le trajet de cette page', projects: 'liste des projets',
-      open: 'ouvrir un projet', skills: 'mes outils', certs: 'certifications', whoami: 'qui je suis',
+      open: 'ouvrir un projet', skills: 'mes outils', homelab: 'les machines à la maison', 'ansible-run': 'à quoi ressemble un essai à blanc', certs: 'certifications', whoami: 'qui je suis',
       contact: 'me joindre', theme: 'light, dark ou system', en: 'English version', clear: "vider l'écran",
     },
     you: 'vous', edge: 'edge', origin: 'build', page: 'page',
     yourBrowser: 'votre navigateur', edgeText: 'Cloudflare', noEdge: 'servi sans Cloudflare (build local)',
     built: 'fichiers statiques issus du commit', first: 'premier octet', ready: 'prête', sent: 'transférés',
     notFound: 'commande introuvable. Essayez help.', noProject: 'projet introuvable. Essayez projects.',
-    usage: 'usage', opening: 'ouverture de',
+    usage: 'usage', opening: 'ouverture de', sample: 'Exemple d’essai à blanc. Rien ne s’exécute.',
     sudo: 'Bien essayé. Cet incident sera signalé.', rm: 'Il y a des sauvegardes. Permission refusée quand même.', exit: 'Pas de sortie possible. Essayez clear.',
   },
 } as const;
@@ -80,7 +81,7 @@ export function startTerminal(root: HTMLElement, data: TerminalData) {
     screen.scrollTop = screen.scrollHeight;
   };
   const dim = (t: string) => ({ t, c: 'dim' });
-  const key = (t: string, width = 10) => ({ t: t.padEnd(width), c: 'key' });
+  const key = (t: string, width = 10) => ({ t: t.padEnd(Math.max(width, t.length + 1)), c: 'key' });
 
   async function trace() {
     const edge = await getTrace();
@@ -114,6 +115,14 @@ export function startTerminal(root: HTMLElement, data: TerminalData) {
       location.href = p.url;
     },
     skills: () => data.skills.forEach(([k, v]) => { print({ t: k, c: 'key' }); print(`  ${v}`); }),
+    homelab: () => data.homelab.forEach(([k, v]) => print([key(k, 16), v])),
+    'ansible-run'() {
+      print(dim(x.sample));
+      print([{ t: '$ ', c: 'ok' }, 'ansible-playbook site.yml --check --diff']);
+      for (const [task, state] of [['harden_sshd', 'ok'], ['manage_fail2ban', 'ok'], ['proxmox_scripts', 'changed'], ['deploy_portainer_backup', 'ok']]) {
+        print([dim('TASK '), `[${task}]`.padEnd(27), { t: state, c: state === 'ok' ? 'ok' : 'warn' }]);
+      }
+    },
     certs: () => data.certs.forEach(([k, v]) => print([key(k), v])),
     whoami: () => { print(`Oussama Karem. ${data.role}.`); print(data.lead); },
     contact() {

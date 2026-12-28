@@ -14,11 +14,15 @@ interface Props { lang: Lang }
 const { lang } = Astro.props;
 const d = t(lang);
 const projects = (await getCollection('projects', (p) => p.id.startsWith(`${lang}/`))).sort((a, b) => a.data.order - b.data.order);
+/* Same order as the rows in both dictionaries. */
+const skillIcons = ['network', 'shield', 'code', 'cloud', 'server', 'pulse', 'prompt'] as const;
 const groups = [projects.slice(0, 3), projects.slice(3)];
 ---
 <Layout lang={lang} title={d.meta.title} description={d.meta.description} path="/">
   <section class="wrap hero" id="top">
-    <h1>{d.hero.title}</h1>
+    <p class="status"><i aria-hidden="true"></i>{d.place}<span class="clock" hidden> <time data-clock></time></span></p>
+    <h1><span>Oussama</span> <span class="outline">Karem</span></h1>
+    <p class="title">{d.hero.title}</p>
     <p class="lead">{d.hero.intro[0]} <code>{d.hero.employer}</code>, {d.hero.intro[1]}</p>
     <ul class="tags">{d.hero.facts.map((f) => <li>{f}</li>)}</ul>
     <div class="actions">
@@ -101,8 +105,8 @@ const groups = [projects.slice(0, 3), projects.slice(3)];
   <section class="wrap section split" id="skills" aria-labelledby="skills-title">
     <h2 class="side" id="skills-title">{d.skills.title}</h2>
     <div>
-      {d.skills.rows.map(([k, v]) => (
-        <div class="skill"><h3>{k}</h3><ul class="tags">{v.split(', ').map((s) => <li>{s}</li>)}</ul></div>
+      {d.skills.rows.map(([k, v], i) => (
+        <div class="skill"><h3><Icon name={skillIcons[i]} />{k}</h3><ul class="tags">{v.split(', ').map((s) => <li>{s}</li>)}</ul></div>
       ))}
       <div class="skill">
         <h3>{d.skills.certs}</h3>
@@ -130,14 +134,24 @@ const groups = [projects.slice(0, 3), projects.slice(3)];
   dl, dd { margin: 0; }
   dt { font-weight: 700; }
 
-  .hero { padding-top: clamp(2.5rem, 7vw, 5.5rem); }
+  .hero { padding-top: clamp(1.25rem, 4vw, 3.25rem); }
   .hero > * { animation: focus 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) backwards; }
   .hero > :nth-child(2) { animation-delay: 0.1s; }
   .hero > :nth-child(3) { animation-delay: 0.2s; }
   .hero > :nth-child(4) { animation-delay: 0.3s; }
   .hero > :nth-child(5) { animation-delay: 0.4s; }
+  .hero > :nth-child(n + 6) { animation-delay: 0.5s; }
   @keyframes focus { from { opacity: 0; filter: blur(12px); transform: translateY(1rem); } }
-  .lead { margin-top: 1.4rem; max-width: 36em; font-size: clamp(1.25rem, 1.05rem + 0.8vw, 1.6rem); line-height: 1.45; color: var(--muted); }
+  .status { display: flex; align-items: center; gap: 0.75rem; width: fit-content; padding: 0.3rem 0.95rem; border: 1px solid var(--edge); border-radius: 99px; background: var(--panel); font: 600 0.9rem/1.5 var(--mono); }
+  .status i { width: 0.55rem; height: 0.55rem; border-radius: 50%; background: var(--live); animation: live 2.4s ease-out infinite; }
+  @keyframes live { from { box-shadow: 0 0 0 0 color-mix(in srgb, var(--live) 60%, transparent); } 70%, to { box-shadow: 0 0 0 0.6rem transparent; } }
+  .status time { color: var(--accent); font-variant-numeric: tabular-nums; }
+  /* The name spans the page on wide screens and stacks on narrow ones. */
+  h1 { display: flex; flex-wrap: wrap; gap: 0 0.22em; margin: 1.1rem 0 0 -0.04em; font-size: min(9.6vw, 7rem); font-weight: 900; line-height: 0.95; letter-spacing: -0.045em; text-transform: uppercase; }
+  /* The fill hides the seams where the strokes of a letter overlap. */
+  .outline { color: var(--bg); -webkit-text-stroke: 0.045em var(--ink); paint-order: stroke fill; }
+  .title { margin-top: 1rem; color: var(--accent); font-size: clamp(1.4rem, 1.1rem + 1.4vw, 2.2rem); font-weight: 750; line-height: 1.2; letter-spacing: -0.02em; }
+  .lead { margin-top: 0.9rem; max-width: 36em; font-size: clamp(1.25rem, 1.05rem + 0.8vw, 1.6rem); line-height: 1.45; color: var(--muted); }
   .lead code { padding: 0.05em 0.4em; border: 1px solid var(--edge); border-radius: 0.4em; background: var(--panel); color: var(--ink); font-size: 0.85em; }
   .hero .tags { margin-top: 1.5rem; }
   .actions { display: flex; flex-wrap: wrap; gap: 0.65rem; margin-top: 1.75rem; }
@@ -192,7 +206,8 @@ const groups = [projects.slice(0, 3), projects.slice(3)];
   .prose .learning { font-size: 1.0625rem; color: var(--muted); }
 
   .skill + .skill { margin-top: 2rem; }
-  .skill h3 { margin-bottom: 0.75rem; font-size: 1.2rem; }
+  .skill h3 { display: flex; align-items: center; gap: 0.65rem; margin-bottom: 0.75rem; font-size: 1.2rem; }
+  .skill h3 :global(svg) { flex: none; width: 1.35rem; height: 1.35rem; color: var(--accent); }
   .certs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem 2rem; }
   .certs > div { position: relative; min-height: 4rem; padding-left: 5rem; }
   .certs :global(.badge) { position: absolute; left: 0; top: 0; }
@@ -207,17 +222,26 @@ const groups = [projects.slice(0, 3), projects.slice(3)];
 
   /* Small, short phones: name, job and the email button all fit on the first screen. */
   @media (max-width: 30rem) and (max-height: 45rem) {
-    .hero { padding-top: 0.75rem; }
-    .hero h1 { font-size: 2.2rem; }
+    .hero { padding-top: 0.25rem; }
+    .hero h1 { margin-top: 0.7rem; font-size: 15vw; }
+    .hero .title { margin-top: 0.6rem; font-size: 1.25rem; }
+    .status { font-size: 0.8125rem; padding-block: 0.15rem; }
     .hero .lead { font-size: 1.0625rem; margin-top: 0.75rem; line-height: 1.5; }
     .hero .tags { margin-top: 0.9rem; gap: 0.35rem; }
     .hero .tags li { font-size: 0.8125rem; padding: 0.15rem 0.6rem; }
     .hero .tags + * { margin-top: 1rem; }
   }
+  @media (max-width: 44rem) { h1 { font-size: 16.5vw; line-height: 0.9; } }
   @media (max-width: 44rem) { .featured, .about, .small, .certs { grid-template-columns: minmax(0, 1fr); } }
 </style>
 
 <script>
+  const clock = document.querySelector<HTMLTimeElement>('[data-clock]')!;
+  const tick = () => { clock.textContent = new Date().toLocaleTimeString('fr', { timeZone: 'Africa/Casablanca' }); };
+  tick();
+  clock.parentElement!.hidden = false;
+  setInterval(tick, 1000);
+
   const copy = document.querySelector<HTMLButtonElement>('[data-copy]')!;
   const label = copy.textContent;
   copy.addEventListener('click', async () => {

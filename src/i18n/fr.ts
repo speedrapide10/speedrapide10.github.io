@@ -15,7 +15,7 @@ export const fr: Dict = {
   switchLang: 'English',
   hero: {
     title: 'Ingénieur réseau et sécurité',
-    intro: ['Je m’appelle Oussama. J’exploite des services managés Cloudflare chez', 'et un lab Linux à la maison, automatisé pour qu’un serveur en panne reste un simple contretemps.'],
+    intro: ['J’exploite des services managés Cloudflare chez', 'et un lab Linux à la maison, automatisé pour qu’un serveur en panne reste un simple contretemps.'],
     employer: 'Brixio',
     facts: ['RHCSA', 'Plus de 5 ans en exploitation informatique', 'Français et anglais'],
     role: 'Ingénieur réseau et sécurité au Maroc',
@@ -24,6 +24,7 @@ export const fr: Dict = {
     cv: 'CV',
   },
   terminal: {
+    hint: 'Tab pour compléter',
     title: 'Terminal',
     label: 'Tapez une commande',
     placeholder: 'essayez help',

@@ -28,7 +28,14 @@ h1 {{ position: absolute; left: 70px; {place}; font-size: {size}px; font-weight:
 i {{ position: absolute; left: 72px; bottom: 60px; font: 600 28px M; color: #bccbe6 }}
 div {{ position: absolute; {box} }}
 {css}
-</style><b>Oussama Karem</b><h1>{title}</h1><i>oussama.speednight.win</i><div>{art}</div>'''
+</style>{brand}<h1>{title}</h1><i>oussama.speednight.win</i><div>{art}</div>'''
+
+BRAND = '<b>Oussama Karem</b>'
+# The home images show the name the way the first screen of the site does.
+NAME = '''h1 { display: grid; font-weight: 900; line-height: .95; letter-spacing: -.045em; text-transform: uppercase }
+u { color: var(--bg); text-decoration: none; -webkit-text-stroke: .045em var(--ink); paint-order: stroke fill }
+em { margin-top: 26px; color: var(--accent); font: 750 46px/1.2 M; letter-spacing: -.02em; text-transform: none }
+'''
 
 
 def svg(page: Path, marker: str) -> str:
@@ -50,12 +57,12 @@ jobs = []
 for lang, (title, name) in HOME.items():
     dist = ROOT / 'dist' / ('' if lang == 'en' else 'fr')
     box = 'right: 64px; bottom: 0; width: 430px; height: 255px; padding: 30px 35px 0; border-radius: 32px 32px 0 0; background: radial-gradient(ellipse at 70% 0, #2566d6, transparent 70%), #1b5bc6'
-    jobs.append((PAGE.format(font=FONT.as_uri(), place='top: 150px; width: 900px', size=86, box=box, css='svg { width: 100%; overflow: hidden }',
-                             title=escape(title), art=svg(dist / 'index.html', 'data-tux')), ROOT / 'public' / name))
+    jobs.append((PAGE.format(font=FONT.as_uri(), place='top: 68px; width: 1000px', size=138, box=box, brand='', css=NAME + 'svg { width: 100%; overflow: hidden }',
+                             title=f'<span>Oussama</span><u>Karem</u><em>{escape(title)}</em>', art=svg(dist / 'index.html', 'data-tux')), ROOT / 'public' / name))
     for md in sorted((ROOT / 'src/content/projects' / lang).glob('*.md')):
         title = re.search(r'^title: "(.*)"$', md.read_text(), re.M)[1]
         box = 'right: 64px; top: 130px; width: 520px; height: 370px; padding: 0 60px; display: grid; place-items: center; border: 1px solid #6b8ac4; border-radius: 32px; background: radial-gradient(ellipse at 15% 0, #1c4b9c, transparent 75%), var(--panel)'
-        jobs.append((PAGE.format(font=FONT.as_uri(), place='top: 150px; width: 500px', size=62, box=box, css=CSS, title=escape(title),
+        jobs.append((PAGE.format(font=FONT.as_uri(), place='top: 150px; width: 500px', size=62, box=box, brand=BRAND, css=CSS, title=escape(title),
                                  art=svg(dist / 'projects' / md.stem / 'index.html', 'data-diagram')), ROOT / 'public/og' / f'{lang}-{md.stem}.png'))
 
 with ThreadPoolExecutor(4) as pool:

@@ -13,6 +13,7 @@
   --edge: #96a8c6;
   --accent: #164a9e;
   --signal: #b83216;
+  --live: #1c8a54;
   --glow: #c3daf9;
   --brand: #164a9e;
   --shine: #2562c2;
@@ -38,6 +39,7 @@ html.dark {
   --edge: #6b8ac4;
   --accent: #96c3ff;
   --signal: #ff9075;
+  --live: #5fdc9c;
   --glow: #1c4b9c;
   --brand: #1b5bc6;
   --shine: #2566d6;
