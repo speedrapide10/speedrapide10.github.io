@@ -19,13 +19,13 @@ HOME = {'en': ('Network & security engineer', 'og.png'), 'fr': ('Ingénieur rés
 CSS = re.search(r'<style>(.*?)</style>', (ROOT / 'src/components/Diagram.astro').read_text(), re.S)[1]
 PAGE = '''<!doctype html><meta charset="utf-8"><style>
 @font-face {{ font-family: M; src: url({font}); font-weight: 200 900 }}
-:root {{ --bg: #1a1632; --panel: #292350; --ink: #f4f2fd; --accent: #c0b0ff; --signal: #ff9075; --muted: #c8c2ea; --sans: M }}
+:root {{ --bg: #18223b; --panel: #243356; --ink: #f1f5fd; --accent: #96c3ff; --signal: #ff9075; --muted: #bccbe6; --sans: M }}
 * {{ margin: 0; box-sizing: border-box }}
 body {{ width: 1200px; height: 630px; padding: 64px 72px; position: relative; overflow: hidden; color: var(--ink); font-family: M;
-  background: radial-gradient(ellipse 900px 640px at 0 0, #4c2ae0, transparent), var(--bg) }}
-b {{ font-size: 34px; color: #cfc5f7 }}
+  background: radial-gradient(ellipse 900px 640px at 0 0, #1c4b9c, transparent), var(--bg) }}
+b {{ font-size: 34px; color: #c3daf9 }}
 h1 {{ position: absolute; left: 70px; {place}; font-size: {size}px; font-weight: 800; line-height: 1.06; letter-spacing: -.03em; text-wrap: balance }}
-i {{ position: absolute; left: 72px; bottom: 60px; font: 600 28px M; color: #c8c2ea }}
+i {{ position: absolute; left: 72px; bottom: 60px; font: 600 28px M; color: #bccbe6 }}
 div {{ position: absolute; {box} }}
 {css}
 </style><b>Oussama Karem</b><h1>{title}</h1><i>oussama.speednight.win</i><div>{art}</div>'''
@@ -49,12 +49,12 @@ def render(html: str, out: Path) -> None:
 jobs = []
 for lang, (title, name) in HOME.items():
     dist = ROOT / 'dist' / ('' if lang == 'en' else 'fr')
-    box = 'right: 64px; bottom: 0; width: 430px; height: 255px; padding: 30px 35px 0; border-radius: 32px 32px 0 0; background: radial-gradient(ellipse at 70% 0, #7048f4, transparent 70%), #5a35ee'
+    box = 'right: 64px; bottom: 0; width: 430px; height: 255px; padding: 30px 35px 0; border-radius: 32px 32px 0 0; background: radial-gradient(ellipse at 70% 0, #2566d6, transparent 70%), #1b5bc6'
     jobs.append((PAGE.format(font=FONT.as_uri(), place='top: 150px; width: 900px', size=86, box=box, css='svg { width: 100%; overflow: hidden }',
                              title=escape(title), art=svg(dist / 'index.html', 'data-tux')), ROOT / 'public' / name))
     for md in sorted((ROOT / 'src/content/projects' / lang).glob('*.md')):
         title = re.search(r'^title: "(.*)"$', md.read_text(), re.M)[1]
-        box = 'right: 64px; top: 130px; width: 520px; height: 370px; padding: 0 60px; display: grid; place-items: center; border: 1px solid #776cc0; border-radius: 32px; background: radial-gradient(ellipse at 15% 0, #4c2ae0, transparent 75%), var(--panel)'
+        box = 'right: 64px; top: 130px; width: 520px; height: 370px; padding: 0 60px; display: grid; place-items: center; border: 1px solid #6b8ac4; border-radius: 32px; background: radial-gradient(ellipse at 15% 0, #1c4b9c, transparent 75%), var(--panel)'
         jobs.append((PAGE.format(font=FONT.as_uri(), place='top: 150px; width: 500px', size=62, box=box, css=CSS, title=escape(title),
                                  art=svg(dist / 'projects' / md.stem / 'index.html', 'data-diagram')), ROOT / 'public/og' / f'{lang}-{md.stem}.png'))
 

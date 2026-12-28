@@ -143,9 +143,9 @@ const groups = [projects.slice(0, 3), projects.slice(3)];
   .actions { display: flex; flex-wrap: wrap; gap: 0.65rem; margin-top: 1.75rem; }
 
   /* The terminal gets a stage of its own, with a penguin looking over it. */
-  .stage { border-radius: var(--round); margin-top: clamp(3rem, 7vw, 5rem); padding: clamp(1.25rem, 4vw, 3rem) clamp(1rem, 7vw, 6rem) clamp(1rem, 5vw, 3.5rem); background: radial-gradient(ellipse at 75% 0, var(--shine), transparent 60%), var(--indigo); }
+  .stage { border-radius: var(--round); margin-top: clamp(3rem, 7vw, 5rem); padding: clamp(1.25rem, 4vw, 3rem) clamp(1rem, 7vw, 6rem) clamp(1rem, 5vw, 3.5rem); background: radial-gradient(ellipse at 75% 0, var(--shine), transparent 60%), var(--brand); }
   .stage :global(.tux) { width: clamp(10rem, 22vw, 15rem); margin-left: auto; margin-right: 8%; }
-  .stage :global(.terminal) { box-shadow: 0 1.5rem 3rem rgb(20 10 60 / 0.35); }
+  .stage :global(.terminal) { box-shadow: 0 1.5rem 3rem rgb(8 20 50 / 0.35); }
 
   /* One large project, then two side by side. */
   .featured { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(3rem, 6vw, 4.5rem) clamp(1.5rem, 3vw, 2.5rem); margin-top: 2.75rem; }
@@ -198,7 +198,7 @@ const groups = [projects.slice(0, 3), projects.slice(3)];
   .certs :global(.badge) { position: absolute; left: 0; top: 0; }
   .certs dd { color: var(--muted); }
 
-  .contact { display: grid; grid-template-columns: minmax(0, 1fr); justify-items: center; text-align: center; padding: clamp(2.5rem, 8vw, 5.5rem) clamp(1.25rem, 5vw, 4rem); border-radius: var(--round); background: radial-gradient(ellipse at 20% 0, var(--shine), transparent 60%), var(--indigo); }
+  .contact { display: grid; grid-template-columns: minmax(0, 1fr); justify-items: center; text-align: center; padding: clamp(2.5rem, 8vw, 5.5rem) clamp(1.25rem, 5vw, 4rem); border-radius: var(--round); background: radial-gradient(ellipse at 20% 0, var(--shine), transparent 60%), var(--brand); }
   .contact p { margin-top: 1rem; max-width: 52ch; font-size: 1.125rem; }
   .contact .actions { justify-content: center; }
   .mail { margin-top: 1.75rem; font-size: clamp(0.9rem, 4.5vw, 1.4rem); font-weight: 650; text-underline-offset: 0.25em; }

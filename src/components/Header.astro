@@ -45,11 +45,11 @@ const inProject = path.startsWith('/projects/');
   .bar { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; gap: 1rem; padding: 0.9rem clamp(1.25rem, 2.5vw, 2rem); }
   .brand { justify-self: start; text-decoration: none; font-weight: 800; font-size: 1.3rem; letter-spacing: -0.02em; padding-block: 0.4rem; }
   nav, .tools { display: flex; align-items: center; }
-  nav { gap: 0.2rem; padding: 0.3rem; border: 1px solid var(--edge); border-radius: 99px; background: var(--panel); box-shadow: 0 8px 28px rgb(15 12 30 / 0.28); }
+  nav { gap: 0.2rem; padding: 0.3rem; border: 1px solid var(--edge); border-radius: 99px; background: var(--panel); box-shadow: 0 8px 28px rgb(8 18 40 / 0.28); }
   nav a { display: flex; align-items: center; gap: 0.5rem; min-height: 2.6rem; padding: 0 0.95rem; border-radius: 99px; text-decoration: none; font-weight: 600; font-size: 1rem; transition: none; }
   nav a:hover { background: color-mix(in srgb, var(--accent) 18%, transparent); color: var(--ink); }
   /* The section being read. */
-  nav a[aria-current] { background: var(--indigo); color: var(--paper); }
+  nav a[aria-current] { background: var(--brand); color: var(--paper); }
   nav :global(svg) { width: 1.15rem; height: 1.15rem; }
   .tools { justify-self: end; gap: 0.6rem; }
   .clock { margin-right: 0.6rem; font-variant-numeric: tabular-nums; white-space: nowrap; }

@@ -1,23 +1,23 @@
 @import '@fontsource-variable/mona-sans/wght.css';
 @import '@fontsource-variable/jetbrains-mono/wght.css';
 
-/* Charcoal, soft white and indigo. Follows the visitor's system; they can also pick light or dark. */
+/* Charcoal, soft white and blue. Follows the visitor's system; they can also pick light or dark. */
 :root {
   color-scheme: light;
   /* No pure black or pure white anywhere: the page stays easy on the eyes. */
-  --bg: #f1f0f5;
-  --panel: #e6e4ee;
-  --ink: #27243a;
-  --muted: #575369;
-  --line: #d0cddc;
-  --edge: #aaa5bf;
-  --accent: #4122b0;
+  --bg: #eff3f9;
+  --panel: #e0e8f3;
+  --ink: #1c263b;
+  --muted: #4a5871;
+  --line: #c6d2e4;
+  --edge: #96a8c6;
+  --accent: #164a9e;
   --signal: #b83216;
-  --glow: #cfc5f7;
-  --indigo: #4122b0;
-  --shine: #6a4ddb;
-  --night: #24222f;
-  --paper: #f1effa;
+  --glow: #c3daf9;
+  --brand: #164a9e;
+  --shine: #2562c2;
+  --night: #17213a;
+  --paper: #f1f6fe;
 
   --sans: 'Mona Sans Variable', system-ui, sans-serif;
   --mono: 'JetBrains Mono Variable', ui-monospace, monospace;
@@ -29,29 +29,29 @@
 
 html.dark {
   color-scheme: dark;
-  /* Every grey carries some indigo. Text and panels stand well clear of the page, or it looks washed out. */
-  --bg: #1a1632;
-  --panel: #292350;
-  --ink: #f4f2fd;
-  --muted: #c8c2ea;
-  --line: #443b7c;
-  --edge: #776cc0;
-  --accent: #c0b0ff;
+  /* Every grey carries some blue. Text and panels stand well clear of the page, or it looks washed out. */
+  --bg: #18223b;
+  --panel: #243356;
+  --ink: #f1f5fd;
+  --muted: #bccbe6;
+  --line: #3b5080;
+  --edge: #6b8ac4;
+  --accent: #96c3ff;
   --signal: #ff9075;
-  --glow: #4c2ae0;
-  --indigo: #5a35ee;
-  --shine: #7048f4;
-  --night: #110e24;
+  --glow: #1c4b9c;
+  --brand: #1b5bc6;
+  --shine: #2566d6;
+  --night: #0e1628;
 }
-html.dark .field { --muted: #efebff; --panel: #6d4af6; --line: #957cff; }
+html.dark .field { --muted: #e3edfd; --panel: #174ca6; --line: #6b9cf0; }
 
 /* Two areas set their own colors. Everything inside reads the same variables. */
 .field {
-  --bg: var(--indigo); --panel: #5a3fc4; --ink: var(--paper); --muted: #d8d0f7; --line: #7f66d9; --accent: var(--paper); --signal: #ffc2b0;
+  --bg: var(--brand); --panel: #123d84; --ink: var(--paper); --muted: #d4e3fb; --line: #5d8bd6; --accent: var(--paper); --signal: #ffc2b0;
   background: var(--bg); color: var(--ink);
 }
 .invert {
-  --bg: var(--night); --ink: #f4f2fd; --muted: #b9b2dc; --line: #3d3568; --accent: #c0b0ff; --signal: #ff9075; --ok: #86dcae;
+  --bg: var(--night); --ink: #f1f5fd; --muted: #afbfdb; --line: #34466f; --accent: #96c3ff; --signal: #ff9075; --ok: #86dcae;
   background: var(--bg); color: var(--ink);
 }
 
@@ -89,8 +89,8 @@ svg { display: block; flex: none; }
 code { font-family: var(--mono); font-size: 0.92em; }
 
 :focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
-::selection { background: var(--indigo); color: var(--paper); }
-.field ::selection { background: var(--paper); color: var(--indigo); }
+::selection { background: var(--brand); color: var(--paper); }
+.field ::selection { background: var(--paper); color: var(--brand); }
 [hidden] { display: none !important; }
 
 .wrap { max-width: 72rem; margin-inline: auto; padding-inline: var(--pad); }
@@ -114,9 +114,9 @@ code { font-family: var(--mono); font-size: 0.92em; }
   font-weight: 600; text-decoration: none;
 }
 .btn:hover { border-color: var(--accent); color: var(--ink); }
-.btn.primary { border-color: transparent; background: var(--indigo); color: var(--paper); }
+.btn.primary { border-color: transparent; background: var(--brand); color: var(--paper); }
 .btn.primary:hover { border-color: var(--accent); }
-.field .btn.primary { background: var(--paper); color: var(--indigo); }
+.field .btn.primary { background: var(--paper); color: var(--brand); }
 
 /* A lit panel for the drawings. The light follows the pointer. */
 .show {
@@ -161,7 +161,7 @@ code { font-family: var(--mono); font-size: 0.92em; }
 }
 
 @media print {
-  html, html.dark { color-scheme: light; --bg: #fff; --panel: #fff; --ink: #16141f; --muted: #45414f; --line: #c9c6d3; --edge: #c9c6d3; --accent: #35199c; }
+  html, html.dark { color-scheme: light; --bg: #fff; --panel: #fff; --ink: #16141f; --muted: #45414f; --line: #c9c6d3; --edge: #c9c6d3; --accent: #164a9e; }
   .site-header, .terminal, .boot, .stage, .skip, footer, .btn { display: none !important; }
   body::before { display: none; }
   a { text-decoration: none; }

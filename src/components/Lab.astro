@@ -60,7 +60,7 @@ const layers: [keyof typeof d.layers, Node[]][] = [
   .picks button, .nodes button { border: 1.5px solid var(--edge); border-radius: var(--radius); background: var(--bg); font-weight: 600; font-size: 1.0625rem; line-height: 1.3; text-align: left; transition: background-color 0.3s, border-color 0.3s; }
   .picks button { min-height: 3.75rem; padding: 0.7rem 1.1rem; font-weight: 650; }
   .picks button:hover, .nodes button:hover { border-color: var(--accent); }
-  .picks button[aria-pressed='true'] { background: var(--indigo); border-color: var(--indigo); color: var(--paper); }
+  .picks button[aria-pressed='true'] { background: var(--brand); border-color: var(--brand); color: var(--paper); }
   .panel h3 { font-size: 1.75rem; }
   .panel p { margin-top: 0.9rem; font-size: 1.3125rem; line-height: 1.55; }
   .controls { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 1.5rem; }
@@ -72,7 +72,7 @@ const layers: [keyof typeof d.layers, Node[]][] = [
   .nodes { display: grid; grid-template-columns: repeat(auto-fill, minmax(7.75rem, 1fr)); gap: 0.6rem; }
   .nodes button { min-height: 3.5rem; padding: 0.6rem 0.8rem; font-size: 1rem; }
   .nodes button[aria-pressed='true'] { border-color: var(--accent); box-shadow: inset 0 0 0 1.5px var(--accent); }
-  .nodes button.hit { background: var(--indigo); border-color: var(--indigo); color: var(--paper); animation: hit 0.9s ease-out; }
+  .nodes button.hit { background: var(--brand); border-color: var(--brand); color: var(--paper); animation: hit 0.9s ease-out; }
   @keyframes hit { from { box-shadow: 0 0 0 0 color-mix(in srgb, var(--accent) 60%, transparent); } to { box-shadow: 0 0 0 1rem transparent; } }
   :global(html:not(.js)) .incidents { display: none; }
   @media (max-width: 62rem) {
