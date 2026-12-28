@@ -23,8 +23,8 @@ const groups = [projects.slice(0, 3), projects.slice(3)];
       <div class="pitch">
         <p class="role">{d.hero.role}<span class="clock" hidden>, <time data-clock></time> {d.hero.time}</span></p>
         <p class="lead">{d.hero.lead}</p>
-        <p class="credential">{d.hero.credential}</p>
-        <p class="free">{d.hero.available}</p>
+        <p class="now">{d.hero.now}</p>
+        <p>{d.hero.credential}</p>
         <div class="actions">
           <a class="btn primary" href={`mailto:${EMAIL}`}><Icon name="mail" />{d.hero.email}</a>
           {HAS_CV
@@ -35,6 +35,27 @@ const groups = [projects.slice(0, 3), projects.slice(3)];
       </div>
       <Terminal lang={lang} />
     </div>
+  </section>
+
+  <section class="wrap section" id="experience" aria-labelledby="experience-title">
+    <h2 id="experience-title">{d.experience.title}</h2>
+    <ol class="jobs">
+      {d.experience.jobs.map((job) => (
+        <li>
+          <p class="when">{job.when}</p>
+          <div>
+            <h3>{job.role}</h3>
+            <p class="where">{job.where}</p>
+            <p>{job.text}</p>
+          </div>
+        </li>
+      ))}
+    </ol>
+    <dl class="more">
+      <div><dt>{d.experience.earlier}</dt><dd>{d.experience.earlierText}</dd></div>
+      <div><dt>{d.experience.education}</dt><dd>{d.experience.educationText}</dd></div>
+      <div><dt>{d.experience.languages}</dt><dd>{d.experience.languagesText}</dd></div>
+    </dl>
   </section>
 
   <section class="wrap section" id="projects" aria-labelledby="projects-title">
@@ -120,9 +141,17 @@ const groups = [projects.slice(0, 3), projects.slice(3)];
   .cols { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: clamp(2rem, 5vw, 4.5rem); margin-top: clamp(2rem, 4vw, 3.5rem); align-items: start; }
   .role { font-weight: 650; }
   .lead { margin-top: 0.75rem; font-size: clamp(1.2rem, 1rem + 0.8vw, 1.5rem); line-height: 1.42; max-width: 34ch; }
-  .credential { margin-top: 1.1rem; font-weight: 650; }
-  .free { margin-top: 0.2rem; color: var(--ok); font-weight: 650; }
+  .now { margin-top: 1.1rem; font-weight: 650; }
   .actions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1.75rem; }
+
+  .jobs { list-style: none; padding: 0; margin-top: 2.5rem; }
+  .jobs li, .more div { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: 0.3rem clamp(2rem, 5vw, 4.5rem); }
+  .jobs li { padding-block: 1.6rem; border-top: 1px solid var(--line); }
+  .jobs h3 { font-size: clamp(1.25rem, 1rem + 0.8vw, 1.6rem); }
+  .when { color: var(--muted); padding-top: 0.15rem; }
+  .where { margin: 0.25rem 0 0.7rem; font-weight: 600; }
+  .jobs p, .more dd { max-width: 64ch; }
+  .more { border-top: 1px solid var(--line); padding-top: 1.6rem; display: grid; gap: 0.9rem; }
 
   .projects { list-style: none; padding: 0; margin-top: 2.5rem; border-top: 1px solid var(--line); }
   .projects li {
@@ -168,7 +197,7 @@ const groups = [projects.slice(0, 3), projects.slice(3)];
     .lead { max-width: 44ch; }
   }
   @media (max-width: 40rem) {
-    .services, .rows div { grid-template-columns: minmax(0, 1fr); }
+    .services, .rows div, .jobs li, .more div { grid-template-columns: minmax(0, 1fr); }
   }
 </style>
 
