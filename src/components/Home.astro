@@ -82,14 +82,6 @@ const groups = [projects.slice(0, 3), projects.slice(3)];
 
   <Lab lang={lang} />
 
-  <section class="wrap section" id="services" aria-labelledby="services-title">
-    <h2 id="services-title">{d.services.title}</h2>
-    <p class="intro">{d.services.intro}</p>
-    <ul class="services">
-      {d.services.items.map(([title, text]) => <li><h3>{title}</h3><p>{text}</p></li>)}
-    </ul>
-  </section>
-
   <section class="wrap section split" aria-labelledby="about-title">
     <h2 id="about-title">{d.about.title}</h2>
     <div class="prose">
@@ -178,9 +170,6 @@ const groups = [projects.slice(0, 3), projects.slice(3)];
   dd { margin: 0; }
   .certs { margin: 3rem 0 0.5rem; }
 
-  .services { list-style: none; padding: 0; margin-top: 3rem; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2.75rem clamp(2rem, 6vw, 5rem); }
-  .services p { margin-top: 0.6rem; color: var(--muted); max-width: 48ch; }
-
   .band { background: var(--band); color: var(--on-band); padding-block: clamp(3.5rem, 8vw, 6.5rem); }
   .band p { margin-top: 1rem; max-width: 52ch; font-size: 1.15rem; }
   .mail { display: inline-block; margin-top: 2rem; color: inherit; font-size: clamp(1.05rem, 0.5rem + 2.7vw, 2.5rem); font-weight: 700; letter-spacing: -0.02em; }
@@ -197,7 +186,7 @@ const groups = [projects.slice(0, 3), projects.slice(3)];
     .lead { max-width: 44ch; }
   }
   @media (max-width: 40rem) {
-    .services, .rows div, .jobs li, .more div { grid-template-columns: minmax(0, 1fr); }
+    .rows div, .jobs li, .more div { grid-template-columns: minmax(0, 1fr); }
   }
 </style>
 
