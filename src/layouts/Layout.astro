@@ -58,7 +58,7 @@ const person = {
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="sitemap" href="/sitemap-index.xml" />
     <link rel="preload" as="font" type="font/woff2" href={archivo} crossorigin />
-    <meta name="theme-color" content="#e6ebf1" />
+    <meta name="theme-color" content="#ffffff" />
     <script type="application/ld+json" is:inline set:html={JSON.stringify(person)} />
     <script is:inline>
       // Runs before first paint: theme, and whether to play the boot screen (once per session).
@@ -68,7 +68,7 @@ const person = {
         var theme = read('localStorage', 'theme');
         var dark = theme === 'dark' || (theme !== 'light' && matchMedia('(prefers-color-scheme: dark)').matches);
         root.classList.add('js', dark ? 'dark' : 'light');
-        document.querySelector('meta[name=theme-color]').content = dark ? '#0c1627' : '#e6ebf1';
+        document.querySelector('meta[name=theme-color]').content = dark ? '#0b0c0f' : '#ffffff';
         if (!read('sessionStorage', 'booted') && !location.hash) {
           root.classList.add('booting');
           try { sessionStorage.setItem('booted', '1'); } catch (e) {}

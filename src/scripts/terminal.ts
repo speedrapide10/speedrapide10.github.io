@@ -183,7 +183,11 @@ export function startTerminal(root: HTMLElement, data: TerminalData) {
   });
 
   // Timings are only final once the page has loaded.
-  const first = () => setTimeout(() => run('trace'), 0);
+  const first = () => setTimeout(async () => {
+    await run('trace');
+    // Only where both answers fit without scrolling, and only if the visitor has not started typing.
+    if (past.length === 1 && matchMedia('(min-width: 68rem)').matches) await run('projects');
+  }, 0);
   if (document.readyState === 'complete') first();
   else addEventListener('load', first, { once: true });
 }

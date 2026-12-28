@@ -49,28 +49,28 @@ const layers: [keyof typeof d.layers, Node[]][] = [
 <style>
   .grid { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: clamp(2rem, 5vw, 4.5rem); margin-top: 3rem; }
   .map { display: grid; gap: 0.75rem; align-content: start; }
-  .layer { padding: 1rem 1.1rem 1.1rem; border-radius: var(--radius); background: var(--surface); }
+  .layer { padding: 1.1rem 1.25rem 1.25rem; border-radius: var(--radius-card); background: var(--surface); }
   .name { display: block; margin-bottom: 0.7rem; color: var(--muted); font-size: 0.95rem; }
   .nodes { display: grid; grid-template-columns: repeat(auto-fit, minmax(8.5rem, 1fr)); gap: 0.6rem; }
   .nodes button {
     min-height: 3.75rem; padding: 0.6rem 0.8rem; text-align: left; line-height: 1.25; font-weight: 600;
-    border: 1.5px solid var(--line); border-radius: 7px; background: var(--bg);
+    border: 1.5px solid transparent; border-radius: var(--radius); background: var(--bg);
     transition: background-color 0.25s, border-color 0.25s, opacity 0.25s;
   }
   .nodes button:hover { border-color: var(--ink); }
-  .nodes button[aria-pressed='true'] { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
+  .nodes button[aria-pressed='true'] { background: var(--accent); color: var(--on-accent); }
   .playing .nodes button { opacity: 0.6; }
   .playing .nodes button.hit { opacity: 1; background: var(--hit); border-color: var(--warn); box-shadow: inset 0 0 0 1px var(--warn); }
   .side { display: flex; flex-direction: column; gap: 1.5rem; }
   .panel { min-height: 13rem; }
-  .panel h3 { font-size: 1.5rem; }
+  .panel h3 { font-size: 1.8rem; letter-spacing: -0.02em; }
   .panel p { margin-top: 0.75rem; font-size: 1.125rem; }
   .controls { display: flex; flex-wrap: wrap; gap: 0.6rem; }
   .btn:disabled { opacity: 0.45; pointer-events: none; }
   .incidents { border-top: 1px solid var(--line); padding-top: 1.5rem; }
   .incidents button {
     display: block; width: 100%; min-height: 3rem; margin-top: 0.6rem; padding: 0.6rem 1rem; text-align: left; font-weight: 600;
-    border: 1.5px solid var(--line); border-radius: 7px; background: none;
+    border: 1.5px solid var(--line); border-radius: var(--radius); background: none;
   }
   .incidents button:hover { border-color: var(--ink); }
   .incidents button[aria-pressed='true'] { background: var(--hit); border-color: var(--warn); }
@@ -86,7 +86,7 @@ const layers: [keyof typeof d.layers, Node[]][] = [
     .controls .btn { flex: 1 1 auto; justify-content: center; padding-inline: 0.8rem; }
     .incidents { order: -3; border: 0; padding: 0; }
     .map { gap: 0.5rem; }
-    .layer { padding: 0.5rem 0.6rem 0.6rem; }
+    .layer { padding: 0.6rem 0.7rem 0.7rem; }
     .name { margin-bottom: 0.3rem; font-size: 0.875rem; }
     .nodes { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.4rem; }
     .nodes button { min-height: 2.75rem; padding: 0.3rem 0.7rem; font-size: 0.95rem; }

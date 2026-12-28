@@ -11,7 +11,7 @@ const links = Object.entries(d.nav);
 const themes = [['light', 'sun'], ['system', 'monitor'], ['dark', 'moon']] as const;
 ---
 <header class="site-header">
-  <div class="wrap bar">
+  <div class="bar">
     <a class="brand" href={base}>O.Karem</a>
     <button class="toggle" type="button" aria-expanded="false" aria-controls="nav"><Icon name="menu" />{d.menu}</button>
     <div class="panel" id="nav">
@@ -33,32 +33,36 @@ const themes = [['light', 'sun'], ['system', 'monitor'], ['dark', 'moon']] as co
 </header>
 
 <style>
-  .site-header { position: sticky; top: 0; z-index: 30; background: var(--bg); border-bottom: 1px solid var(--line); }
-  .bar { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 4.25rem; }
+  .site-header { position: sticky; top: 0.75rem; z-index: 30; padding-inline: var(--gutter); margin-top: 0.75rem; }
+  .bar {
+    display: flex; align-items: center; justify-content: space-between; gap: 1rem; max-width: 78rem; min-height: 3.75rem;
+    margin-inline: auto; padding-inline: 1.5rem 0.6rem; border: 1px solid var(--line); border-radius: 1.9rem;
+    background: color-mix(in srgb, var(--bg) 88%, transparent); backdrop-filter: blur(16px) saturate(1.6);
+  }
   .brand { color: var(--ink); text-decoration: none; font-weight: 850; font-stretch: 120%; font-size: 1.2rem; letter-spacing: -0.02em; padding-block: 0.6rem; }
   .panel, .tools, ul { display: flex; align-items: center; }
   .panel { gap: clamp(1.25rem, 2.5vw, 2.5rem); }
-  .tools { gap: 1.1rem; }
+  .tools { gap: 1rem; }
   ul { list-style: none; padding: 0; gap: clamp(1rem, 2vw, 1.9rem); }
   nav a, .lang { color: var(--ink); text-decoration: none; font-weight: 550; font-size: 0.98rem; padding-block: 0.6rem; }
   nav a:hover, .lang:hover { color: var(--accent); text-decoration: underline; }
   .lang { color: var(--muted); }
-  .themes { display: none; border: 1px solid var(--line); border-radius: var(--radius); overflow: clip; }
+  .themes { display: none; padding: 0.2rem; border-radius: 99px; background: var(--surface); }
   :global(.js) .themes { display: flex; }
-  .themes button { display: grid; place-items: center; width: 2.4rem; height: 2.4rem; border: 0; background: none; color: var(--muted); }
+  .themes button { display: grid; place-items: center; width: 2.2rem; height: 2.2rem; border: 0; border-radius: 99px; background: none; color: var(--muted); }
   .themes button:hover { color: var(--ink); }
-  .themes button[aria-pressed='true'] { background: var(--accent); color: var(--on-accent); }
+  .themes button[aria-pressed='true'] { background: var(--ink); color: var(--bg); }
   .themes button:focus-visible { outline-offset: -3px; }
-  .themes button[aria-pressed='true']:focus-visible { outline-color: var(--on-accent); }
+  .themes button[aria-pressed='true']:focus-visible { outline-color: var(--bg); }
   .toggle { display: none; }
 
-  @media (max-width: 62rem) {
-    .bar { flex-wrap: wrap; }
-    .panel { width: 100%; flex-wrap: wrap; justify-content: space-between; padding-bottom: 1rem; }
+  @media (max-width: 64rem) {
+    .bar { flex-wrap: wrap; padding-block: 0.45rem; }
+    .panel { width: 100%; flex-wrap: wrap; justify-content: space-between; padding: 0 0.9rem 1rem 0; }
     ul { flex-wrap: wrap; }
     :global(.js) .toggle {
       display: inline-flex; align-items: center; gap: 0.5rem; min-height: 2.75rem; padding: 0 0.9rem;
-      border: 1.5px solid var(--ink); border-radius: var(--radius); background: none; font-weight: 600;
+      border: 0; border-radius: 99px; background: var(--ink); color: var(--bg); font-weight: 600;
     }
     :global(.js) .panel { display: none; }
     :global(.js) .panel.open { display: block; }

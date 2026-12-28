@@ -8,6 +8,6 @@ export function applyTheme(theme: string) {
   const root = document.documentElement;
   root.classList.toggle('dark', dark);
   root.classList.toggle('light', !dark);
-  document.querySelector<HTMLMetaElement>('meta[name=theme-color]')!.content = dark ? '#0c1627' : '#e6ebf1';
+  document.querySelector<HTMLMetaElement>('meta[name=theme-color]')!.content = dark ? '#0b0c0f' : '#ffffff';
   dispatchEvent(new Event('themechange'));
 }

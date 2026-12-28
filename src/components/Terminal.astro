@@ -35,10 +35,10 @@ const data: TerminalData = {
   .terminal {
     display: flex; flex-direction: column; min-width: 0;
     background: var(--term-bg); color: var(--term-ink);
-    border: 1px solid var(--term-line); border-radius: var(--radius);
+    border-radius: var(--radius-card);
     font: 400 0.875rem/1.65 var(--mono); overflow: clip;
   }
-  .screen { height: 14rem; overflow-y: auto; padding: 1.25rem 1.25rem 1rem; overscroll-behavior: contain; scrollbar-color: var(--term-line) transparent; }
+  .screen { flex: 1 1 17rem; height: 17rem; overflow-y: auto; padding: 1.5rem 1.6rem 1rem; overscroll-behavior: contain; scrollbar-color: var(--term-line) transparent; }
   .log :global(p) { white-space: pre-wrap; overflow-wrap: anywhere; }
   .log :global(.dim) { color: var(--term-muted); }
   .log :global(.key), .log :global(a) { color: var(--term-accent); }
@@ -57,9 +57,10 @@ const data: TerminalData = {
   .chips button:last-child { border-right: 0; }
   .chips button:hover { background: var(--term-line); color: #fff; }
   .terminal :focus-visible { outline-color: var(--term-accent); outline-offset: -3px; }
+  @media (min-width: 68rem) { .screen { flex-basis: 22rem; height: 22rem; } }
   @media (max-width: 40rem) {
     .terminal { font-size: 0.8125rem; }
-    .screen { padding: 1rem; }
+    .screen { padding: 1.1rem; }
     .chips button { padding: 0 0.2rem; font-size: 0.75rem; }
     /* 16px stops iOS from zooming in on focus */
     input { font-size: 1rem; }
