@@ -154,6 +154,20 @@ export const fr: Dict = {
       },
     ],
   },
+  hosting: {
+    label: 'Site statique sur Cloudflare',
+    title: 'Comment ce site est hébergé',
+    text: 'Les mêmes habitudes que dans le reste de mon travail, à plus petite échelle : tout est dans Git, vérifié, prévisualisé et facile à annuler.',
+    callout: ['Aucun serveur à entretenir', 'Les pages sont de simples fichiers, générés une fois et servis par Cloudflare. Rien à mettre à jour, rien à redémarrer.'],
+    flow: 'Du commit à la page',
+    steps: [
+      ['Gestion de version', 'GitHub', 'Les changements partent d’une branche dev. La production a sa propre branche.'],
+      ['Contrôles', 'Astro et Docker', 'Types, liens et traductions sont vérifiés dans un conteneur.'],
+      ['Prévisualisation', 'Cloudflare Pages', 'Chaque push sur dev génère une copie privée, derrière Cloudflare Access.'],
+      ['Diffusion', 'Réseau Cloudflare', 'Une fusion vers la production publie les fichiers sur tout le réseau.'],
+    ],
+    facts: [['Retour arrière', 'Toute version passée'], ['JavaScript', 'Environ 6 ko'], ['Sécurité', 'Cloudflare WAF'], ['Langues', 'Français, anglais']],
+  },
   about: {
     title: 'Ma façon de travailler',
     paragraphs: [

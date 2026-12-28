@@ -1,0 +1,65 @@
+---
+import Icon from './Icon.astro';
+import { t, type Lang } from '../i18n';
+interface Props { lang: Lang }
+const d = t(Astro.props.lang).hosting;
+/* Same order as the steps and facts in both dictionaries. */
+const icons = ['github', 'shield', 'system', 'cloud'] as const;
+const tones = ['blue', 'violet', 'cyan', 'green'];
+---
+<section class="wrap section" id="hosting" aria-labelledby="hosting-title">
+  <div class="board rise">
+    <div class="head">
+      <div>
+        <p class="label tone-green">{d.label}</p>
+        <h2 id="hosting-title">{d.title}</h2>
+        <p class="text">{d.text}</p>
+      </div>
+      <div class="callout tone-blue">
+        <h3><Icon name="server" />{d.callout[0]}</h3>
+        <p>{d.callout[1]}</p>
+      </div>
+    </div>
+    <h3 class="label tone-blue">{d.flow}</h3>
+    <ol class="steps">
+      {d.steps.map(([label, name, text], i) => (
+        <li class={`card tone-${tones[i]}`}>
+          <span class="chip"><Icon name={icons[i]} size={26} /></span>
+          <p class="label"><span aria-hidden="true">0{i + 1}. </span>{label}</p>
+          <h4>{name}</h4>
+          <p>{text}</p>
+          {i < d.steps.length - 1 && <span class="next" aria-hidden="true"><Icon name="arrow" size={16} /></span>}
+        </li>
+      ))}
+    </ol>
+    <dl class="facts">
+      {d.facts.map(([k, v], i) => <div class={`tone-${tones[i]}`}><dt>{k}</dt><dd>{v}</dd></div>)}
+    </dl>
+  </div>
+</section>
+
+<style>
+  .head { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 1.5rem clamp(1.5rem, 4vw, 3rem); align-items: center; padding-bottom: 2rem; margin-bottom: 1.75rem; border-bottom: 1px solid var(--line); }
+  .head h2 { margin-top: 0.6rem; }
+  .text { margin-top: 0.8rem; }
+  .callout { padding: 1.1rem 1.25rem; border: 1px solid color-mix(in srgb, var(--tone) 45%, transparent); border-radius: var(--radius); background: color-mix(in srgb, var(--tone) 12%, transparent); }
+  .callout h3 { display: flex; align-items: center; gap: 0.6rem; font-size: 1.125rem; color: var(--tone); }
+  .callout p { margin-top: 0.4rem; font-size: 1rem; }
+  .steps { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.25rem; margin-top: 1rem; padding: 0; list-style: none; }
+  .card { position: relative; display: flex; flex-direction: column; align-items: center; text-align: center; }
+  .card .label { margin-top: 1rem; }
+  .card h4 { margin-top: 0.25rem; font-size: 1.2rem; }
+  .card > p:last-of-type { margin-top: 0.4rem; color: var(--muted); font-size: 1rem; line-height: 1.5; }
+  .next { position: absolute; right: -0.65rem; top: 50%; translate: 50% -50%; z-index: 1; display: grid; place-items: center; width: 1.9rem; height: 1.9rem; border: 1px solid var(--edge); border-radius: 50%; background: var(--panel); color: var(--tone); }
+  .facts { margin-top: 1.75rem; padding-top: 1.75rem; border-top: 1px solid var(--line); }
+  @media (max-width: 62rem) {
+    .head { grid-template-columns: minmax(0, 1fr); }
+    .steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .next { display: none; }
+  }
+  @media (max-width: 40rem) {
+    .steps { grid-template-columns: minmax(0, 1fr); }
+    /* One column: the arrows point down to the next step. */
+    .next { display: grid; right: auto; left: 50%; top: auto; bottom: -0.65rem; translate: -50% 50%; rotate: 90deg; }
+  }
+</style>

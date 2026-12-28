@@ -153,6 +153,20 @@ export const en = {
       },
     ],
   },
+  hosting: {
+    label: 'Static site on Cloudflare',
+    title: 'How this site is hosted',
+    text: 'The same habits as the rest of my work, on a smaller scale: everything is in Git, checked, previewed, and easy to undo.',
+    callout: ['No server to look after', 'The pages are plain files, built once and served by Cloudflare. There is nothing to patch and nothing to restart.'],
+    flow: 'From commit to page',
+    steps: [
+      ['Version control', 'GitHub', 'Changes start on a dev branch. Production has a branch of its own.'],
+      ['Checks', 'Astro and Docker', 'Types, links and translations are verified in a container.'],
+      ['Preview', 'Cloudflare Pages', 'Each push to dev builds a private copy, behind Cloudflare Access.'],
+      ['Delivery', 'Cloudflare edge', 'A merge to production publishes the files across the network.'],
+    ],
+    facts: [['Rollback', 'Any earlier build'], ['JavaScript', 'About 6 kB'], ['Edge security', 'Cloudflare WAF'], ['Languages', 'English, French']],
+  },
   about: {
     title: 'How I work',
     paragraphs: [

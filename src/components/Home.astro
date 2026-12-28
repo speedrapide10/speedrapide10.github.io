@@ -5,6 +5,7 @@ import Layout from '../layouts/Layout.astro';
 import Icon from './Icon.astro';
 import Terminal from './Terminal.astro';
 import Lab from './Lab.astro';
+import Hosting from './Hosting.astro';
 import Diagram from './Diagram.astro';
 import Penguin from './Penguin.astro';
 import { EMAIL, GITHUB, LINKEDIN } from '../site';
@@ -16,6 +17,7 @@ const d = t(lang);
 const projects = (await getCollection('projects', (p) => p.id.startsWith(`${lang}/`))).sort((a, b) => a.data.order - b.data.order);
 /* Same order as the rows in both dictionaries. */
 const skillIcons = ['network', 'shield', 'code', 'cloud', 'server', 'pulse', 'prompt'] as const;
+const tones = ['blue', 'violet', 'cyan', 'green'];
 const groups = [projects.slice(0, 3), projects.slice(3)];
 ---
 <Layout lang={lang} title={d.meta.title} description={d.meta.description} path="/">
@@ -47,9 +49,9 @@ const groups = [projects.slice(0, 3), projects.slice(3)];
         ))}
       </ol>
       <dl class="defs">
-        <div><dt>{d.experience.earlier}</dt><dd>{d.experience.earlierText}</dd></div>
-        <div><dt>{d.experience.education}</dt><dd>{d.experience.educationText}</dd></div>
-        <div><dt>{d.experience.languages}</dt><dd>{d.experience.languagesText}</dd></div>
+        <div class="card tone-blue"><dt>{d.experience.earlier}</dt><dd>{d.experience.earlierText}</dd></div>
+        <div class="card tone-violet"><dt>{d.experience.education}</dt><dd>{d.experience.educationText}</dd></div>
+        <div class="card tone-green"><dt>{d.experience.languages}</dt><dd>{d.experience.languagesText}</dd></div>
       </dl>
     </div>
   </section>
@@ -94,6 +96,8 @@ const groups = [projects.slice(0, 3), projects.slice(3)];
 
   <Lab lang={lang} />
 
+  <Hosting lang={lang} />
+
   <section class="wrap section split" aria-labelledby="about-title">
     <h2 class="side" id="about-title">{d.about.title}</h2>
     <div class="prose">
@@ -105,10 +109,15 @@ const groups = [projects.slice(0, 3), projects.slice(3)];
   <section class="wrap section split" id="skills" aria-labelledby="skills-title">
     <h2 class="side" id="skills-title">{d.skills.title}</h2>
     <div>
-      {d.skills.rows.map(([k, v], i) => (
-        <div class="skill"><h3><Icon name={skillIcons[i]} />{k}</h3><ul class="tags">{v.split(', ').map((s) => <li>{s}</li>)}</ul></div>
-      ))}
-      <div class="skill">
+      <div class="skills">
+        {d.skills.rows.map(([k, v], i) => (
+          <div class={`card tone-${tones[i % 4]}`}>
+            <div class="cap"><span class="chip"><Icon name={skillIcons[i]} size={24} /></span><h3>{k}</h3></div>
+            <ul class="tags">{v.split(', ').map((s) => <li>{s}</li>)}</ul>
+          </div>
+        ))}
+      </div>
+      <div class="board certified">
         <h3>{d.skills.certs}</h3>
         <dl class="certs">{d.skills.certList.map(([k, v]) => <div><dt><CertBadge name={k} />{k}</dt><dd>{v}</dd></div>)}</dl>
       </div>
@@ -198,16 +207,23 @@ const groups = [projects.slice(0, 3), projects.slice(3)];
   .jobs ul { margin-top: 0.9rem; padding-left: 1.2rem; list-style: disc; font-size: 1.1875rem; line-height: 1.55; }
   .jobs ul li + li { margin-top: 0.45rem; }
   .jobs ul li::marker { color: var(--accent); }
-  .defs { display: grid; gap: 1.25rem; margin-top: 3rem; padding-top: 2rem; border-top: 1px solid var(--line); font-size: 1.0625rem; }
+  .defs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.1rem; margin-top: 3rem; font-size: 1.0625rem; }
+  .defs > :first-child { grid-column: 1 / -1; }
+  .defs dt { color: var(--tone); font: 650 0.9375rem/1.5 var(--mono); }
   dd { margin-top: 0.2rem; }
 
   .prose { font-size: clamp(1.2rem, 1.05rem + 0.6vw, 1.45rem); line-height: 1.5; }
   .prose p + p { margin-top: 1.25rem; }
   .prose .learning { font-size: 1.0625rem; color: var(--muted); }
 
-  .skill + .skill { margin-top: 2rem; }
-  .skill h3 { display: flex; align-items: center; gap: 0.65rem; margin-bottom: 0.75rem; font-size: 1.2rem; }
-  .skill h3 :global(svg) { flex: none; width: 1.35rem; height: 1.35rem; color: var(--accent); }
+  .skills { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.1rem; }
+  /* An odd one out takes the full row. */
+  .skills > :last-child:nth-child(odd) { grid-column: 1 / -1; }
+  .cap { display: flex; align-items: center; gap: 0.9rem; margin-bottom: 1rem; }
+  .cap h3 { font-size: 1.2rem; }
+  .skills .tags li { background: var(--bg); }
+  .certified { margin-top: 1.1rem; }
+  .certified h3 { margin-bottom: 1.25rem; font-size: 1.2rem; }
   .certs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem 2rem; }
   .certs > div { position: relative; min-height: 4rem; padding-left: 5rem; }
   .certs :global(.badge) { position: absolute; left: 0; top: 0; }
@@ -232,7 +248,7 @@ const groups = [projects.slice(0, 3), projects.slice(3)];
     .hero .tags + * { margin-top: 1rem; }
   }
   @media (max-width: 44rem) { h1 { font-size: 16.5vw; line-height: 0.9; } }
-  @media (max-width: 44rem) { .featured, .about, .small, .certs { grid-template-columns: minmax(0, 1fr); } }
+  @media (max-width: 44rem) { .featured, .about, .small, .certs, .skills, .defs { grid-template-columns: minmax(0, 1fr); } }
 </style>
 
 <script>

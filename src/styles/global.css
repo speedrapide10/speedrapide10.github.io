@@ -14,6 +14,9 @@
   --accent: #164a9e;
   --signal: #b83216;
   --live: #1c8a54;
+  --green: #12683d;
+  --cyan: #0b6275;
+  --violet: #6338b4;
   --glow: #c3daf9;
   --brand: #164a9e;
   --shine: #2562c2;
@@ -40,6 +43,9 @@ html.dark {
   --accent: #96c3ff;
   --signal: #ff9075;
   --live: #5fdc9c;
+  --green: #7be3ad;
+  --cyan: #6fdcf0;
+  --violet: #cbb2ff;
   --glow: #1c4b9c;
   --brand: #1b5bc6;
   --shine: #2566d6;
@@ -138,6 +144,23 @@ code { font-family: var(--mono); font-size: 0.92em; }
 
 .tags { display: flex; flex-wrap: wrap; gap: 0.5rem; list-style: none; padding: 0; }
 .tags li { padding: 0.25rem 0.8rem; border: 1px solid var(--line); border-radius: 99px; background: var(--panel); font-size: 0.975rem; }
+
+/* A framed board: coloured strip on top, icon chips, numbered labels and tiles of facts. */
+.tone-blue { --tone: var(--accent); }
+.tone-violet { --tone: var(--violet); }
+.tone-cyan { --tone: var(--cyan); }
+.tone-green { --tone: var(--green); }
+.board { position: relative; overflow: clip; padding: clamp(1.25rem, 3.5vw, 2.75rem); border: 1px solid var(--line); border-radius: var(--round); background: var(--panel); }
+.board::before { content: ''; position: absolute; inset: 0 0 auto; height: 4px; background: linear-gradient(90deg, var(--accent), var(--violet), var(--green)); }
+.label { color: var(--tone, var(--accent)); font: 650 0.875rem/1.5 var(--mono); letter-spacing: 0.02em; }
+.chip { display: grid; place-items: center; flex: none; width: 3.25rem; height: 3.25rem; border-radius: var(--radius); background: color-mix(in srgb, var(--tone) 18%, transparent); color: var(--tone); }
+.card { padding: 1.4rem 1.25rem; border: 1px solid var(--line); border-radius: var(--radius); background: var(--panel); transition: border-color 0.25s; }
+.board .card { background: var(--bg); }
+.card:hover { border-color: var(--tone); }
+.facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr)); gap: 0.9rem; }
+.facts > div { padding: 0.9rem 1rem; border: 1px solid var(--line); border-radius: var(--radius); background: var(--bg); text-align: center; }
+.facts dt { color: var(--muted); font: 600 0.875rem/1.4 var(--mono); }
+.facts dd { margin: 0.2rem 0 0; color: var(--tone); font-weight: 700; }
 
 /* Content rises gently as it scrolls into view. Browsers without scroll timelines simply show it. */
 @media (prefers-reduced-motion: no-preference) {
