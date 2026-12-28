@@ -1,4 +1,5 @@
 ---
+import CertBadge from './CertBadge.astro';
 import { getCollection } from 'astro:content';
 import Layout from '../layouts/Layout.astro';
 import Icon from './Icon.astro';
@@ -105,7 +106,7 @@ const groups = [projects.slice(0, 3), projects.slice(3)];
       ))}
       <div class="skill">
         <h3>{d.skills.certs}</h3>
-        <dl class="certs">{d.skills.certList.map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
+        <dl class="certs">{d.skills.certList.map(([k, v]) => <div><dt><CertBadge name={k} />{k}</dt><dd>{v}</dd></div>)}</dl>
       </div>
     </div>
   </section>
@@ -192,7 +193,9 @@ const groups = [projects.slice(0, 3), projects.slice(3)];
 
   .skill + .skill { margin-top: 2rem; }
   .skill h3 { margin-bottom: 0.75rem; font-size: 1.2rem; }
-  .certs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem 2rem; }
+  .certs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem 2rem; }
+  .certs > div { position: relative; min-height: 4rem; padding-left: 5rem; }
+  .certs :global(.badge) { position: absolute; left: 0; top: 0; }
   .certs dd { color: var(--muted); }
 
   .contact { display: grid; grid-template-columns: minmax(0, 1fr); justify-items: center; text-align: center; padding: clamp(2.5rem, 8vw, 5.5rem) clamp(1.25rem, 5vw, 4rem); border-radius: var(--round); background: radial-gradient(ellipse at 20% 0, var(--shine), transparent 60%), var(--indigo); }

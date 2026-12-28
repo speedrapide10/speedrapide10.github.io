@@ -1,0 +1,22 @@
+---
+/* Decorative: our own drawings, not the issuers' logos. The name sits next to the badge. */
+const marks: Record<string, string> = {
+  RHCSA: '<path d="m21 25 8 7-8 7M33 40h10"/>',
+  FCF: '<path d="M32 20l11 4v8c0 7-5 11-11 13-6-2-11-6-11-13v-8z"/><path d="m27 32 4 4 7-7"/>',
+  DevOps: '<path d="M32 32c-3-4-5-6-8.500-6a6 6 0 0 0 0 12c3.500 0 5.500-2 8.500-6s5-6 8.500-6a6 6 0 0 1 0 12c-3.500 0-5.500-2-8.500-6z"/>',
+  SFC: '<path d="M42 27a11.500 11.500 0 0 0-20.500 1M22 37a11.500 11.500 0 0 0 20.500-1"/><path d="M42.500 20.500V27H36M21.500 43.500V37H28"/>',
+};
+const { name } = Astro.props as { name: string };
+---
+<svg class="badge" viewBox="0 0 64 64" width="64" height="64" aria-hidden="true">
+  <path class="plate" d="M28 4.300a8 8 0 0 1 8 0l16.250 9.400a8 8 0 0 1 4 6.900v18.800a8 8 0 0 1-4 6.900L36 59.700a8 8 0 0 1-8 0l-16.250-9.400a8 8 0 0 1-4-6.900V20.600a8 8 0 0 1 4-6.900z" />
+  <path class="rim" d="M29.500 9.800a5 5 0 0 1 5 0l14 8.100a5 5 0 0 1 2.500 4.300v19.600a5 5 0 0 1-2.500 4.300l-14 8.100a5 5 0 0 1-5 0l-14-8.100a5 5 0 0 1-2.500-4.300V22.200a5 5 0 0 1 2.500-4.300z" />
+  <g class="mark" set:html={marks[name]} />
+</svg>
+
+<style>
+  .badge { flex: none; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+  .plate { fill: var(--indigo); }
+  .rim { stroke: var(--paper); stroke-width: 1; opacity: 0.4; }
+  .mark { stroke: var(--paper); stroke-width: 2.6; }
+</style>
