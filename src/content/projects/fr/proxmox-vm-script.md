@@ -1,6 +1,6 @@
 ---
 title: "Modifications de VM en masse sur Proxmox"
-summary: "Un script interactif qui change le type de machine, le modèle de CPU ou la mémoire vidéo de nombreuses VM sans risque."
+summary: "Un script interactif qui change le type de machine, le modèle de CPU ou la mémoire vidéo de nombreuses VM, avec une simulation au préalable."
 order: 6
 stack: [Bash, Proxmox VE]
 ---
@@ -9,7 +9,7 @@ stack: [Bash, Proxmox VE]
 
 Changer le type de machine ou le modèle de CPU d’une VM prend quelques clics. Le faire pour vingt, avec un arrêt et un snapshot à chaque fois, prend une soirée et favorise les erreurs.
 
-## Ce que j’ai construit
+## Ce que j’ai mis en place
 
 Un script qui s’exécute sur l’hôte Proxmox. On choisit les VM dans une liste numérotée ou par identifiant, puis le changement, et on confirme pour toutes ou une par une.
 

@@ -1,7 +1,7 @@
 ---
 title: "Portainer backup and restore"
 summary: "Container stacks are versioned in Git and can be rebuilt on an empty host."
-order: 4
+order: 5
 stack: [Bash, Docker, Portainer, Forgejo]
 ---
 

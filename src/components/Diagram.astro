@@ -1,7 +1,18 @@
 ---
+import type { Lang } from '../i18n';
 /* Decorative line drawings, one per project. Each plays its idea once when it comes into view, and again on hover. */
-interface Props { slug: string }
-const { slug } = Astro.props;
+interface Props { slug: string; lang: Lang }
+const { slug, lang } = Astro.props;
+type Label = [x: number, y: number, text: string, kind?: string];
+const labels: Record<string, Record<Lang, Label[]>> = {
+  'ansible-fleet': { en: [[23, 126, 'Ansible'], [240, 188, 'Nine hosts']], fr: [[23, 126, 'Ansible'], [240, 188, 'Neuf hôtes']] },
+  'cloudflare-iac': { en: [[77, 183, 'Code'], [253, 183, 'Live, with drift']], fr: [[77, 183, 'Code'], [253, 183, 'Réel, avec un écart']] },
+  'quorum-watchdogs': { en: [[52, 155, 'Node 1'], [166, 114, 'No answer', 'bad'], [280, 155, 'Node 2']], fr: [[52, 155, 'Nœud 1'], [166, 114, 'Sans réponse', 'bad'], [280, 155, 'Nœud 2']] },
+  'portainer-dr': { en: [[45, 160, 'Lost host'], [166, 114, 'Git'], [287, 160, 'New host']], fr: [[45, 160, 'Hôte perdu'], [166, 114, 'Git'], [287, 160, 'Nouvel hôte']] },
+  'hss-import': { en: [[23, 126, 'Script'], [166, 118, '5 min'], [287, 148, 'Keys only']], fr: [[23, 126, 'Script'], [166, 118, '5 min'], [287, 148, 'Clés seules']] },
+  'proxmox-vm-script': { en: [[166, 188, 'Changed only where needed']], fr: [[166, 188, 'Modifiées seulement si nécessaire']] },
+  'forgejo-mirror-fix': { en: [[50, 155, 'GitHub'], [282, 155, 'Forgejo']], fr: [[50, 155, 'GitHub'], [282, 155, 'Forgejo']] },
+};
 const rows = [30, 85, 140];
 const cols = [150, 218, 286];
 const records = [84, 58, 96, 70, 88];
@@ -10,7 +21,8 @@ const stacks = [58, 85, 112];
 const vms = [[1, 1, 0, 1, 1, 0], [1, 0, 1, 1, 0, 1], [0, 1, 1, 0, 1, 1]];
 ---
 {slug === 'ansible-fleet' && (
-  <svg viewBox="0 0 332 170" aria-hidden="true" data-diagram>
+  <svg viewBox="0 0 332 194" aria-hidden="true" data-diagram>
+    {labels[slug][lang].map(([x, y, text, kind]) => <text x={x} y={y} class={kind}>{text}</text>)}
     {rows.map((y) => {
       const d = `M44 85C100 85 90 ${y} 150 ${y}H286`;
       return <><path class="edge" d={d} /><path class="packet" d={d} pathLength="100" /></>;
@@ -23,7 +35,8 @@ const vms = [[1, 1, 0, 1, 1, 0], [1, 0, 1, 1, 0, 1], [0, 1, 1, 0, 1, 1]];
   </svg>
 )}
 {slug === 'cloudflare-iac' && (
-  <svg viewBox="0 0 332 170" aria-hidden="true" data-diagram>
+  <svg viewBox="0 0 332 194" aria-hidden="true" data-diagram>
+    {labels[slug][lang].map(([x, y, text, kind]) => <text x={x} y={y} class={kind}>{text}</text>)}
     {[0, 176].map((x) => (
       <g transform={`translate(${x} 0)`}>
         <rect class="node" x="2" y="8" width="150" height="154" rx="10" />
@@ -33,7 +46,8 @@ const vms = [[1, 1, 0, 1, 1, 0], [1, 0, 1, 1, 0, 1], [0, 1, 1, 0, 1, 1]];
   </svg>
 )}
 {slug === 'quorum-watchdogs' && (
-  <svg viewBox="0 0 332 170" aria-hidden="true" data-diagram>
+  <svg viewBox="0 0 332 194" aria-hidden="true" data-diagram>
+    {labels[slug][lang].map(([x, y, text, kind]) => <text x={x} y={y} class={kind}>{text}</text>)}
     <path class="edge" d="M102 85h48m32 0h48" />
     <path class="ping" d="M102 85h48" pathLength="100" />
     <path class="cross" d="m159 78 14 14m0-14-14 14" />
@@ -43,7 +57,8 @@ const vms = [[1, 1, 0, 1, 1, 0], [1, 0, 1, 1, 0, 1], [0, 1, 1, 0, 1, 1]];
   </svg>
 )}
 {slug === 'portainer-dr' && (
-  <svg viewBox="0 0 332 170" aria-hidden="true" data-diagram>
+  <svg viewBox="0 0 332 194" aria-hidden="true" data-diagram>
+    {labels[slug][lang].map(([x, y, text, kind]) => <text x={x} y={y} class={kind}>{text}</text>)}
     <path class="edge" d="M88 85h156" />
     <path class="packet" d="M88 85h156" pathLength="100" />
     <rect class="node" x="2" y="30" width="86" height="110" rx="10" />
@@ -53,7 +68,8 @@ const vms = [[1, 1, 0, 1, 1, 0], [1, 0, 1, 1, 0, 1], [0, 1, 1, 0, 1, 1]];
   </svg>
 )}
 {slug === 'hss-import' && (
-  <svg viewBox="0 0 332 170" aria-hidden="true" data-diagram>
+  <svg viewBox="0 0 332 194" aria-hidden="true" data-diagram>
+    {labels[slug][lang].map(([x, y, text, kind]) => <text x={x} y={y} class={kind}>{text}</text>)}
     <path class="edge" d="M44 85h64m116 0h20" />
     <path class="packet" d="M44 85h64" pathLength="100" />
     <rect class="node ink" x="2" y="64" width="42" height="42" rx="9" />
@@ -67,7 +83,8 @@ const vms = [[1, 1, 0, 1, 1, 0], [1, 0, 1, 1, 0, 1], [0, 1, 1, 0, 1, 1]];
   </svg>
 )}
 {slug === 'proxmox-vm-script' && (
-  <svg viewBox="0 0 332 170" aria-hidden="true" data-diagram>
+  <svg viewBox="0 0 332 194" aria-hidden="true" data-diagram>
+    {labels[slug][lang].map(([x, y, text, kind]) => <text x={x} y={y} class={kind}>{text}</text>)}
     {vms.map((row, y) => row.map((on, x) => (
       <g transform={`translate(${2 + x * 56.500} ${8 + y * 56})`}>
         <rect class="node" width="45" height="42" rx="8" />
@@ -78,7 +95,8 @@ const vms = [[1, 1, 0, 1, 1, 0], [1, 0, 1, 1, 0, 1], [0, 1, 1, 0, 1, 1]];
   </svg>
 )}
 {slug === 'forgejo-mirror-fix' && (
-  <svg viewBox="0 0 332 170" aria-hidden="true" data-diagram>
+  <svg viewBox="0 0 332 194" aria-hidden="true" data-diagram>
+    {labels[slug][lang].map(([x, y, text, kind]) => <text x={x} y={y} class={kind}>{text}</text>)}
     <path class="edge" d="M106 58c36-22 84-22 120 0m0 54c-36 22-84 22-120 0" />
     <path class="packet" d="M106 58c36-22 84-22 120 0" pathLength="100" />
     <path class="packet late" d="M226 112c-36 22-84 22-120 0" pathLength="100" />
@@ -91,6 +109,8 @@ const vms = [[1, 1, 0, 1, 1, 0], [1, 0, 1, 1, 0, 1], [0, 1, 1, 0, 1, 1]];
   </svg>
 )}
 <style>
+  text { fill: var(--muted); font: 600 11px var(--sans); text-anchor: middle; }
+  .bad { fill: var(--signal); }
   svg { width: 100%; height: auto; --edge: color-mix(in srgb, var(--ink) 45%, transparent); }
   path { fill: none; stroke-linecap: round; stroke-linejoin: round; }
   .edge { stroke: var(--edge); stroke-width: 1.5; }

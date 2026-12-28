@@ -11,7 +11,7 @@ Un cluster Proxmox a besoin d’une majorité de voix. À deux nœuds, en perdre
 
 La solution habituelle est d’abaisser à la main le nombre de voix attendues. L’automatiser sans précaution est dangereux : si les deux nœuds sont actifs mais ne se voient plus, chacun prendrait la main.
 
-## Ce que j’ai construit
+## Ce que j’ai mis en place
 
 Un moniteur conçu pour tourner sur les deux nœuds du cluster. Il traite un seul cas, celui du survivant unique, et cherche des raisons de ne pas agir :
 
@@ -42,9 +42,17 @@ find_alive_peer() {
 
 Les alertes partent sur Mattermost, qui tourne sur une machine du même cluster. S’il est injoignable, l’alerte est mise en attente et envoyée par e-mail.
 
+## Quand le nœud revient
+
+Le contrôle s’exécute toutes les deux minutes. Une fois l’autre nœud de retour, Corosync compte de nouveau les deux voix. Le moniteur attend de voir deux nœuds avant d’effacer son état, car un nœud seul dont les voix ont été abaissées annonce lui aussi un quorum valide.
+
+## Comment c’est testé
+
+Un test automatisé exécute la vraie unité systemd sur un cluster Proxmox imbriqué de trois nœuds. Il arrête Corosync sur les autres nœuds, puis vérifie une à une les raisons de ne pas agir : nœud tout juste démarré, état du cluster illisible, passerelle injoignable, autre nœud qui répond encore. Il vérifie aussi que les voix reviennent ensuite à la normale, et que chaque événement produit une seule alerte, pas une par exécution.
+
 ## Ce que cela ne résout pas
 
-Un nœud actif mais injoignable sur toutes ses adresses ressemble en tout point à un nœud mort. L’exclure demande une troisième voix ou du fencing. Ce moniteur rend un cluster à deux nœuds plus sûr, pas équivalent à un cluster à trois nœuds.
+Un nœud actif mais injoignable sur toutes ses adresses ressemble en tout point à un nœud mort. Pour lever ce doute, il faut du fencing ou une troisième voix. La réponse habituelle est un QDevice, un petit votant hébergé hors du cluster, et c’est la meilleure conception. Ce moniteur rend plus sûr un cluster à deux nœuds qui n’en a pas, sans l’égaler à un cluster à trois nœuds.
 
 ## Deux scripts complémentaires
 

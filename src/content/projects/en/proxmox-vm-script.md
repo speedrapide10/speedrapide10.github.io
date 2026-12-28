@@ -1,6 +1,6 @@
 ---
 title: "Bulk VM changes on Proxmox"
-summary: "An interactive script that changes machine type, CPU model or display memory across many VMs safely."
+summary: "An interactive script that changes machine type, CPU model or display memory across many VMs, with a dry run first."
 order: 6
 stack: [Bash, Proxmox VE]
 ---

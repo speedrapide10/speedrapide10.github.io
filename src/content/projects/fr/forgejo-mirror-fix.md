@@ -10,7 +10,7 @@ repo: https://github.com/speedrapide10/forgejo-mirror-fix
 
 Quand on crée dans Forgejo le miroir d’un dépôt GitHub privé, le premier clone fonctionne, puis les synchronisations peuvent échouer avec le code 128. Forgejo utilise le jeton d’accès une fois et ne le conserve pas pour les mises à jour. Le bug est [signalé au projet](https://codeberg.org/forgejo/forgejo/issues/9629).
 
-## Ce que j’ai construit
+## Ce que j’ai mis en place
 
 Un script qui parcourt le répertoire de données de Forgejo, trouve les miroirs concernés et remet l’identifiant dans leur configuration Git.
 

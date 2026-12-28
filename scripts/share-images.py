@@ -19,7 +19,7 @@ HOME = {'en': ('Network & security engineer', 'og.png'), 'fr': ('Ingénieur rés
 CSS = re.search(r'<style>(.*?)</style>', (ROOT / 'src/components/Diagram.astro').read_text(), re.S)[1]
 PAGE = '''<!doctype html><meta charset="utf-8"><style>
 @font-face {{ font-family: M; src: url({font}); font-weight: 200 900 }}
-:root {{ --bg: #2a2933; --panel: #353440; --ink: #e6e4ee; --accent: #b9abf5; --signal: #f79a83 }}
+:root {{ --bg: #2a2933; --panel: #353440; --ink: #e6e4ee; --accent: #b9abf5; --signal: #f79a83; --muted: #b9b6c7; --sans: M }}
 * {{ margin: 0; box-sizing: border-box }}
 body {{ width: 1200px; height: 630px; padding: 64px 72px; position: relative; overflow: hidden; color: var(--ink); font-family: M;
   background: radial-gradient(ellipse 900px 640px at 0 0, #4a36a3, transparent), var(--bg) }}
@@ -43,7 +43,7 @@ def render(html: str, out: Path) -> None:
                         f'--user-data-dir={tmp}/profile', '--window-size=1200,630', f'--screenshot={png}', src.as_uri()],
                        check=True, capture_output=True, timeout=60)
         out.parent.mkdir(exist_ok=True)
-        Image.open(png).convert('RGB').quantize(200, dither=Image.Dither.FLOYDSTEINBERG).save(out, optimize=True)
+        Image.open(png).convert('RGB').save(out, optimize=True)
 
 
 jobs = []

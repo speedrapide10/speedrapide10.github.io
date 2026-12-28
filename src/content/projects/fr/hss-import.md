@@ -1,7 +1,7 @@
 ---
 title: "Amorçage SSH des nouveaux hôtes"
 summary: "Un script shell POSIX qui rend un hôte Linux neuf accessible à Ansible, et revient en arrière si vous perdez l’accès."
-order: 5
+order: 4
 stack: [POSIX sh, SSH, Docker, systemd]
 ---
 
@@ -9,7 +9,7 @@ stack: [POSIX sh, SSH, Docker, systemd]
 
 Ansible a besoin de SSH, de clés, de Python et de sudo avant de pouvoir agir. Les installer à la main est répétitif, et une seule erreur dans la configuration SSH vous fait perdre l’accès à la machine.
 
-## Ce que j’ai construit
+## Ce que j’ai mis en place
 
 Un script unique qui installe une liste figée de clés publiques, les paquets nécessaires, une règle sudo et une politique SSH par clé uniquement. Une seconde exécution ne change rien.
 

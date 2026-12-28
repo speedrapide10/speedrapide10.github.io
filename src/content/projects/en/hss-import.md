@@ -1,7 +1,7 @@
 ---
 title: "SSH bootstrap for new hosts"
 summary: "A POSIX shell script that makes a fresh Linux host reachable by Ansible, and rolls back if it locks you out."
-order: 5
+order: 4
 stack: [POSIX sh, SSH, Docker, systemd]
 ---
 

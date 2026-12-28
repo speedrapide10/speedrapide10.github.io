@@ -20,7 +20,7 @@ const { title, summary, stack, repo } = project.data;
     <h1 style={`view-transition-name: ${slug(project)}`}>{title}</h1>
     <p class="summary">{summary}</p>
     <ul class="tags" aria-label={d.projects.stack}>{stack.map((s) => <li>{s}</li>)}</ul>
-      <div class="show art" style={`view-transition-name: ${slug(project)}-art`}><Diagram slug={slug(project)} /></div>
+      <div class="show art" style={`view-transition-name: ${slug(project)}-art`}><Diagram slug={slug(project)} lang={lang} /></div>
     </div></header>
     <div class="wrap cols">
       <div class="body"><Content /></div>
@@ -42,7 +42,7 @@ const { title, summary, stack, repo } = project.data;
           <h2><a href={projectUrl(lang, slug(next))}>{next.data.title}</a></h2>
           <p class="about">{next.data.summary}</p>
         </div>
-        <div class="show"><Diagram slug={slug(next)} /></div>
+        <div class="show"><Diagram slug={slug(next)} lang={lang} /></div>
       </div>
     </div>
   </article>
@@ -70,8 +70,8 @@ const { title, summary, stack, repo } = project.data;
   aside h2:first-child { margin-top: 0; }
   aside { position: sticky; top: 6rem; }
   aside .btn { margin-top: 0.4rem; }
-  .art { margin-top: clamp(2rem, 5vw, 3.5rem); padding: clamp(2rem, 6vw, 4.5rem) clamp(1.25rem, 8vw, 7rem); }
-  .art :global(svg) { max-width: 38rem; }
+  .art { margin-top: clamp(2rem, 4vw, 3rem); padding: clamp(1.75rem, 4vw, 3rem) clamp(1.25rem, 8vw, 7rem); }
+  .art :global(svg) { max-width: 32rem; }
   .toc { margin-bottom: 2rem; }
   .toc ul { list-style: none; padding: 0; border-left: 2px solid var(--line); }
   .toc a { display: block; margin-left: -2px; padding: 0.3rem 0 0.3rem 1rem; border-left: 2px solid transparent; color: var(--muted); text-decoration: none; }

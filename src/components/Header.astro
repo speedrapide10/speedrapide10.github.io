@@ -12,7 +12,7 @@ const inProject = path.startsWith('/projects/');
 ---
 <header class="site-header">
   <div class="bar">
-    <a class="brand" href={`${base}#top`}>O.Karem</a>
+    <a class="brand" href={`${base}#top`}>Oussama Karem</a>
     <nav aria-label={d.menu}>
       <a class="home" href={`${base}#top`} aria-label={d.home} title={d.home}><Icon name="home" /></a>
       {links.map(([id, label]) => (
@@ -21,7 +21,7 @@ const inProject = path.startsWith('/projects/');
     </nav>
     <div class="tools">
       <p class="clock" hidden>{d.place} <time data-clock></time></p>
-      <a class="lang" href={other === 'en' ? path : `/fr${path}`} hreflang={other} lang={other}>{d.switchLang}</a>
+      <a class="lang" href={other === 'en' ? path : `/fr${path}`} hreflang={other} lang={other}><span class="full">{d.switchLang}</span><span class="short">{other.toUpperCase()}</span></a>
       <button class="theme" type="button" aria-pressed="true" aria-label={d.theme.toggle} title={d.theme.toggle}>
         <span class="sun"><Icon name="sun" /></span><span class="moon"><Icon name="moon" /></span>
       </button>
@@ -49,6 +49,7 @@ const inProject = path.startsWith('/projects/');
   .tools { justify-self: end; gap: 0.6rem; }
   .clock { margin-right: 0.6rem; font-variant-numeric: tabular-nums; white-space: nowrap; }
   .lang, .theme { display: grid; place-items: center; min-height: 2.75rem; border: 1px solid var(--edge); border-radius: 99px; background: var(--panel); color: var(--ink); }
+  .short { display: none; }
   .lang { padding: 0 1rem; font-weight: 600; text-decoration: none; }
   .theme { display: none; width: 2.75rem; padding: 0; }
   :global(.js) .theme { display: grid; }
@@ -56,17 +57,20 @@ const inProject = path.startsWith('/projects/');
   :global(html.dark) .moon, :global(html:not(.dark)) .sun { display: none; }
 
   @media (max-width: 86rem) { .clock { display: none; } }
-  /* Small screens: the menu moves within reach of the thumb. Only the current section spells out its name. */
+  /* Small screens: the menu moves within reach of the thumb, with a name under each icon. */
   @media (max-width: 72rem) {
     .bar { grid-template-columns: 1fr auto; }
-    nav { position: fixed; left: 50%; bottom: calc(0.9rem + env(safe-area-inset-bottom)); translate: -50%; }
-    nav a { min-height: 2.9rem; min-width: 2.9rem; justify-content: center; padding: 0 0.8rem; }
+    nav { position: fixed; left: 50%; bottom: calc(0.75rem + env(safe-area-inset-bottom)); translate: -50%; width: min(26rem, 100vw - 1.25rem); gap: 0; border-radius: 1.35rem; }
+    nav a { flex: 1 1 auto; flex-direction: column; justify-content: center; gap: 0.15rem; min-width: 0; min-height: 3.25rem; padding: 0 0.3rem; border-radius: 1.05rem; font-size: 0.75rem; }
     nav .home { display: none; }
-    nav a:not([aria-current]) span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
     nav :global(svg) { width: 1.3rem; height: 1.3rem; }
   }
-  /* No room for a name on the narrowest phones: the filled icon is enough. */
-  @media (max-width: 24rem) { nav a[aria-current] span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } }
+  @media (max-width: 30rem) {
+    .brand { font-size: 1.15rem; }
+    .full { display: none; }
+    .short { display: inline; }
+  }
+  @media (max-width: 23rem) { nav a { padding: 0 0.15rem; font-size: 0.65rem; letter-spacing: -0.02em; } }
 </style>
 
 <script>

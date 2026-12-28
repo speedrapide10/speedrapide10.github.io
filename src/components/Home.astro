@@ -29,6 +29,26 @@ const groups = [projects.slice(0, 3), projects.slice(3)];
     <div class="field stage"><Penguin /><Terminal lang={lang} /></div>
   </section>
 
+  <section class="wrap section split" id="experience" aria-labelledby="experience-title">
+    <h2 class="side" id="experience-title">{d.experience.title}</h2>
+    <div>
+      <ol class="jobs">
+        {d.experience.jobs.map((job) => (
+          <li class="rise">
+            <div class="top"><h3>{job.where}</h3><p>{job.when}</p></div>
+            <p class="role">{job.role}</p>
+            <ul>{job.points.map((point) => <li>{point}</li>)}</ul>
+          </li>
+        ))}
+      </ol>
+      <dl class="defs">
+        <div><dt>{d.experience.earlier}</dt><dd>{d.experience.earlierText}</dd></div>
+        <div><dt>{d.experience.education}</dt><dd>{d.experience.educationText}</dd></div>
+        <div><dt>{d.experience.languages}</dt><dd>{d.experience.languagesText}</dd></div>
+      </dl>
+    </div>
+  </section>
+
   <section class="wrap section" id="projects" aria-labelledby="projects-title">
     <h2 id="projects-title">{d.projects.title}</h2>
     <p class="intro">{d.projects.intro}</p>
@@ -37,7 +57,7 @@ const groups = [projects.slice(0, 3), projects.slice(3)];
         const slug = p.id.split('/')[1];
         return (
           <li class="rise">
-            <div class="show" style={`view-transition-name: ${slug}-art`}><Diagram slug={slug} /></div>
+            <div class="show" style={`view-transition-name: ${slug}-art`}><Diagram slug={slug} lang={lang} /></div>
             <div class="about">
               <h3 style={`view-transition-name: ${slug}`}><a href={projectUrl(lang, slug)}>{p.data.title}</a></h3>
               <div>
@@ -57,33 +77,13 @@ const groups = [projects.slice(0, 3), projects.slice(3)];
           const slug = p.id.split('/')[1];
           return (
             <li>
-              <div class="show" style={`view-transition-name: ${slug}-art`}><Diagram slug={slug} /></div>
+              <div class="show" style={`view-transition-name: ${slug}-art`}><Diagram slug={slug} lang={lang} /></div>
               <h4 style={`view-transition-name: ${slug}`}><a href={projectUrl(lang, slug)}>{p.data.title}</a></h4>
               <p>{p.data.summary}</p>
             </li>
           );
         })}
       </ul>
-    </div>
-  </section>
-
-  <section class="wrap section split" id="experience" aria-labelledby="experience-title">
-    <h2 class="side" id="experience-title">{d.experience.title}</h2>
-    <div>
-      <ol class="jobs">
-        {d.experience.jobs.map((job) => (
-          <li class="rise">
-            <div class="top"><h3>{job.where}</h3><p>{job.when}</p></div>
-            <p class="role">{job.role}</p>
-            <ul>{job.points.map((point) => <li>{point}</li>)}</ul>
-          </li>
-        ))}
-      </ol>
-      <dl class="defs">
-        <div><dt>{d.experience.earlier}</dt><dd>{d.experience.earlierText}</dd></div>
-        <div><dt>{d.experience.education}</dt><dd>{d.experience.educationText}</dd></div>
-        <div><dt>{d.experience.languages}</dt><dd>{d.experience.languagesText}</dd></div>
-      </dl>
     </div>
   </section>
 
@@ -146,10 +146,14 @@ const groups = [projects.slice(0, 3), projects.slice(3)];
   .stage :global(.tux) { width: clamp(10rem, 22vw, 15rem); margin-left: auto; margin-right: 8%; }
   .stage :global(.terminal) { box-shadow: 0 1.5rem 3rem rgb(20 10 60 / 0.35); }
 
-  .featured { display: grid; gap: clamp(4rem, 8vw, 6.5rem); margin-top: 2.75rem; }
+  /* One large project, then two side by side. */
+  .featured { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(3rem, 6vw, 4.5rem) clamp(1.5rem, 3vw, 2.5rem); margin-top: 2.75rem; }
+  .featured > li:first-child { grid-column: 1 / -1; }
+  .featured > li:not(:first-child) .show { padding: 2.25rem clamp(1.25rem, 4vw, 3.5rem); }
+  .featured > li:not(:first-child) .about { grid-template-columns: minmax(0, 1fr); gap: 0.75rem; }
   .featured > li, .small li { position: relative; }
-  .show { padding: clamp(2rem, 6vw, 4.5rem) clamp(1.25rem, 8vw, 7rem); }
-  .show :global(svg) { max-width: 38rem; }
+  .show { padding: clamp(1.75rem, 4vw, 3rem) clamp(1.25rem, 8vw, 7rem); }
+  .show :global(svg) { max-width: 32rem; }
   .featured > li:hover .show { border-color: var(--accent); }
   .about { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 1rem clamp(2rem, 5vw, 4rem); margin-top: 1.75rem; padding-inline: clamp(0rem, 1.5vw, 1rem); }
   .about h3 { font-size: clamp(1.6rem, 1.3rem + 1.1vw, 2.1rem); line-height: 1.15; }
@@ -167,6 +171,7 @@ const groups = [projects.slice(0, 3), projects.slice(3)];
   .small { row-gap: 2.5rem; }
   .small .show { margin-bottom: 1.1rem; padding: 1.75rem 2rem; }
   .small .show :global(svg) { max-width: 15rem; }
+  .small .show :global(text) { font-size: 14px; }
   .small li:hover .show { border-color: var(--accent); }
   .small h4 { font-size: 1.2rem; }
   .small p { margin-top: 0.5rem; color: var(--muted); }
@@ -197,7 +202,7 @@ const groups = [projects.slice(0, 3), projects.slice(3)];
   .copy { display: none; }
   :global(.js) .copy { display: inline-flex; }
 
-  @media (max-width: 44rem) { .about, .small, .certs { grid-template-columns: minmax(0, 1fr); } }
+  @media (max-width: 44rem) { .featured, .about, .small, .certs { grid-template-columns: minmax(0, 1fr); } }
 </style>
 
 <script>

@@ -1,7 +1,7 @@
 ---
 title: "Ansible fleet automation"
 summary: "Nine production hosts described in sixteen Ansible roles, from first boot to disaster recovery."
-order: 1
+order: 2
 stack: [Ansible, Proxmox VE, Debian, GitHub Actions]
 ---
 

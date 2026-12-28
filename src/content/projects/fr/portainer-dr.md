@@ -1,7 +1,7 @@
 ---
 title: "Sauvegarde et restauration Portainer"
 summary: "Les stacks de conteneurs sont versionnées dans Git et peuvent être reconstruites sur un hôte vide."
-order: 4
+order: 5
 stack: [Bash, Docker, Portainer, Forgejo]
 ---
 
@@ -9,7 +9,7 @@ stack: [Bash, Docker, Portainer, Forgejo]
 
 Portainer range les fichiers Compose dans son propre volume, dans des dossiers numérotés. Si ce volume est perdu, il faut reconstruire chaque service de mémoire.
 
-## Ce que j’ai construit
+## Ce que j’ai mis en place
 
 **Sauvegarde.** Sur chaque hôte Docker, une tâche trouve les stacks, associe les dossiers numérotés à leur vrai nom et enregistre les changements des stacks marquées dans un dépôt Forgejo auto-hébergé.
 

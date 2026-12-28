@@ -1,7 +1,7 @@
 ---
 title: "Automatisation du parc avec Ansible"
 summary: "Neuf hôtes de production décrits par seize rôles Ansible, du premier démarrage à la reprise après sinistre."
-order: 1
+order: 2
 stack: [Ansible, Proxmox VE, Debian, GitHub Actions]
 ---
 
@@ -9,7 +9,7 @@ stack: [Ansible, Proxmox VE, Debian, GitHub Actions]
 
 Trois hyperviseurs, quatre hôtes Docker, un NAS et un serveur de sauvegarde. Configurée à la main, chaque machine devient peu à peu unique, et la reconstruire oblige à se rappeler ce qu’on a fait deux ans plus tôt.
 
-## Ce que j’ai construit
+## Ce que j’ai mis en place
 
 Un seul playbook amène tout le parc à l’état attendu : correctifs, politique SSH, fail2ban, réglages du noyau, certificats, scripts de supervision et sauvegardes. Des playbooks plus petits traitent une seule tâche sur un seul hôte.
 

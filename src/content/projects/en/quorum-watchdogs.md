@@ -42,9 +42,17 @@ find_alive_peer() {
 
 Alerts go to Mattermost, which runs on a guest of the same cluster. If it cannot be reached, the alert is queued and sent by email.
 
+## When the node comes back
+
+The check runs every two minutes. Once the other node has rejoined, Corosync counts both votes again. The monitor waits until it sees two nodes before it clears its state, because a lone node with lowered votes also reports a healthy quorum.
+
+## How it is tested
+
+An automated test runs the real systemd unit on a nested three-node Proxmox cluster. It stops Corosync on the other nodes, then checks each reason not to act in turn: node just booted, cluster state unreadable, gateway unreachable, other node still answering. It also checks that the votes return to normal afterwards, and that each event raises one alert, not one per run.
+
 ## What it does not solve
 
-A node that is alive but unreachable on every address looks exactly like a dead one. Ruling that out takes a third vote or fencing. This monitor makes a two-node cluster safer, not equivalent to a three-node one.
+A node that is alive but unreachable on every address looks exactly like a dead one. Ruling that out takes fencing or a third vote. The standard answer is a QDevice, a small voter hosted outside the cluster, and it is the better design. This monitor makes a two-node cluster without one safer, not equivalent to three nodes.
 
 ## Two companions
 
