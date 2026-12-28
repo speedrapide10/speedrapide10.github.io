@@ -1,25 +1,4 @@
-/** Live facts about this visit and about my services. Nothing here is hardcoded or stored. */
-
-export interface Service {
-  name: string;
-  status: 'up' | 'down' | 'degraded';
-  uptimeMonth: string;
-  uptimeYear: string;
-  timeWeek: number;
-}
-
-const SUMMARY = 'https://raw.githubusercontent.com/speedrapide10/upptime/HEAD/history/summary.json';
-
-let services: Promise<Service[]> | undefined;
-export function getServices(): Promise<Service[]> {
-  services ??= fetch(SUMMARY, { signal: AbortSignal.timeout(8000) }).then((r) => {
-    if (!r.ok) throw new Error(`HTTP ${r.status}`);
-    return r.json();
-  });
-  // Let a later call retry after a failure.
-  services.catch(() => { services = undefined; });
-  return services;
-}
+/** Live facts about this visit. Nothing here is hardcoded or stored. */
 
 export interface Trace { colo: string; http: string; tls: string }
 

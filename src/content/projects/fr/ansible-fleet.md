@@ -1,6 +1,6 @@
 ---
 title: "Automatisation du parc avec Ansible"
-summary: "Neuf hôtes de production décrits par quinze rôles Ansible, du premier démarrage à la reprise après sinistre."
+summary: "Neuf hôtes de production décrits par seize rôles Ansible, du premier démarrage à la reprise après sinistre."
 order: 1
 stack: [Ansible, Proxmox VE, Debian, GitHub Actions]
 ---

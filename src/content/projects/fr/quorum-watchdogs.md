@@ -1,23 +1,52 @@
 ---
 title: "Autoréparation d’un cluster à deux nœuds"
-summary: "Des watchdogs qui gardent les machines en marche quand un nœud Proxmox disparaît, sans risque de split-brain."
-order: 5
+summary: "Un moniteur de quorum qui garde les machines administrables quand un nœud Proxmox tombe, et refuse d’agir si l’autre nœud répond encore."
+order: 3
 stack: [Bash, Proxmox VE, Corosync, systemd]
 ---
 
 ## Le problème
 
-Un cluster Proxmox a besoin d’une majorité de voix. À deux nœuds, en perdre un laisse une voix sur deux, ce qui n’est pas une majorité : le nœud sain cesse lui aussi de gérer ses machines.
+Un cluster Proxmox a besoin d’une majorité de voix. À deux nœuds, en perdre un laisse une voix sur deux, ce qui n’est pas une majorité : le nœud sain cesse lui aussi d’administrer ses machines.
 
 La solution habituelle est d’abaisser à la main le nombre de voix attendues. L’automatiser sans précaution est dangereux : si les deux nœuds sont actifs mais ne se voient plus, chacun prendrait la main.
 
 ## Ce que j’ai construit
 
-Sur chaque nœud du cluster, un moniteur traite un seul cas, celui du survivant unique, et cherche des preuves avant d’agir :
+Sur chaque nœud du cluster, un moniteur traite un seul cas, celui du survivant unique, et cherche des raisons de ne pas agir :
 
-1. Le quorum est-il vraiment perdu, et ce nœud est-il le seul en ligne ?
-2. Ce nœud joint-il encore la passerelle ? Sinon, c’est lui qui est isolé : il ne fait rien et envoie une alerte.
-3. Si oui, il abaisse les voix attendues à 1 et les machines continuent.
-4. Quand l’autre nœud revient, il efface son état et signale le rétablissement.
+1. Le nœud vient-il de démarrer ? Il attend, car il est peut-être en train de rejoindre le cluster.
+2. L’état du cluster est-il lisible ? Sinon, il ne touche jamais aux voix.
+3. La passerelle répond-elle ? Sinon, c’est lui qui est isolé : il s’arrête et envoie une alerte.
+4. L’autre nœud répond-il sur une de ses adresses de cluster ? Dans ce cas il est actif et seul le lien du cluster est coupé : le moniteur s’arrête et envoie une alerte.
+5. Alors seulement, il abaisse les voix attendues à 1.
 
-Deux autres scripts suivent la même logique. Le premier teste la passerelle puis des DNS publics avant de recharger le réseau d’un nœud. Le second teste de vraies écritures sur le stockage NFS, relance le service s’il se bloque, puis attend dix minutes pour éviter une boucle de redémarrages.
+L’étape 4 est la plus importante. Sans elle, une coupure du lien laisserait deux nœuds qui joignent tous deux la passerelle et prennent tous deux la main :
+
+```bash
+# Print the first cluster address (any corosync ring) of another node that answers ping.
+find_alive_peer() {
+    local own addr
+    own=$(ip -o addr show | awk '{sub(/\/.*/, "", $4); print $4}')
+    while read -r addr; do
+        [[ -z "$addr" ]] && continue
+        grep -qxF "$addr" <<< "$own" && continue
+        if ping -c 2 -W 1 -q "$addr" >/dev/null 2>&1; then
+            echo "$addr"
+            return 0
+        fi
+    done < <(awk '/^[[:space:]]*ring[0-9]+_addr:/ {print $2}' "$CLUSTER_CONF")
+    return 1
+}
+```
+
+Les alertes partent sur Mattermost, qui tourne sur une machine du même cluster. S’il est injoignable, l’alerte est mise en attente et envoyée par e-mail.
+
+## Ce que cela ne résout pas
+
+Un nœud actif mais injoignable sur toutes ses adresses ressemble en tout point à un nœud mort. L’exclure demande une troisième voix ou du fencing. Ce moniteur rend un cluster à deux nœuds plus sûr, pas équivalent à un cluster à trois nœuds.
+
+## Deux scripts complémentaires
+
+- Le watchdog réseau teste la passerelle puis des DNS publics avant de recharger le réseau d’un nœud.
+- Le watchdog NFS relance le service de stockage quand il s’arrête, mais seulement après un test d’écriture qui confirme que les disques sont sains. Après trois relances, il fait une pause de dix minutes.

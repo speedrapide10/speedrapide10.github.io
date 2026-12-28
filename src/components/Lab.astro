@@ -77,10 +77,14 @@ const layers: [keyof typeof d.layers, Node[]][] = [
   .incidents p { margin-top: 0.9rem; color: var(--muted); font-size: 0.95rem; }
   :global(html:not(.js)) .incidents { display: none; }
   @media (max-width: 56rem) {
-    /* One column, compact enough to see the map and the explanation together. */
+    /* One column. During an incident the explanation moves up, right under the button that was tapped. */
     .grid { grid-template-columns: minmax(0, 1fr); gap: 1.25rem; margin-top: 2rem; }
     .side { display: contents; }
-    .incidents { order: -1; border: 0; padding: 0; }
+    .playing .panel { order: -2; }
+    .playing .controls { order: -1; }
+    .playing .incidents p { display: none; }
+    .controls .btn { flex: 1 1 auto; justify-content: center; padding-inline: 0.8rem; }
+    .incidents { order: -3; border: 0; padding: 0; }
     .map { gap: 0.5rem; }
     .layer { padding: 0.5rem 0.6rem 0.6rem; }
     .name { margin-bottom: 0.3rem; font-size: 0.875rem; }

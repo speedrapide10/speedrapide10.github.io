@@ -1,14 +1,14 @@
 ---
 title: "Amorçage SSH des nouveaux hôtes"
-summary: "Un script shell POSIX qui rend un hôte Linux neuf accessible à Ansible, et revient en arrière s’il vous enferme dehors."
-order: 4
+summary: "Un script shell POSIX qui rend un hôte Linux neuf accessible à Ansible, et revient en arrière si vous perdez l’accès."
+order: 5
 stack: [POSIX sh, SSH, Docker, systemd]
 repo: https://forgejo-ui.speednight.win/SpeedRapide10/hss-import
 ---
 
 ## Le problème
 
-Ansible a besoin de SSH, de clés, de Python et de sudo avant de pouvoir agir. Les installer à la main est répétitif, et une seule erreur dans la configuration SSH vous enferme hors de la machine.
+Ansible a besoin de SSH, de clés, de Python et de sudo avant de pouvoir agir. Les installer à la main est répétitif, et une seule erreur dans la configuration SSH vous fait perdre l’accès à la machine.
 
 ## Ce que j’ai construit
 

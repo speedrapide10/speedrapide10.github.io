@@ -41,6 +41,7 @@ export default defineConfig({
   i18n: { locales: ['en', 'fr'], defaultLocale: 'en' },
   // Small fonts would become data: URIs, which the Content-Security-Policy blocks.
   vite: { build: { assetsInlineLimit: (path) => (path.endsWith('.woff2') ? false : undefined) } },
+  markdown: { shikiConfig: { theme: 'github-dark-high-contrast' } },
   integrations: [
     sitemap({ i18n: { defaultLocale: 'en', locales: { en: 'en', fr: 'fr' } } }),
     cloudflarePages(),

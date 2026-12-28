@@ -1,4 +1,4 @@
-import { getServices, getTrace, loadTimes } from './live';
+import { getTrace, loadTimes } from './live';
 import { applyTheme } from './theme';
 
 export interface TerminalData {
@@ -6,7 +6,6 @@ export interface TerminalData {
   email: string;
   linkedin: string;
   github: string;
-  statusPage: string;
   commit: string;
   role: string;
   lead: string;
@@ -22,7 +21,7 @@ const text = {
   en: {
     help: 'Commands',
     desc: {
-      trace: 'how this page reached you', status: 'live state of my services', projects: 'list projects',
+      trace: 'how this page reached you', projects: 'list projects',
       open: 'open a project', skills: 'what I work with', certs: 'certifications', whoami: 'who this is',
       contact: 'how to reach me', theme: 'light, dark or system', fr: 'version française', clear: 'empty the screen',
     },
@@ -30,13 +29,13 @@ const text = {
     yourBrowser: 'your browser', edgeText: 'Cloudflare', noEdge: 'served without Cloudflare (local build)',
     built: 'static files built from commit', first: 'first byte', ready: 'ready', sent: 'transferred',
     notFound: 'command not found. Try help.', noProject: 'no such project. Try projects.',
-    usage: 'usage', feed: 'status feed unavailable, see', opening: 'opening', days: 'over 12 months',
+    usage: 'usage', opening: 'opening',
     sudo: 'Nice try. This incident will be reported.', rm: 'Backups exist. Permission denied anyway.', exit: 'There is no escape. Try clear.',
   },
   fr: {
     help: 'Commandes',
     desc: {
-      trace: 'le trajet de cette page', status: 'état réel de mes services', projects: 'liste des projets',
+      trace: 'le trajet de cette page', projects: 'liste des projets',
       open: 'ouvrir un projet', skills: 'mes outils', certs: 'certifications', whoami: 'qui je suis',
       contact: 'me joindre', theme: 'light, dark ou system', en: 'English version', clear: "vider l'écran",
     },
@@ -44,7 +43,7 @@ const text = {
     yourBrowser: 'votre navigateur', edgeText: 'Cloudflare', noEdge: 'servi sans Cloudflare (build local)',
     built: 'fichiers statiques issus du commit', first: 'premier octet', ready: 'prête', sent: 'transférés',
     notFound: 'commande introuvable. Essayez help.', noProject: 'projet introuvable. Essayez projects.',
-    usage: 'usage', feed: 'supervision indisponible, voir', opening: 'ouverture de', days: 'sur 12 mois',
+    usage: 'usage', opening: 'ouverture de',
     sudo: 'Bien essayé. Cet incident sera signalé.', rm: 'Il y a des sauvegardes. Permission refusée quand même.', exit: 'Pas de sortie possible. Essayez clear.',
   },
 } as const;
@@ -99,16 +98,6 @@ export function startTerminal(root: HTMLElement, data: TerminalData) {
     print([key(x.page), { t: `${x.first} ${firstByte} ms, ${x.ready} ${ready} ms`, c: 'ok' }, dim(size)]);
   }
 
-  async function status() {
-    try {
-      for (const s of await getServices()) {
-        print([{ t: s.status.padEnd(10), c: s.status === 'up' ? 'ok' : 'warn' }, s.name.padEnd(12), dim(`${s.uptimeYear} ${x.days}`)]);
-      }
-    } catch {
-      print([`${x.feed} `, { t: data.statusPage, href: data.statusPage }]);
-    }
-  }
-
   const listProjects = () => data.projects.forEach((p) => print([{ t: p.slug, href: p.url }, dim(`  ${p.title}`)]));
 
   const commands: Record<string, (arg: string) => void | Promise<void>> = {
@@ -117,7 +106,6 @@ export function startTerminal(root: HTMLElement, data: TerminalData) {
       for (const [name, desc] of Object.entries(x.desc)) print([key(name), dim(desc)]);
     },
     trace,
-    status,
     projects: listProjects,
     open(arg) {
       const p = data.projects.find((p) => p.slug === arg);

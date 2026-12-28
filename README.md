@@ -41,10 +41,8 @@ A project needs both language files with the same name. `npm run check` fails if
 
 ## Live data
 
-Nothing on the page is an invented number:
+The terminal's `trace` uses `/cdn-cgi/trace` (Cloudflare) and the browser's own timings, so it only shows Cloudflare details on the deployed site. The build id in the footer is the deployed commit.
 
-- **Service status** comes from the public [Upptime repository](https://github.com/speedrapide10/upptime), read by the visitor's browser.
-- **The terminal's `trace`** uses `/cdn-cgi/trace` (Cloudflare) and the browser's own timings. It only shows Cloudflare details on the deployed site.
-- **The build id** in the footer is the deployed commit.
+The Upptime figures are left out on purpose: those checks open a TCP connection to names proxied by Cloudflare, so they stay green even when the origin is down.
 
 `public/_headers` lists the only external hosts the page may contact. Update it when adding another.

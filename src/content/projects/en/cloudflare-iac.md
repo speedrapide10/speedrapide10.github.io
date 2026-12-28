@@ -14,8 +14,8 @@ The Cloudflare dashboard makes it easy to change something and hard to know, six
 Each domain is an isolated OpenTofu module covering its DNS, tunnels, zone settings, firewall rules and access policies. A change to one domain cannot affect another.
 
 - **Two tokens.** Plans and audits use a read-only token. The one that can edit is loaded only while applying a plan I have already read.
-- **Weekly drift check.** CI compares the live zones with the code every Monday.
-- **Dashboard edits are not lost.** A sync script reads the live configuration and opens a pull request with it.
+- **Weekly drift check.** Every Monday, CI compares the main zones with the code.
+- **Dashboard edits are not lost.** A sync job I start by hand reads live DNS, tunnels and rules, and opens a pull request with them. Access policies are not pulled, so a separate audit reports any that are missing from the code.
 - **Exposure policy.** A list states which hostnames may be public. Tests fail if any other hostname is missing a login.
 
 State lives in a locked R2 bucket, and new domains start from a hardened template. All of it fits within Cloudflare's free plans.
